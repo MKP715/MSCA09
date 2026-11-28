@@ -4,6 +4,7 @@
 //
 //   node scripts/fetch-calendar.mjs            download, put in canonical form, save if it changed
 //   node scripts/fetch-calendar.mjs --check    also print the calendar check (never fails the run)
+//   node scripts/fetch-calendar.mjs --sizes    then also bring data/flyer-sizes.json up to date (`npm run fetch` does)
 //   node scripts/fetch-calendar.mjs --sizes-only   only bring data/flyer-sizes.json up to date (no download)
 //
 // Canonical form: Google lists the entries in a different order on every download and stamps
@@ -11,8 +12,10 @@
 // the VEVENT blocks by UID + RECURRENCE-ID and dropping DTSTAMP, so data/calendar.ics only
 // changes (and the deploy workflow only commits it) when someone really edited the calendar.
 //
-// Then the size of each flyer that is a page's link-preview picture (og:image) goes into data/flyer-sizes.json
-// (recordFlyerSizes below): link previews show a picture at once only when the page says its width and height.
+// Then, when run by `npm run fetch` (as the deploy workflow does) or with --sizes, the size of each flyer that is a
+// page's link-preview picture (og:image) goes into data/flyer-sizes.json (recordFlyerSizes below): link previews show a
+// picture at once only when the page says its width and height. Not otherwise (the media check workflow runs this file
+// only for the calendar), and never with --no-sizes.
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -161,8 +164,9 @@ async function refreshCalendar() {
 // than the original, so sizes differ from flyer to flyer) with a Range request: 16 KB (256 KB when the frame header
 // comes later), never the whole picture. The file keeps one row per flyer in use, sorted, and is written only when a
 // size is added or a flyer is no longer used, so builds of the same data stay the same. A known size is not asked
-// for again. Nothing here can stop the build: a flyer that does not answer (offline, Drive slow) just gets no size
-// this time, and its pages give the picture without one, as before.
+// for again (a flyer replaced in Drive under the same file id: delete its row, and the next fetch reads it again).
+// Nothing here can stop the build: a flyer that does not answer (offline, Drive slow) is asked once more at the end,
+// and if it still does not answer just gets no size this time, and its pages give the picture without one, as before.
 export const FLYER_SIZES = path.join(process.cwd(), "data", "flyer-sizes.json");
 const SIZE_READS = [16_384, 262_144];
 const SIZE_TIMEOUT_MS = 15_000; // one request
@@ -279,25 +283,31 @@ export async function recordFlyerSizes(file = FLYER_SIZES) {
     for (const id of ids) if (Array.isArray(known[id]) && known[id][0] > 0 && known[id][1] > 0) sizes[id] = known[id];
     const todo = ids.filter((id) => !sizes[id]);
     const until = Date.now() + SIZE_BUDGET_MS;
-    let failed = 0;
-    let next = 0;
-    const worker = async () => {
-      while (next < todo.length && Date.now() < until) {
-        const id = todo[next++];
-        const size = await flyerSize(id);
-        if (size) sizes[id] = [size.w, size.h, size.type];
-        else failed++;
-      }
-    };
-    await Promise.all(Array.from({ length: Math.min(SIZE_PARALLEL, todo.length) }, worker));
-    const left = todo.length - next;
+    // two rounds: a flyer that did not answer is asked once more after the others (Drive is slow for a moment now and
+    // then), so a size the last run read is seldom missing from this one
+    let queue = todo;
+    for (let round = 0; round < 2 && queue.length && Date.now() < until; round++) {
+      const missed = [];
+      let next = 0;
+      const worker = async () => {
+        while (next < queue.length && Date.now() < until) {
+          const id = queue[next++];
+          const size = await flyerSize(id);
+          if (size) sizes[id] = [size.w, size.h, size.type];
+          else missed.push(id);
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(SIZE_PARALLEL, queue.length) }, worker));
+      queue = [...missed, ...queue.slice(next)];
+    }
     const kept = ids.filter((id) => sizes[id]);
+    const missing = todo.filter((id) => !sizes[id]).length;
     const text = `{\n${kept.map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(sizes[id])}`).join(",\n")}\n}\n`;
     const before = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
     if (text !== before.replace(/\r\n/g, "\n")) fs.writeFileSync(file, text);
     console.log(
-      `[flyer sizes] ${kept.length} of ${ids.length} link-preview flyers have their size (${todo.length - failed - left} read now` +
-        `${failed ? `, ${failed} did not answer` : ""}${left ? `, ${left} left for the next run` : ""})`,
+      `[flyer sizes] ${kept.length} of ${ids.length} link-preview flyers have their size (${todo.length - missing} read now` +
+        `${missing ? `, ${missing} did not answer in time: asked again at the next fetch` : ""})`,
     );
   } catch (e) {
     console.warn(`[flyer sizes] skipped: ${e.message}`);
@@ -306,7 +316,9 @@ export async function recordFlyerSizes(file = FLYER_SIZES) {
 
 const isMain = !!process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
-  if (!process.argv.includes("--sizes-only")) await refreshCalendar();
+  const arg = (a) => process.argv.includes(a);
+  if (!arg("--sizes-only")) await refreshCalendar();
   // the sizes follow the calendar the build will use (the new copy, or the one kept); not for a test copy
-  if (!process.env.CALENDAR_OUT) await recordFlyerSizes();
+  const sizes = arg("--sizes") || arg("--sizes-only") || process.env.npm_lifecycle_event === "fetch";
+  if (sizes && !arg("--no-sizes") && !process.env.CALENDAR_OUT) await recordFlyerSizes();
 }

@@ -873,7 +873,8 @@ Conventions:
   `ogImageAlt` (or a text key in `og_image_alt_key`, as on the Forum pages) describes a page's `ogImage` (the default
   picture uses `site.og_image_alt`). A page whose `ogImage` is a Drive flyer (event pages, the contributions page)
   also gives its width and height, from `data/flyer-sizes.json`: `npm run fetch` reads each new flyer's size there
-  (a few KB per flyer, once) and never blocks the build; a flyer it could not read simply has no size yet.
+  (a few KB per flyer, once) and never blocks the build; a flyer it could not read simply has no size yet. A flyer
+  replaced in Drive under the same file id ("Manage versions") keeps its old size: delete its row to have it read again.
 - Site search (Pagefind, `npm run build:search`): each page's `<main>` is indexed. A hub page (not an event or a post)
   also carries two meta fields in attributes of `<main>`, never as text on the page: `name` (its title, and on a
   district page the other ways to write its number, on the home page `site.alt_names`) and `keywords` (its
