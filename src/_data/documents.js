@@ -336,8 +336,39 @@ function archiveDate(name, folderPath = "") {
   return { date: "", year: year || 0 };
 }
 
+// The Archives name many files "<kind> MSCA <what>" ("Agenda_MSCA_ASC_Placentia…", "Guidelines MSCA Finance Committee"):
+// MSCA is the Area itself, which every page of this site is about, and a title that starts with it reads like a file
+// name. kindLast() puts the kind after what the file is — "ASC Placentia – agenda", "Finance Committee – guidelines" —
+// drops it when the rest already says it ("Minutes MSCA Assembly Minutes Torrance" → "Assembly Minutes Torrance") or
+// when it is only "Document", and reads a bare year as the Area's ("Calendar MSCA 2019" → "Area calendar 2019"). A file
+// from G.S.O. ("Pamphlet GSO …") keeps that in brackets at the end. Typos stay for data/archives/overrides.csv.
+const KIND_WORDS = {
+  // (the Guidelines and Policy committee's name does not say what the file is)
+  agenda: /\bagendas?\b/i, minutes: /\bminutes?\b/i, guidelines: /\b(guidelines?|gu[ií]as)\b(?!\s+(and|&)\s+polic)/i, flyer: /\bfl[iy]ers?\b/i,
+  calendar: /\b(calendars?|schedules?)\b/i, schedule: /\b(calendars?|schedules?)\b/i, map: /\bmaps?\b/i, notes: /\bnotes?\b/i,
+  letter: /\bletters?\b/i, memorandum: /\bmemo(randum)?s?\b/i, proposal: /\bproposals?\b/i, worksheet: /\bworksheets?\b/i,
+  bylaws: /\bby-?laws?\b/i, policy: /\bpolic(y|ies)\b/i, correspondence: /\bcorrespondence\b/i, history: /\bhistor(y|ies)\b/i,
+  webpage: /\bweb ?pages?\b/i, pamphlet: /\bpamphlets?\b/i, document: null, documents: null,
+};
+const KIND_PREFIX = new RegExp(`^x?(${Object.keys(KIND_WORDS).join("|")})\\s+\\(?(MSCA(?:\\s?09)?|GSO)\\)?\\s+(.+)$`, "i");
+function kindLast(s) {
+  const m = String(s).match(KIND_PREFIX);
+  if (!m) return s;
+  const kind = m[1].toLowerCase();
+  const gso = /^gso$/i.test(m[2]);
+  const rest = m[3].trim().replace(/^\(([^()]+)\)$/, "$1"); // "Agenda MSCA (Agenda for May 13 Get Together)"
+  const word = kind === "webpage" ? "web page" : kind;
+  const year = /^(\([a-z]+\)\s*)?(19|20)\d{2}\b/i.test(rest); // "2019", "(Approved) 2007"
+  if (!year && !/[A-Za-z]{2}/.test(rest)) return s;
+  if (!KIND_WORDS[kind] || KIND_WORDS[kind].test(rest)) return gso ? `${rest} (G.S.O.)` : rest;
+  if (gso) return `${rest} (G.S.O. ${word})`;
+  if (year) return `Area ${word} ${rest}`;
+  return `${rest} – ${word}`;
+}
+
 /** A readable title from an Archives file name: copy numbers ("c.2"), dates (shown separately), sequence numbers,
- *  version suffixes and language words (shown as a badge) go. */
+ *  version suffixes, language words (shown as a badge) and a "WORD" (the file's format) go, and a leading
+ *  "<kind> MSCA" moves to the end (kindLast). */
 function archiveTitle(name, { dropDistrict = false } = {}) {
   let s = String(name || "")
     .replace(/(\.(docx?|pdf|xlsx?|pptx?|rtf|txt|html?|jpe?g|png|gif|tiff?|mp3|m4a|wav|mp4|mov))+$/i, "")
@@ -381,15 +412,17 @@ function archiveTitle(name, { dropDistrict = false } = {}) {
       .replace(/\bGSO[\s_-]*\d{6,}[\s_-]*/i, "")
       .replace(/^\s*\d{6,}[A-Za-z]{0,2}[\s_-]*/, "")
       .replace(/^\s*\d{2}[\s_-]+(?=group)/i, "");
-  return titleFromName(s.replace(/[\s_-]+$/g, "").trim())
+  const title = titleFromName(s.replace(/[\s_-]+$/g, "").trim())
     .replace(/\s*\(\s*\)\s*/g, " ")
     .replace(/\s+\bpp\b\.?/gi, " ")
     .replace(/\s+X$/, "")
     .replace(/\s+(in|and|y|en)$/i, "")
     .replace(/(?<=\S)(?:\s+(?:english|spanish|eng|span|sp|ingl[eé]s|espa[nñ]ol)\.?)+$/i, "") // "… ASC Agenda English SP" — a badge
     .replace(/\s+\.\d{1,2}$/, "") // what is left of a placeholder date "(xxxx).03"
+    .replace(/(?<=\S)\s+WORD(?=\s|$)/g, "") // "2018 Calendar WORD": the file's format, not its title
     .replace(/\s{2,}/g, " ")
     .trim();
+  return kindLast(title);
 }
 
 // ------------------------------------------------------------------ categories

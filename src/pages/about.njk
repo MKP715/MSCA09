@@ -25,9 +25,11 @@ scripts: ["/assets/js/content.js"]
 {%- set nEnglish = stats.english if stats.total else ("about.districts_fallback_en" | t(L)) -%}
 {%- set nSpanish = stats.spanish if stats.total else ("about.districts_fallback_es" | t(L)) -%}
 {%- set cl = (committees.list if (committees and committees.list) else []) -%}
-{%- set nStanding = (cl | where("category", "standing") | length) + (cl | where("category", "school") | length) -%}
+{#- the same split as the Service, Committees and Structure pages: standing committees, the service schools, coordinate committees -#}
+{%- set nStanding = cl | where("category", "standing") | length -%}
+{%- set nSchools = cl | where("category", "school") | length -%}
 {%- set nCoord = cl | where("category", "coordinate") | length -%}
-{%- set nCommittees = (nStanding + nCoord) if (nStanding + nCoord) else (cl | length) -%}
+{%- set nCommittees = (nStanding + nSchools + nCoord) if (nStanding + nSchools + nCoord) else (cl | length) -%}
 
 <div class="wrap pt-2 pb-2">
   {{ pageNav({ lang: L, label: "content.on_this_page" | t(L), items: [
@@ -48,7 +50,7 @@ scripts: ["/assets/js/content.js"]
     {{ factTile({ value: nDistricts, count: stats.total > 0, label: "about.stat_districts" | t(L), sub: "about.stat_districts_sub" | t(L, { en: nEnglish, es: nSpanish }), icon: "map", color: "coral" }) }}
     {{ factTile({ value: "about.stat_counties_value" | t(L), label: "about.stat_counties" | t(L), sub: "about.stat_counties_sub" | t(L), icon: "mountain", color: "sun" }) }}
     {%- if nCommittees %}
-    {{ factTile({ value: nCommittees, count: true, label: "about.stat_committees" | t(L), sub: ("about.stat_committees_sub" | t(L, { standing: nStanding, coordinate: nCoord })) if nStanding else ("about.stat_committees_sub_any" | t(L)), icon: "users", color: "sage" }) }}
+    {{ factTile({ value: nCommittees, count: true, label: "about.stat_committees" | t(L), sub: ("about.stat_committees_sub" | t(L, { standing: nStanding, schools: nSchools, coordinate: nCoord })) if nStanding else ("about.stat_committees_sub_any" | t(L)), icon: "users", color: "sage" }) }}
     {%- else %}
     {{ factTile({ value: "about.stat_officers_value" | t(L), label: "about.stat_officers" | t(L), sub: "about.stat_officers_sub" | t(L), icon: "users", color: "sage" }) }}
     {%- endif %}

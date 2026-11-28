@@ -278,11 +278,12 @@ export function cmApproved(v, lang) {
 }
 
 /**
- * Search-result description of a committee page: its tagline (summary_en / summary_es), then its name, that it is part
- * of Area 09 of A.A. and when it meets, from meets_en / meets_es (committees.meta_tail: "Hospitality / Coffee, A.A.
- * Area 09. Meets: At every Area meeting."); with no meeting line, or once the committee has completed its work,
- * committees.meta_tail_nomeet. The name is the one its search title uses ("Archives Committee", "Public Information
- * Committee (PI)"), except that a service event keeps its own name, without the "– Area service event" of its title.
+ * Search-result description of a committee page: its tagline (summary_en / summary_es), then when it meets, from
+ * meets_en / meets_es, and that it is part of Area 09 of A.A. (committees.meta_tail: "… When: At every Area meeting.
+ * A.A. Area 09."); with no meeting line, or once the committee has completed its work, committees.meta_tail_nomeet.
+ * The name is in the search title, so meta_tail does not repeat it, but both rows still get {name}: the one its search
+ * title uses ("Archives Committee", "Public Information Committee (PI)"), except that a service event keeps its own
+ * name, without the "– Area service event" of its title.
  */
 export function cmMetaDescription(c, lang) {
   if (!c) return "";

@@ -5,7 +5,7 @@ panel: 72
 author_en: "Mitchell B., Panel 72 Delegate"
 author_es: "Mitchell B., Delegado del Panel 72"
 kind: sharing
-summary: "Delegate's sharing at the 11/12/2023 ASC (Thousand Palms)."
+summary: "The Panel 72 Delegate's sharing at the November 12, 2023 ASC in Thousand Palms: the Pacific Region delegates' call with their trustee, the Servathon and PRAASA 2024."
 words: 175
 old_url: "https://msca09aa.org/2023/11/august-13-2023delegates-sharing-session-asc-los-floresupdate-for-august-13-2023-copy/"
 ---

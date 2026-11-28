@@ -5,7 +5,7 @@ panel: 70
 author_en: "Ed L., Panel 70 Delegate"
 author_es: "Ed L., Delegado del Panel 70"
 kind: reflection
-summary: "A reflection after La Viña's 25th anniversary celebration."
+summary: "The Panel 70 Delegate's reflection after La Viña's 25th anniversary celebration in Phoenix: nine round tables, story recordings and interpretation for English speakers."
 words: 838
 old_url: "https://msca09aa.org/2021/07/07-31-21-lessons-from-la-vina/"
 ---

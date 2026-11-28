@@ -1,4 +1,31 @@
 drive_id,date,title_en,title_es,notes
-"# Corrections for single files in the Area 09 Archives' Drive folders (data/archives/collections.csv) whose file name gives the wrong date or a poor title. date = YYYY-MM-DD, YYYY-MM or YYYY; title_en / title_es replace the title made from the file name (leave blank to keep it). The Archives' own file is not changed.",,,,
+"# Corrections for single files in the Area 09 Archives' Drive folders (data/archives/collections.csv) whose file name gives the wrong date or a poor title. date = YYYY-MM-DD, YYYY-MM or YYYY; title_en / title_es replace the title made from the file name (leave blank to keep it). The Archives' own file is not changed. Give every copy of a file (c.1, c.2 …, the Word and the PDF) the same title, or the copies are listed one by one.",,,,
 1-ZtHM4_45CQKVpO9ALHWfW4qhhV-ViRo,2026-03-08,,,"03-Minutes-…-Long-Beach-02.08.2026-English.pdf: the March 8, 2026 ASC in Long Beach (the agenda is 03.08.2026); the file name has 02 for the month"
 1e6wYoToHE1Udokjvcj47qGep74q0pho0,2026-03-08,,,"03-Minutes-…-Long-Beach-02.08.2026-Spanish.pdf: the March 8, 2026 ASC in Long Beach (the agenda is 03.08.2026); the file name has 02 for the month"
+1eU6Z_93xwMrc7Q-R6V0VZvoS13NlvmJT,,Grapevine Committee Guidelines for Structure and Procedure,,The file name misspells Guidelines (Guideliens)
+15vOb-toKcRB6AFAZzY_mBjP19EuNj_mV,,Grapevine Committee Guidelines for Structure and Procedure (proposed),,The file name misspells Guidelines (Guideliens)
+1ZyEbBQ9nv8lZ6no8XWG44UZRcg76XZx0,,CEC Collected Sharing – Cooperation with the Elder Community Committee (G.S.O.),,The file name misspells the committee's name (Coopertion to Elder Communitity)
+117IL6NJvMYUfozmVdeoFNNbx6tUOlTCx,,Convention Liaison Draft – guidelines,,The file name misspells Liaison (Liaision)
+1ZwiMnGMD1dxA1gc7s2HLxBAasz62Vwwp,,Electronic Media Subcommittee Structure Procedure Content – guidelines,,The file name misspells Guidelines and Procedure (Gudielines … Proceudre)
+1KQb7GRALirCtFBMYWeiZhFoN1QQcF4md,,Assembly Murrieta – agenda,,The file name misspells Murrieta (Murrietta)
+1FRAPXVMrsjrib_LKmB2ZznLIay7MmMnS,,Assembly Murrieta – agenda,,The file name misspells Murrieta (Murrietta)
+1vwVD9M8LLIZwonV5oL8Vm3liLLm0--2I,,ASC Meeting Bellflower – agenda,,The file name misspells Bellflower (Belflower)
+1R8YOtJ_MChW_zHTpvnkXRIlgw43ZYuxc,,Area Service Committee Minutes Bellflower,,The file name misspells Bellflower (Belllfower)
+1S3M_jluQXxcFWdsMmp1yEXyBKxA6-DNw,,ASC Meeting Fountain Valley – agenda,,The file name says Foundation Valley
+1nOD4hbLgYFPNtJR58XPfXe_AtvYMKkbV,,1998 General Service Meeting Schedule Proposed,,The file name misspells Meeting (Meering)
+18tmoxy9zyhwC767itnH_aaAGasD-6u0r,,1997 General Service Meeting Schedule,,The file name misspells Meeting (Meering)
+1Qqgy8AK5F1VfaCQprf9eBNZdDsL1WUVc,,1995 General Service Meeting Schedule (Published),,The file name misspells Meeting (Meering)
+1PCwnjs0dj8xuTHGndj4MIOq5Z0tDZmSF,,1996 General Service Meeting Schedule Proposed (Presented at ASC),,The file name misspells Meeting (Meering)
+1IiOIY2BN1rWZ5OaYqGFs4gyJHs5R0kZv,,1995 General Service Meeting Schedule Amended,,The file name misspells Meeting (Meering)
+1Ym0yviLsFLflo2xA_GP4lxMz-Idh2k32,,1995 General Service Meeting Schedule Proposed,,The file name misspells Meeting (Meering)
+1PE2wvGZUkDL2ApkxclaoJhp15UcY3BQf,,Incorporation and Non Profit Status (Presentation by Linda C. 1989) 2009,,The file name misspells Incorporation (Imporcorpation)
+12EjEj-uehoSYkkjNsqTI7SMz8bR0WCy4,,Incorporation and Non Profit Status (Presentation by Linda C. 1989) 2009,,"Copy 2 of the file above: every copy gets the same title, so the site still lists them once"
+1Zmmr77F08MZIEe02BTEq_RZmeQ7Oe_YB,,Incorporation and Non Profit Status (Presentation by Linda C. 1989) 2009,,"Copy 3 of the file above: every copy gets the same title, so the site still lists them once"
+1O1ctWSER_g9zQgz45H0WTxPNS1h0o2BR,,1996 General Service Meeting Schedule Proposed (Presented at ASC),,"Copy 2 of the 1996 schedule above: every copy gets the same title, so the site still lists them once"
+1ev-TyhK4A5ULxyVtTrhoTRmMrpxvBBkD,,1996 General Service Meeting Schedule Proposed (Presented at ASC),,"Copy 3 of the 1996 schedule above: every copy gets the same title, so the site still lists them once"
+1ozgEsCk2K1OMFDG77cgZnsr8QJh3K_XH,,1996 General Service Meeting Schedule Proposed (Presented at ASC),,"Copy 4 of the 1996 schedule above: every copy gets the same title, so the site still lists them once"
+1bDIOEvS8sQcg6wcbX6mxPv6nfZuW6gs9,,1995 General Service Meeting Schedule Amended,,"Copy 2 of the amended 1995 schedule above: every copy gets the same title, so the site still lists them once"
+1XRFi2ClDDg9T45_b_Wc7aDRJRHooDmsS,,1995 General Service Meeting Schedule Amended,,"Copy 3 of the amended 1995 schedule above: every copy gets the same title, so the site still lists them once"
+1CUzL_jVQFy40IOTq8g_pEVfMED5SyBqd,,1995 General Service Meeting Schedule Amended,,"Copy 4 of the amended 1995 schedule above: every copy gets the same title, so the site still lists them once"
+1pGvQlZQR_8pdr-szCf-GepJTBipjPUaq,,1998 General Service Meeting Schedule Proposed,,"Copy 2 of the 1998 schedule above: every copy gets the same title, so the site still lists them once"
+1TGuGt98-caDyuY_p4gWcxJiVDI8MAVlh,,1998 General Service Meeting Schedule Proposed,,"Copy 3 of the 1998 schedule above: every copy gets the same title, so the site still lists them once"

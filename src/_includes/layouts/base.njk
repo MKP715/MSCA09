@@ -39,10 +39,11 @@
 {#- Search results and link previews: the meta title (or the page title); the home page has its own. A short title gets
     " · A.A. Area 09" (or the page's title_suffix_key) when the whole stays within 60 characters (about what search
     results show before they cut a title off); a longer one stands alone. The whole is counted, because the suffix's own
-    length differs: " · A.A. Area 09" is 15 characters, " · Área 09 de A.A." 18. -#}
+    length differs: " · A.A. Area 09" is 15 characters, " · Área 09 de A.A." 18. A title that already contains the
+    suffix ("Calendars – A.A. Area 09 documents, 1959–2026") does not get it a second time. -#}
 {%- set coreTitle = metaTitle or title -%}
 {%- set titleSuffix = (title_suffix_key or "site.title_suffix") | t(L) -%}
-{%- set shortCore = ((coreTitle | strip) + " · " + titleSuffix) | length <= 60 -%}
+{%- set shortCore = (not (titleSuffix and (titleSuffix in (coreTitle or "")))) and (((coreTitle | strip) + " · " + titleSuffix) | length <= 60) -%}
 {#- When the full suffix does not fit, a title that does not say A.A. (or Alcoholics Anonymous) by itself still gets the
     short " · A.A." (site.title_suffix_short), so "District 8 – Riverside & San Bernardino counties" is not mistaken
     for anything else; search results may cut it off on screen, but search engines and AI answers still read it.

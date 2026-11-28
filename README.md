@@ -129,7 +129,7 @@ and CSV file and come from `data/settings.csv`, so nothing needs editing when th
 | Show the Zelle QR code on /contribute/ | Only after the Treasurer A/R has test-scanned it: set `show` to `yes` on the `zelle-qr` row of `data/resources.csv` and write who confirmed it, and when, in `notes`. |
 | Update the contributions flyer on /contribute/ | The flyer card at the top of *Ways to give* uses two rows of `data/resources.csv`: `contribute-flyer` (the PDF, English and Spanish; `show` = `no` hides the card) and `contribute-flyer-pages` (a picture of its English page in `url` and of its Spanish page in `url_es`, which open full size). In Drive, upload the new PDF and the new page pictures as new versions of the same files in `docs/flyers/` (*Manage versions*), so the links stay, and check them like any flyer (see [Flyers and PDFs on hold](#flyers-and-pdfs-on-hold); record them in `data/media-review.csv`). |
 | Help the site search find a page | Add a row `search.kw./page-address/` to `data/text/common.csv` with extra words in `en` and `es` (they are not shown: they go to the site search only, in an attribute of the page), e.g. `search.kw./newcomers/`. |
-| Change a page's title in search results | The browser-tab and search-result title is the page's title followed by ` · A.A. Area 09` (`site.title_suffix` in `data/text/common.csv`) while the whole stays within 60 characters (search results cut longer titles off); a longer title gets the short ` · A.A.` instead (`site.title_suffix_short`), unless it already says A.A. or Alcoholics Anonymous. Some pages have a longer search title of their own in a `….meta_title` row (e.g. `newcomers.meta_title` in `data/text/content.csv`): change it there, and the page's heading stays as it is. The home page's title is `site.home_title`; the Forum pages end with `prf.title_suffix`. Some search titles are built for you, with nothing to fill in: a district page says its counties ("District 5 – Orange County"; `districts.meta_title`), or the place in its optional `title_area_en` / `title_area_es` columns in `data/districts.csv` (e.g. Costa Mesa & Irvine); a committee page adds "Committee" and its short form ("Public Information Committee (PI)"; `committees.meta_title.*`); a document shelf adds its years (`documents.cat_title`), and so does the archive (`documents.arch_meta_title`); a Delegate's Corner post adds its date. A district page's search-result description starts with its name and "A.A. Area 09", then its region (`districts.meta_lead`), and a committee page's ends with its name and when it meets (`committees.meta_tail`). `site.alt_names` lists other names of the site for search engines (separated by `\|`), and `site.og_image_alt` describes the default link-preview picture. |
+| Change a page's title in search results | The browser-tab and search-result title is the page's title followed by ` · A.A. Area 09` (`site.title_suffix` in `data/text/common.csv`) while the whole stays within 60 characters (search results cut longer titles off) and the title does not already contain it; a longer title gets the short ` · A.A.` instead (`site.title_suffix_short`), unless it already says A.A. or Alcoholics Anonymous. Some pages have a longer search title of their own in a `….meta_title` row (e.g. `newcomers.meta_title` in `data/text/content.csv`): change it there, and the page's heading stays as it is. The home page's title is `site.home_title`; the Forum pages end with `prf.title_suffix`. Some search titles are built for you, with nothing to fill in: a district page says its counties ("District 5 – Orange County"; `districts.meta_title`), or the place in its optional `title_area_en` / `title_area_es` columns in `data/districts.csv` (e.g. Costa Mesa & Irvine); a committee page adds "Committee" and its short form ("Public Information Committee (PI)"; `committees.meta_title.*`), and a service school can say what its initials stand for in a row of its own (`committees.meta_title.gsr-school`: "GSR School – for new General Service Representatives"); a document shelf adds its years (`documents.cat_title`), and so does the archive (`documents.arch_meta_title`); a Delegate's Corner post adds its date. A district page's search-result description starts with its name and "A.A. Area 09", then its region (`districts.meta_lead`), and a committee page's ends with when it meets (`committees.meta_tail`; its name is already in the title). `site.alt_names` lists other names of the site for search engines (separated by `\|`), and `site.og_image_alt` describes the default link-preview picture. |
 | Make a city box find another name for a place | Add a row to `districts.city_alias.*` in `data/text/districts.csv` or `content.city_alias.*` in `data/text/content.csv` (e.g. "29 Palms" → Twentynine Palms). Common misspellings go in the `.misspellings` field of the content rows. |
 | Teach every search box another word for the same thing | The page search boxes all match through one file, `src/assets/js/search.js` (accents, plurals, "District 5" = "D5", Tesorera = Tesorero …). Its `GROUPS` list holds names that mean the same thing (minutes = actas, H&I = hospitals and institutions); add a group there and a test case to `scripts/test-search.mjs`, then run `npm run test:search`. |
 | Forward an old msca09aa.org address | Add a row to `data/redirects.csv` — see [Old msca09aa.org addresses](#old-msca09aaorg-addresses). |
@@ -268,7 +268,9 @@ a row in [`data/text/calendar.csv`](data/text/calendar.csv) can stand in:
   e.g. `calendar.title_es.74th-scaa-convention-2026-10-16`.
 - `calendar.note_es.<slug>` — the Spanish version of the entry's `Note:` lines (several lines separated by ` | `).
   It is used only while its `en` column still matches the calendar word for word, so an outdated
-  translation is never shown; `scripts/check-calendar.mjs` lists the ones that need updating.
+  translation is never shown; `scripts/check-calendar.mjs` lists the ones that need updating. For an entry with no
+  `Note:` lines, a row with an **empty** `en` column gives the Spanish page a short Spanish summary of what the entry's
+  English announcement says (only that, no new facts); it stops being used if `Note:` lines are added later.
 
 Once Google Calendar has its own `Título:` / `Nota:` lines, these rows can be deleted.
 
@@ -917,18 +919,26 @@ Conventions:
 `https://msca09aa.org/llms.txt` (English) and `/es/llms.txt` (Spanish) are a short plain-text map of the site in the
 [llms.txt](https://llmstxt.org) format, for AI assistants and other programs that someone points at the site: what
 Area 09 is, that it keeps no full meeting list and how to find a meeting, that times are Pacific, the anonymity rule, and
-lists of the key pages, the districts, the central offices, the officers' role e-mail addresses and the calendar
-files. Search engines do not need it (they read the pages and the sitemap), and it is not in the sitemap, the site
+lists of the key pages, the districts, the central offices (with the date by which their numbers were checked and a
+link to their events page), this panel's Area meetings (from the calendar), the officers' role e-mail addresses, how to
+contribute by Zelle and the calendar files. Search engines do not need it (they read the pages and the sitemap), and it is not in the sitemap, the site
 search or the app.
 
 Nothing in it is typed by hand: `src/pages/llms-txt.11ty.js` builds both files from the data, so they follow every
 edit by themselves.
 - Its sentences and headings: `data/text/llms.csv` (`en` / `es`).
 - The lists: the menu (`data/nav.csv`) with each page's own search-engine description, `data/districts.csv`,
-  `data/central-offices.csv`, the officer rows of `data/committees.csv` (role mailboxes `…@msca09aa.org` only, plus
-  `email_footer` in `data/settings.csv` as the general contact), `data/document-categories.csv` and the committees.
-- Never in it: servants' names, personal e-mails or phones, Zoom details, or a build date — so the files change only
-  when the data does. `npm run check` checks them like a page (contacts, full names, held files, links to this site).
+  `data/central-offices.csv` (shown rows; "Phone numbers checked on … or later" is the oldest `verified` date of
+  those with a number, and is left out while one has none; the `/calendar/central-offices/` link only when that page
+  is built), the officer rows of `data/committees.csv` (role mailboxes `…@msca09aa.org` only, plus `email_footer` in
+  `data/settings.csv` as the general contact, and its `email_contributions` and `zelle_name` for the Zelle line,
+  shown only while that address is an `…@msca09aa.org` mailbox), `data/document-categories.csv` and the committees.
+- The Area meetings: every one-time Assembly, ASC, Pre-Conference, FORO, Servathon or Area event of `panel_years`
+  (`data/settings.csv`) in the calendar, past and coming, with its date, kind (as on the `/service/` timeline), `Host:`
+  district(s), place and format; the General Service Conference is left out. It is built from the entries, not from
+  the build's date window, so it changes only when the calendar does.
+- Never in it: servants' names, personal e-mails or phones, Zoom details, or a build date — its only dates are data
+  dates (the calendar's, the offices' `verified`), so the files change only when the data does. `npm run check` checks them like a page (contacts, full names, held files, links to this site).
 
 ---
 
