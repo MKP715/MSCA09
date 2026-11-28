@@ -32,7 +32,7 @@ footer.policy,Website & anonymity policy,Política del sitio y anonimato,
 footer.edit,Site files on GitHub,Archivos del sitio en GitHub,
 footer.webmail,Webmail login,Acceso al correo web,"Footer link below the footer e-mail (email_footer) to the web login of the Area's @msca09aa.org mailboxes (webmail_url in data/settings.csv)"
 search.title,Search the site,Buscar en el sitio,
-search.opensearch_name,MSCA09,MSCA09 Español,"The site search's name in a browser's list of search engines (/opensearch.xml and /es/opensearch.xml, src/pages/opensearch.11ty.js): 16 characters at most"
+search.opensearch_name,MSCA09,MSCA09 (español),"The site search's name in a browser's list of search engines (/opensearch.xml and /es/opensearch.xml, src/pages/opensearch.11ty.js): 16 characters at most"
 search.opensearch_description,"Search the website of Mid-Southern California Area 09 of Alcoholics Anonymous: meetings, events, districts, committees and service documents.","Busca en el sitio del Área 09 del Medio Sur de California de Alcohólicos Anónimos: reuniones, eventos, distritos, comités y documentos de servicio.",What a browser says about that search when it offers it
 search.placeholder,"Search meetings, districts, committees, documents…","Buscar reuniones, distritos, comités, documentos…",
 search.unavailable,Search is available on the published site. (It is built after the pages.),La búsqueda está disponible en el sitio publicado. (Se genera después de las páginas.),
