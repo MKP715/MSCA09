@@ -308,9 +308,9 @@ such section. To put a meeting there:
 - **The words people read go in `Note:` and `Nota:` lines.** The text under the `--` is never shown for a repeating
   meeting, so put the public description in those lines (what happens at the meeting, that no passcode is needed).
 - **A Zoom meeting with no passcode:** leave out the `Passcode:` line.
-- **A meeting the Area or one of its committees holds itself:** tell the webmaster first. The newcomers page, its FAQ,
-  the home page and `/llms.txt` say that Area 09 does not run meetings (`newcomers.area_body`, the FAQ answer
-  "Does Area 09 run meetings…", `home.new.lead`, `llms.note.meetings`), and those words have to change with it.
+- **Who holds it:** if you know, add an `Organizer:` line naming the group, office or committee (never a person), or
+  `Area 09` if the Area holds it. If you don't know, leave it out: the site's wording never says who holds the meetings
+  it lists (the FAQ says *most* meetings are held by groups), so it stays true either way.
 
 For example, the Plain Language Big Book Study (Mondays, 7:00–8:00 PM, on Zoom, all of 2027):
 
@@ -883,7 +883,7 @@ Conventions:
 
 `https://msca09aa.org/llms.txt` (English) and `/es/llms.txt` (Spanish) are a short plain-text map of the site in the
 [llms.txt](https://llmstxt.org) format, for AI assistants and other programs that someone points at the site: what
-Area 09 is, that it does not run A.A. meetings and how to find one, that times are Pacific, the anonymity rule, and
+Area 09 is, that it keeps no full meeting list and how to find a meeting, that times are Pacific, the anonymity rule, and
 lists of the key pages, the districts, the central offices, the officers' role e-mail addresses and the calendar
 files. Search engines do not need it (they read the pages and the sitemap), and it is not in the sitemap, the site
 search or the app.
