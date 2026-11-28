@@ -401,6 +401,8 @@ scripts: ["/assets/js/content.js"]
           <div class="mt-6 flex flex-wrap gap-2">
             <a href="{{ R['aa-es'].url if R['aa-es'] else 'https://www.aa.org/es' }}" target="_blank" rel="noopener" class="btn btn-white">{{ "newcomers.es_aa" | t(es) }}{% icon "external-link", "size-3.5 opacity-60" %}</a>
             <a href="{{ R['la-vina'].url if R['la-vina'] else 'https://www.aalavina.org/' }}" target="_blank" rel="noopener" class="btn bg-coral-950/30 text-white ring-1 ring-white/50 backdrop-blur-md hover:bg-coral-950/45">La Viña{% icon "external-link", "size-3.5 opacity-80" %}</a>
+            {#- the six Spanish-speaking districts (20–25), on the Spanish districts page like the rest of this section -#}
+            <a href="{{ '/districts/' | lurl(es) }}#spanish" class="btn bg-coral-950/30 text-white ring-1 ring-white/50 backdrop-blur-md hover:bg-coral-950/45"{% if L.code != "es" %} hreflang="es"{% endif %}>{% icon "map", "size-4" %}{{ "newcomers.es_districts" | t(es) }}</a>
             {%- if L.code != "es" %}<a href="{{ '/newcomers/' | lurl(es) }}" class="btn bg-coral-950/30 text-white ring-1 ring-white/50 backdrop-blur-md hover:bg-coral-950/45" hreflang="es">{{ "newcomers.es_page" | t(es) }}{% icon "arrow-right", "size-4" %}</a>{% endif %}
           </div>
         </div>
