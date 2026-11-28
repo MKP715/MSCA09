@@ -36,6 +36,11 @@ eleventyComputed:
 {%- set ttl = s | calTitle(L) -%}
 {#- a Spanish page whose entry has no Spanish title shows the English one: marked lang="en" -#}
 {%- set ttlEn = L.code == "es" and not s.title_es and s.language != "Spanish" -%}
+{#- a repeating entry named like a district or committee page ("District 2", "GSR School") says what it is in its main
+    heading ("District 2 business meeting", "Service school: GSR School"), so the two pages do not share their H1; its
+    <title> already carries the pattern (titleSuffix, src/_data/calendar.js). The breadcrumbs keep the short name -#}
+{%- set hubNamed = s.recurring and not ttlEn and (((districts.list if districts else []) | find("name_" + L.code, ttl)) or ((committees.list if committees else []) | find("name_" + L.code, ttl))) -%}
+{%- set h1 = ((("calendar.h1.district" | t(L, { title: ttl })) if s.type == "District" else ("calendar.h1.hub" | t(L, { title: ttl, type: s | calTypeLabel(L) })))) if hubNamed else ttl -%}
 {#- the flyer labelled in the page's language ("IMG: Flyer (Spanish) https://…") leads: cover, then gallery -#}
 {%- set flyers = (s | calLoc("flyers", L)) or s.flyers or [] -%}
 {%- set flyer = flyers[0] if flyers.length else null -%}
@@ -86,7 +91,7 @@ eleventyComputed:
           {% if s.status == "cancelled" %}<span class="chip chip-accent" style="{{ 'red' | accent }}">{% icon "ban", "size-3.5" %}{{ "calendar.cancelled" | t(L) }}</span>{% endif %}
           {% if s.status == "postponed" %}<span class="chip chip-accent" style="{{ 'amber' | accent }}">{% icon "hourglass", "size-3.5" %}{{ "calendar.postponed" | t(L) }}</span>{% endif %}
         </div>
-        <h1 class="mt-5 font-display text-4xl font-extrabold tracking-tight text-balance break-words text-ink-950 sm:text-5xl 2xl:text-6xl" data-pagefind-weight="10"{% if ttlEn %} lang="en"{% endif %}>{{ ttl }}</h1>
+        <h1 class="mt-5 font-display text-4xl font-extrabold tracking-tight text-balance break-words text-ink-950 sm:text-5xl 2xl:text-6xl" data-pagefind-weight="10"{% if ttlEn %} lang="en"{% endif %}>{{ h1 }}</h1>
         {%- if L.code == "es" and s.title_es and s.title_es != s.title %}
         <p class="mt-2 text-sm text-ink-500" lang="en">{{ s.title }}</p>
         {%- endif %}

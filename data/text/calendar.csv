@@ -387,6 +387,8 @@ calendar.meta.type.event,A.A. event,evento de A.A.,"Event page description: what
 calendar.meta.type.other,A.A. event,evento de A.A.,"Event page description: what an entry of calendar type ""Other"" is, after its title in brackets (""District 5 (…): …""). Empty = the type's label"
 calendar.meta_title.untranslated,{title},{type}: {title},"Search-result title of a Spanish event page whose entry has no Spanish title: the type's label first, so the title says something in Spanish (""Taller: 12 Concepts Workshop – …"")"
 calendar.title_suffix.district,"business meeting, {rule}","reunión de negocios, {rule}","After the title of a district's repeating meeting named like the district page (""District 5 – business meeting, Every 2nd Monday""), so the two pages do not share a search-result title"
+calendar.h1.district,{title} business meeting,Reunión de negocios del {title},"Main heading of a district's repeating meeting named like the district page (""District 5 business meeting""), so the two pages do not share their heading; the breadcrumbs keep the name"
+calendar.h1.hub,{type}: {title},{type}: {title},"Main heading of another repeating entry named like a committee page (""Service school: GSR School""), for the same reason"
 calendar.place_varies,place varies,el lugar cambia,Area meeting: a different district hosts each month
 calendar.title_es.msca09-area-meeting,MSCA09 Area Meeting,Reunión del Área MSCA09,Spanish title for a calendar entry without Title-ES (key = calendar.title_es.<page slug>)
 calendar.title_es.service-study,Service Study,Estudio de servicio,Spanish title for a calendar entry without Title-ES (key = calendar.title_es.<page slug>)
