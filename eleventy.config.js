@@ -8,8 +8,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { HtmlBasePlugin } from "@11ty/eleventy";
-import { registerFilters } from "./src/_lib/filters.js";
-import { registerShortcodes } from "./src/_lib/shortcodes.js";
+import { registerFilters, accentClasses } from "./src/_lib/filters.js";
+import { registerShortcodes, iconSprite } from "./src/_lib/shortcodes.js";
 import { readCsv, resetCsvProblems } from "./src/_lib/csv.js";
 import { dictionary, t } from "./src/_lib/i18n.js";
 
@@ -114,6 +114,16 @@ export default async function (eleventyConfig) {
 
   registerFilters(eleventyConfig);
   registerShortcodes(eleventyConfig);
+
+  // Lighter pages, the same look: each page's icons drawn once in a sprite after <body> ({% icon %} writes <use>;
+  // other files get standalone icons back), and each accent style (| accent) as its class from site.css.
+  eleventyConfig.addTransform("icon-sprite", function (content) {
+    return iconSprite(content, this.page && this.page.outputPath);
+  });
+  eleventyConfig.addTransform("accent-classes", function (content) {
+    const out = (this.page && this.page.outputPath) || "";
+    return typeof out === "string" && out.endsWith(".html") ? accentClasses(content) : content;
+  });
 
   // Each build starts clean, then records what scripts/check-site.mjs needs to know:
   // the path prefix and output folder it was built with, and problems in data/*.csv.

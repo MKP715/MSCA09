@@ -837,6 +837,11 @@ Conventions:
   (reading `title_es` on Spanish pages). Both fill in `{panel}`, `{years}` and `{previous_panel}` from settings.
 - Internal links are written as `/path/` and passed through `| lurl(lang)`.
 - Colours come from palette names (`ocean iris coral sun sage copper blush lilac sea`) set with `style="{{ color | accent }}"`.
+  The build turns each such style into `class="ac-<colour>"` (the `accentClasses` transform; the classes are in
+  `site.css`, one per name of `ACCENTS` in `src/_lib/filters.js`: a new colour there needs its class too).
+- Icons: `{% icon "name", "classes" %}` (Lucide) writes `<svg class="lucide …"><use href="#i-name"/></svg>`; the
+  `iconSprite` transform gives each page one hidden sprite with the icons it uses, right after `<body>`, also those in
+  its `<template>`s and JSON. Markup a script builds from data takes `iconSvg()` (the whole drawing) instead.
 - Data files in `src/_data/` must have a single default export.
 - Notices that only the browser can know are true ("This event has ended", "Happening now", "Nothing is scheduled
   right now", "The calendar didn't load", a city finder's "No city found") are never sent as page text. AI answer
