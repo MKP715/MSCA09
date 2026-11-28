@@ -13,7 +13,7 @@
     {%- set host = C.districts | find("slug", o.district) %}
     <li data-hide-after="{{ o.end }}" data-when="{{ o.start }}" data-until="{{ o.end }}">
       <a href="{{ o.url | lurl(L) }}" class="group mt-3 block">
-        <h3 class="font-display text-2xl leading-tight font-extrabold text-balance text-white group-hover:underline">{{ o | calTitle(L) }}</h3>
+        <h3 class="font-display text-2xl leading-tight font-extrabold text-balance text-white group-hover:underline"{% if L.code == "es" and not o.title_es and o.language != "Spanish" %} lang="en"{% endif %}>{{ o | calTitle(L) }}</h3>
       </a>
       <p class="mt-2 flex items-center gap-2 text-white/90">{% icon "calendar-days", "size-4 shrink-0" %}<span class="inline-block first-letter:uppercase">{{ o.start | dt("long", L) }}</span></p>
       <p class="mt-1 flex items-center gap-2 text-white/90">{% icon "clock", "size-4 shrink-0" %}<span>{{ o | calLoc("timeLabel", L) }} · {{ "time.pacific" | t(L) }}</span></p>

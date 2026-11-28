@@ -37,6 +37,11 @@
 -#}
 {%- from "macros/ui.njk" import shareButton -%}
 
+{#- lang="…" on a title shown in the other language: a Spanish page shows the English title of a document that has no
+    Spanish one (unless the document itself is in Spanish: its English-column title is then often a file name), an English
+    page the Spanish title of one with no English title -#}
+{% macro docTitleLang(d, L) %}{% if (L.code or L) == "es" and not d.title_es and d.title and d.language != "Spanish" %} lang="en"{% elif (L.code or L) != "es" and not d.title and d.title_es %} lang="es"{% endif %}{% endmacro %}
+
 {#- Small coloured language / format badges. -#}
 {% macro docBadges(doc, lang) %}
 {%- set lk = doc.language | docLang -%}
@@ -51,7 +56,7 @@
 <a href="{{ d.url }}" target="_blank" rel="noopener" class="doc-row group {{ 'doc-row-compact' if o.compact }}" style="{{ d.color | accent }}">
   <span class="doc-ico">{% icon d.icon or "file-text", "size-5" %}</span>
   <span class="min-w-0 flex-1">
-    <span class="doc-title">{{ d | docTitle(L) }}</span>
+    <span class="doc-title"{{ docTitleLang(d, L) }}>{{ d | docTitle(L) }}</span>
     <span class="doc-meta">
       {%- if o.showCategory %}<span class="font-semibold text-(--a-700)">{{ d | loc("cat", L) }}</span>{% endif -%}
       {%- if when %}<span>{{ when }}</span>{% endif -%}
@@ -77,7 +82,7 @@
     <span class="doc-badges">{{ docBadges(d, L) }}</span>
   </span>
   <span class="doc-card-cat">{{ d | loc("cat", L) }}{% if d.meeting_type %} · {{ d.meeting_type | docMeeting(L) }}{% endif %}</span>
-  <span class="doc-card-title">{{ d | docTitle(L) }}</span>
+  <span class="doc-card-title"{{ docTitleLang(d, L) }}>{{ d | docTitle(L) }}</span>
   <span class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-2 text-[13px] text-ink-500">
     {%- if when %}<span class="inline-flex items-center gap-1">{% icon "calendar", "size-3.5 opacity-70" %}{{ when }}</span>{% endif -%}
     {%- if d.size_kb %}<span>{{ d.size_kb | docSize(L) }}</span>{% endif -%}
@@ -159,7 +164,7 @@
 <div class="doc-row doc-row-pair group/pair {{ 'doc-row-compact' if o.compact }}{{ ' doc-row-share' if o.share }}" {% if not o.inherit %}style="{{ d.color | accent }}"{% endif %}>
   <span class="doc-ico">{% if o.sprite %}<svg class="lucide size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#doc-ico-{{ d.icon or 'file-text' }}"></use></svg>{% else %}{% icon d.icon or "file-text", "size-5" %}{% endif %}</span>
   <span class="min-w-0 flex-1">
-    <a href="{{ d.url }}" target="_blank" rel="noopener" class="doc-title doc-pair-link">{{ d | docTitle(L) }}<span class="sr-only"> — {{ d.language | docLangName(L) }} {{ "documents.new_tab" | t(L) }}</span></a>
+    <a href="{{ d.url }}" target="_blank" rel="noopener" class="doc-title doc-pair-link"><span{{ docTitleLang(d, L) }}>{{ d | docTitle(L) }}</span><span class="sr-only"> — {{ d.language | docLangName(L) }} {{ "documents.new_tab" | t(L) }}</span></a>
     <span class="doc-meta">
       {%- if o.showCategory %}<span class="font-semibold text-(--a-700)">{{ d | loc("cat", L) }}</span>{% endif -%}
       {%- if when %}<span>{{ when }}</span>{% endif -%}

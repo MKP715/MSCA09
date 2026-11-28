@@ -142,6 +142,8 @@
 {%- set v = o.variant or "default" -%}
 {%- set tag = o.tag or "article" -%}
 {%- set title = occ | calTitle(L) -%}
+{#- a Spanish card of an entry with no Spanish title shows the English one: marked lang="en" (as on event.njk) -#}
+{%- set tl = ' lang="en"' if ((L.code or L) == "es" and not occ.title_es and occ.language != "Spanish") else "" -%}
 {#- Spanish cards show the flyer labelled Spanish (IMG: Flyer (Spanish) …) when there is one -#}
 {%- set cover = occ | calLoc("flyer", L) -%}
 {%- set cancelled = occ.status == "cancelled" -%}
@@ -192,7 +194,7 @@
           <img src="/assets/img/logo/logo-{{ L.code or L }}-160.webp" alt="" class="ev-poster__logo" loading="lazy" decoding="async" width="160" height="160">
           <span class="ev-poster__icon">{% icon occ.icon or "calendar", "size-40" %}</span>
           <span class="ev-poster__type">{% icon occ.icon or "calendar", "size-3.5" %}{{ occ | calTypeLabel(L) }}</span>
-          <span class="ev-poster__title">{{ title }}</span>
+          <span class="ev-poster__title"{{ tl | safe }}>{{ title }}</span>
           <span class="ev-poster__when"><span class="capitalize">{{ occ.start | dt("wkd", L) | replace(".", "") }}</span> {{ occ.start | dt("short", L) | replace(".", "") }}{% if occ.city %} · {{ occ.city }}{% endif %}</span>
         </div>
         {%- endif %}
@@ -211,7 +213,7 @@
       <div class="flex flex-wrap items-center gap-1.5">
         <span class="ev-type">{% icon occ.icon or "calendar", "size-3.5" %}{{ occ | calTypeLabel(L) }}</span>
       </div>
-      <{{ hx }} class="ev-title">{{ title }}</{{ hx }}>
+      <{{ hx }} class="ev-title"{{ tl | safe }}>{{ title }}</{{ hx }}>
       <p class="ev-meta">{% icon "clock", "size-4 shrink-0" %}<span{% if dl.length %} data-date-when{% endif %}>{{ _when(occ, L) }}</span></p>
       {%- if o.details and (occ | calLoc("pattern", L)) %}
       <p class="ev-meta">{% icon "repeat", "size-4 shrink-0" %}<span>{{ occ | calLoc("pattern", L) }}</span></p>
@@ -232,7 +234,7 @@
     {{ dateBadge({ iso: occ.start, lang: L, color: occ.color, size: "sm" }) }}
     <span class="min-w-0 flex-1">
       <span class="flex items-center gap-2">
-        <span class="ev-row__title">{{ title }}</span>
+        <span class="ev-row__title"{{ tl | safe }}>{{ title }}</span>
       </span>
       <span class="ev-row__meta">{{ _when(occ, L) }}</span>
       <span class="ev-row__place">{{ _place(occ, L) }}</span>
@@ -249,7 +251,7 @@
           <span class="ev-type">{% icon occ.icon or "calendar", "size-3.5" %}{{ occ | calTypeLabel(L) }}</span>
           <span data-rel hidden class="rel-badge"></span>{{ _status(occ, L) }}
         </div>
-        <h3 class="ev-title mt-2">{{ title }}</h3>
+        <h3 class="ev-title mt-2"{{ tl | safe }}>{{ title }}</h3>
         <p class="ev-meta">{% icon "clock", "size-4 shrink-0" %}<span>{{ _when(occ, L) }}</span></p>
         {%- if occ.recurring and (occ | calLoc("pattern", L)) %}
         <p class="ev-meta">{% icon "repeat", "size-4 shrink-0" %}<span>{{ occ | calLoc("pattern", L) }}</span></p>

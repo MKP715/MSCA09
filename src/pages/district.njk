@@ -465,7 +465,7 @@ eleventyComputed:
             <div class="dx-link-card" style="{{ ('coral' if (o.language or '') | lower == 'spanish' else 'sea') | accent }}">
               <span class="icon-tile-soft">{% icon "building-2", "size-5" %}</span>
               <span class="min-w-0 flex-1">
-                <span class="block font-display text-lg leading-snug font-bold text-ink-950">{{ o | loc("name", L) }}</span>
+                <span class="block font-display text-lg leading-snug font-bold text-ink-950"{% if (o.language or "") | lower == "spanish" and L.code != "es" %} lang="es"{% endif %}>{{ o | loc("name", L) }}</span>
                 {%- if o.phone %}<a href="{{ o.phone | telHref }}" class="mt-1.5 inline-flex items-center gap-1.5 text-[15px] font-bold text-(--a-800) hover:underline">{% icon "phone", "size-4" %}{{ o.phone }}</a>{% set pl = o | loc("phone_label", L) %}{% if pl %} <span class="text-sm text-ink-500">· {{ pl }}</span>{% endif %}{% endif %}
                 {% if o.url %}<a href="{{ o.url }}" target="_blank" rel="noopener" class="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ocean-700 hover:underline">{% icon "globe", "size-4" %}{{ o.url | hostname }}</a>{% endif %}
               </span>

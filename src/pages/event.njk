@@ -224,7 +224,8 @@ eleventyComputed:
       {%- if s.about_html %}
       <section class="reveal">
         <h2 class="mb-4 font-display text-2xl font-bold text-ink-950">{{ ("calendar.event.what_happened" if isPastOneOff else "calendar.event.about") | t(L) }}</h2>
-        <div class="about-text card p-6 sm:p-8" {% if L.code == "es" %}lang="{{ 'es' if s.language == 'Spanish' else 'en' }}"{% endif %}>{{ s.about_html | ownLinks(L) | safe }}</div>
+        {#- lang only for an announcement in one language other than the page's (a bilingual one has both) -#}
+        <div class="about-text card p-6 sm:p-8"{% if s.language == "Spanish" and L.code != "es" %} lang="es"{% elif L.code == "es" and s.language != "Spanish" and s.language != "Bilingual" %} lang="en"{% endif %}>{{ s.about_html | ownLinks(L) | safe }}</div>
         {%- if L.code == "es" and s.language != "Spanish" %}<p class="mt-2 text-sm text-ink-500">{{ "calendar.event.as_written" | t(L) }}</p>{% endif %}
       </section>
       {%- endif %}

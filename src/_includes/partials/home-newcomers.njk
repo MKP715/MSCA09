@@ -45,7 +45,7 @@
             <a href="{{ o.tel }}" class="hm-call-card group" style="{{ ('coral' if o.spanish else 'ocean') | accent }}">
               <span class="hm-call-ico">{% icon "phone", "size-5" %}</span>
               <span class="min-w-0 flex-1">
-                <span class="block text-[15px] leading-snug font-semibold text-ink-900">{{ o | loc("name", L) }}</span>
+                <span class="block text-[15px] leading-snug font-semibold text-ink-900"{% if o.spanish and L.code != "es" %} lang="es"{% endif %}>{{ o | loc("name", L) }}</span>
                 <span class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-500">
                   {%- if dists %}<span>{{ "home.new.districts" | t(L, { list: dists }) }}</span>{% endif %}
                   {%- if o.spanish %}<span class="chip chip-accent px-2 py-0.5">{{ "language.spanish" | t(L) }}</span>{% endif %}
