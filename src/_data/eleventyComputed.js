@@ -17,11 +17,29 @@
 //  - altNoindex: true when the same page in the other language is kept out of search engines,
 //    so base.njk and the sitemap link no language alternate (front matter `altNoindex: true`;
 //    the English Delegate's Corner posts get it automatically, their Spanish copies are noindex).
+//  - altIndexable: true when the same page in the other language exists and search engines may index it, by the same
+//    test as the sitemap (sitemapEntries in eleventy.config.js), and altNoindex is not set: only then does base.njk
+//    link it as a language alternate (hreflang, og:locale:alternate), so the page and the sitemap always agree.
 //  - editSource: the file a volunteer edits to change what this page shows (footer link).
 //    A page may set `source:` in its front matter ("data/faq.csv", or a folder ending in "/").
-import { LANGS, t } from "../_lib/i18n.js";
+import { LANGS, t, altUrl } from "../_lib/i18n.js";
 
 const pickLang = (data) => data.lang || data.entry?.lang || LANGS[0];
+
+// The addresses search engines may index, as the sitemap counts them (sitemapEntries in eleventy.config.js): pages in
+// collections (forwarding pages never are) whose address ends in "/", without noindex, and no event page of a series
+// marked noindex. Worked out once per build (one collections.all array).
+const indexableUrls = new WeakMap();
+function indexableSet(all) {
+  if (!Array.isArray(all)) return new Set();
+  let set = indexableUrls.get(all);
+  if (!set) {
+    const noindex = (p) => !!p.data?.noindex || !!(/^\/(es\/)?events\//.test(p.url) && p.data?.entry?.item?.noindex);
+    set = new Set(all.filter((p) => p.url && p.url.endsWith("/") && !p.data?.eleventyExcludeFromCollections && !noindex(p)).map((p) => p.url));
+    if (all.length) indexableUrls.set(all, set);
+  }
+  return set;
+}
 
 // The English path of the page ("/es/districts/d05/" → "/districts/d05/").
 const enPath = (data) => String(data.page?.url || "/").replace(/^\/es(\/|$)/, "/");
@@ -86,6 +104,12 @@ export default {
     // src/content/delegate/*.md: the Spanish copy repeats the English text and is noindex (delegate.11tydata.js)
     const input = String(data.page?.inputPath || "").replace(/\\/g, "/");
     return /(^|\/)src\/content\/delegate\/[^/]+\.md$/i.test(input) && pickLang(data).code === "en";
+  },
+  altIndexable: (data) => {
+    // (collections.all is read first, so Eleventy works this out once the collections exist)
+    const set = indexableSet(data.collections?.all);
+    if (data.altNoindex || !data.page?.url) return false;
+    return set.has(altUrl(data.page.url, pickLang(data)));
   },
   searchType: (data) => {
     const p = enPath(data);

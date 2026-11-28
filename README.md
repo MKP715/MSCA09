@@ -855,7 +855,10 @@ Conventions:
   (`data-msca-volatile`) and the day in its footnote (`calendar.footnote`, marked `data-lastmod-skip`).
 - Search engines: a page with `noindex: true` gets no canonical or hreflang links and stays out of the
   sitemap; `altNoindex: true` drops the hreflang alternates when the other-language copy is noindex (the
-  English Delegate's Corner posts get it automatically). `searchExclude: true` keeps a page out of the site search only.
+  English Delegate's Corner posts get it automatically). The alternates (hreflang, `og:locale:alternate`) are also
+  left out by themselves when the other-language copy does not exist or is noindex (`altIndexable`, the sitemap's
+  own test), and `npm run check` stops the deploy when the pages, the canonical addresses and the sitemap disagree.
+  `searchExclude: true` keeps a page out of the site search only.
 - Titles: `meta_title_key` (or a computed `metaTitle`) gives a page a longer title for `<title>` and `og:title` only;
   the heading, breadcrumbs, share buttons and site search keep `title`. `title_suffix_key` replaces `site.title_suffix`
   after it (the Forum pages use `prf.title_suffix`), and the suffix is added only while the whole title, ` · ` and

@@ -16,7 +16,8 @@
     noindex       true to keep a page out of search engines (and out of the site search); such a page (and the
                   404 page) gets no canonical or hreflang links
     altNoindex    true when the same page in the other language is noindex: no hreflang alternates are linked
-                  (set automatically for the English Delegate's Corner posts, see _data/eleventyComputed.js)
+                  (set automatically for the English Delegate's Corner posts, see _data/eleventyComputed.js; the
+                  alternates are also left out by themselves when that page does not exist or is noindex: altIndexable)
     searchExclude true to keep a page out of the site search only (past one-off events are left out automatically)
     source        the file volunteers edit to change this page, for the footer's "Edit" link (see _data/eleventyComputed.js)
     ogImage       path to a link-preview image (default: the site's picture, social-card.jpg, or social-card-es.jpg on
@@ -64,7 +65,8 @@
 {%- set desc = description or ("site.description" | t(L)) -%}
 {%- set alt = page.url | altUrl(L) -%}
 {#- Search engines: a noindex page (and the 404 page) names no canonical address and no language alternates;
-    a page whose other-language copy is noindex names only itself. -#}
+    a page whose other-language copy does not exist or is noindex names only itself (altIndexable,
+    _data/eleventyComputed.js: the sitemap's own test, so the page and the sitemap name the same alternates). -#}
 {%- set indexable = not (noindex or page.url == "/404.html") -%}
 <!doctype html>
 {#- data-alt: this page in the other language (the installed app's start below); data-no-auto-reload: a page with a form
@@ -90,7 +92,7 @@
   {#- lets search results and Discover show the page's picture (a flyer, the Forum photo) large, not as a small thumbnail #}
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="{{ page.url | absUrl(site.url + '/') }}">
-  {%- if not altNoindex %}
+  {%- if altIndexable %}
   <link rel="alternate" hreflang="{{ L.htmlLang }}" href="{{ page.url | absUrl(site.url + '/') }}">
   <link rel="alternate" hreflang="{{ 'es' if lc == 'en' else 'en' }}" href="{{ alt | absUrl(site.url + '/') }}">
   <link rel="alternate" hreflang="x-default" href="{{ (alt if lc == 'es' else page.url) | absUrl(site.url + '/') }}">
@@ -113,6 +115,10 @@
   <meta property="og:description" content="{{ desc | strip | truncate(200) }}">
   <meta property="og:url" content="{{ page.url | absUrl(site.url + '/') }}">
   <meta property="og:locale" content="{{ 'es_US' if lc == 'es' else 'en_US' }}">
+  {%- if indexable and altIndexable %}
+  {#- the same page in the other language, as the hreflang alternates above (Facebook can show its card to readers of that language) #}
+  <meta property="og:locale:alternate" content="{{ 'en_US' if lc == 'es' else 'es_US' }}">
+  {%- endif %}
   {#- a page without a picture of its own gets the site's picture in the page's language #}
   <meta property="og:image" content="{{ (ogImage or ('/assets/img/social-card-es.jpg' if lc == 'es' else '/assets/img/social-card.jpg')) | absUrl(site.url + '/') }}">
   {%- if not ogImage %}
