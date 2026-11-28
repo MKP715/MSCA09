@@ -118,7 +118,7 @@ documents.meeting.asa,Assembly (ASA),Asamblea (ASA),Area Service Assembly
 documents.meeting.board,Board,Junta,Area Board of Directors
 documents.cat_eyebrow,Document library,Biblioteca de documentos,
 documents.cat_description,"{shelf}: {n} documents of Mid-Southern California Area 09 of A.A., {first}–{last}, in English and Spanish.","{shelf}: {n} documentos del Área 09 del Medio Sur de California de A.A., {first}–{last}, en inglés y en español.",For search engines
-documents.cat_title,"{shelf} – Area documents, {first}–{last}","{shelf} – documentos del Área, {first}–{last}","Search-result and link-preview title of a shelf page (the heading stays the shelf's name); ' · A.A. Area 09' is added after it, so the Area's number is not repeated. Keep {shelf}, {first} and {last}"
+documents.cat_title,"{shelf} – A.A. Area 09 documents, {first}–{last}","{shelf} – documentos del Área 09 de A.A., {first}–{last}","Search-result and link-preview title of a shelf page (the heading stays the shelf's name). It names A.A. Area 09 itself, so nothing is added after it (a long shelf name used to lose the Area's number). Keep {shelf}, {first} and {last}"
 documents.cat_years_nav,Years on this shelf,Años en esta sección,
 documents.cat_jump,Jump to a year,Ir a un año,
 documents.cat_other,Other shelves,Otras secciones,
