@@ -105,7 +105,8 @@ export default function (eleventyConfig) {
   // name is given only when the Location starts with a venue (never the city).
   // The organizer is the organization(s) the entry's Organizer: lines name (data/organizers.csv: official name in the
   // page's language and official website); without such a line, the Area for the types that only the Area holds
-  // (AREA_HOSTED), else the one district that hosts it (the page's "Hosted by"). Never a person, and no performer:
+  // (AREA_HOSTED), followed by the districts the page shows as hosting it ("Hosted by District 10"), else the one
+  // district that hosts it (the page's "Hosted by"). Never a person, and no performer:
   // the speakers are A.A. members, and a host is not a performer. No stand-in image or place name either: Google wants
   // the event's own picture and the venue's real name, or nothing.
   // The price (offers) is given only when the Cost: line states one plainly (offersOf), with the registration or ticket
@@ -158,11 +159,12 @@ export default function (eleventyConfig) {
   // @id of the Organization on that district page (dxOrgLd, src/_lib/plugins/districts.js), so search engines know
   // they are the same district. None for the Area's business (types of the "area" group, e.g. the Foro: a district
   // hosts it for the Area) or a shared event.
+  // The Area's own meetings that districts host (an ASC or Assembly "Hosted by District 10"): the Area first, then each
+  // active host district in the same shape (hostedAreaOrganizers), as the page names them.
   const districtRows = new Map(readCsv("districts.csv").map((r) => [r.slug, r]));
-  const districtOrganizer = (s, L) => {
-    if (s.group === "area") return null;
-    const slugs = [...new Set([...(s.ownDistricts || []), ...(s.hosts || [])])];
-    const row = slugs.length === 1 ? districtRows.get(slugs[0]) : null;
+  const districtSlugs = (s) => [...new Set([...(s.ownDistricts || []), ...(s.hosts || [])])];
+  const districtOrg = (slug, L) => {
+    const row = districtRows.get(slug);
     if (!row || (row.status || "active").toLowerCase() !== "active") return null;
     return {
       "@type": "Organization",
@@ -171,6 +173,15 @@ export default function (eleventyConfig) {
       url: `${base}${L === "es" ? "/es" : ""}/districts/${row.slug}/`,
       parentOrganization: { "@id": `${base}/#organization` },
     };
+  };
+  const districtOrganizer = (s, L) => {
+    if (s.group === "area") return null;
+    const slugs = districtSlugs(s);
+    return slugs.length === 1 ? districtOrg(slugs[0], L) : null;
+  };
+  const hostedAreaOrganizers = (s, L) => {
+    const hosts = districtSlugs(s).map((d) => districtOrg(d, L)).filter(Boolean);
+    return hosts.length ? [areaOrg(L), ...hosts] : areaOrg(L);
   };
   // The price, only when the Cost: line states one plainly: "Free" / "Gratis" → 0, or a single "$NN" at the start
   // ("$70", "$25 per person") → NN, in US dollars. "Registration $70; Saturday banquet $65; …" → 70: the registration
@@ -246,10 +257,11 @@ export default function (eleventyConfig) {
       inLanguage: s.language === "Spanish" ? "es" : s.language === "Bilingual" ? ["en", "es"] : "en",
       location: place,
     };
-    // the organizations the entry's Organizer: lines name; else the Area for its own types; else the one host district
+    // the organizations the entry's Organizer: lines name; else the Area for its own types (with the districts that
+    // host it); else the one host district
     const named = (s.organizers || []).map((x) => orgLd(x, L));
     if (named.length) out.organizer = named.length === 1 ? named[0] : named;
-    else if (AREA_HOSTED.includes(s.type)) out.organizer = areaOrg(L);
+    else if (AREA_HOSTED.includes(s.type)) out.organizer = hostedAreaOrganizers(s, L);
     else {
       const host = districtOrganizer(s, L);
       if (host) out.organizer = host;

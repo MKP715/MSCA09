@@ -883,7 +883,8 @@ Conventions:
 - District pages also describe the district as an Organization (`dxOrgLd` in `src/_lib/plugins/districts.js`): its
   name in both languages, page, role e-mail, own website and founding year from `data/districts.csv`, as part of the
   Area. Its `@id` (`/districts/<slug>/#organization`, the same in both languages) is also on the Event organizer the
-  calendar writes for a district's event, so search engines join the two. No address, map position or area served.
+  calendar writes for a district's event, and after the Area on an Area meeting the district hosts (an ASC or
+  Assembly "Hosted by District 10"), so search engines join the two. No address, map position or area served.
 
 ### The guide for AI assistants (`/llms.txt`)
 
