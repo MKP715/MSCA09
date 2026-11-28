@@ -376,8 +376,8 @@ about.stat_districts_sub,{en} English-speaking · {es} Spanish-speaking,{en} de 
 about.stat_counties_value,4,4,
 about.stat_counties,Counties,Condados,
 about.stat_counties_sub,"Orange, Riverside, San Bernardino and part of Los Angeles","Orange, Riverside, San Bernardino y parte de Los Ángeles",
-about.stat_committees,Standing & coordinate committees,Comités permanentes y coordinados,
-about.stat_committees_sub,{standing} standing · {coordinate} coordinate,{standing} permanentes · {coordinate} coordinados,"Counted from data/committees.csv (schools count as standing committees, as in the Guidelines)"
+about.stat_committees,Committees & service schools,Comités y escuelas de servicio,"The number above it counts the standing committees, the service schools and the coordinate committees of data/committees.csv"
+about.stat_committees_sub,{standing} standing · {schools} service schools · {coordinate} coordinate,{standing} permanentes · {schools} escuelas de servicio · {coordinate} coordinados,"Counted from data/committees.csv (category standing, school and coordinate), the same split as the About text, the Service page and the Structure page (17 standing committees and 2 service schools)"
 about.stat_committees_sub_any,"Standing, coordinate and more","Permanentes, coordinados y más",
 about.stat_officers_value,7,7,
 about.stat_officers,Area officers,Oficiales del Área,
