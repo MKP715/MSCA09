@@ -335,6 +335,7 @@ calendar.event.as_written,Shown as written in the Area calendar.,Se muestra tal 
 calendar.event.documents,Documents & links,Documentos y enlaces,
 calendar.event.am_papers,Agenda & minutes,Agenda y actas,"Heading on an Area meeting's page (Assembly, ASC …) over its agenda and minutes from the document library; left out while there are none"
 calendar.event.am_hint,"Every Area meeting of Panel {panel}, with agendas, flyers and minutes","Cada reunión del Área del Panel {panel}, con agendas, volantes y actas","Box on an Area meeting's page, above the link to /service/area-meetings/"
+calendar.event.am_hint_other,"Area meetings of the current panel (Panel {panel}), with agendas, flyers and minutes","Las reuniones del Área del panel actual (Panel {panel}), con agendas, volantes y actas","Same box, on a meeting held outside the current panel's years (am_hint would read as if the meeting belonged to the current panel)"
 calendar.event.am_minutes_year,Minutes of {year},Actas de {year},"Same box, on a meeting of an earlier panel: link to that year on /documents/minutes/"
 calendar.event.pdf,PDF document,Documento PDF,
 calendar.event.drive,Google Drive,Google Drive,

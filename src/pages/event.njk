@@ -60,6 +60,8 @@ eleventyComputed:
 {%- set amKind = (s | svcKind(s)) if (not s.recurring and s.type in ["Area", "Area Committee", "Assembly", "Foro", "Servathon", "Area Event"]) else "" -%}
 {%- set amYear = (s.startDate or "").slice(0, 4) -%}
 {%- set amEarlier = amYear and (amYear | int) < ((site.panel_years | svcYears)[0] or 0) -%}
+{#- held in a year of the current panel: else the box names Panel {panel} as the current panel, not as this meeting's -#}
+{%- set amInPanel = amYear and ((amYear | int) in (site.panel_years | svcYears)) -%}
 
 {#- ======================================================== hero -#}
 <section class="ev-hero relative isolate overflow-hidden" style="{{ s.color | accent }}">
@@ -229,8 +231,9 @@ eleventyComputed:
       {%- if s.about_html %}
       <section class="reveal">
         <h2 class="mb-4 font-display text-2xl font-bold text-ink-950">{{ ("calendar.event.what_happened" if isPastOneOff else "calendar.event.about") | t(L) }}</h2>
-        {#- lang only for an announcement in one language other than the page's (a bilingual one has both) -#}
-        <div class="about-text card p-6 sm:p-8"{% if s.language == "Spanish" and L.code != "es" %} lang="es"{% elif L.code == "es" and s.language != "Spanish" and s.language != "Bilingual" %} lang="en"{% endif %}>{{ s.about_html | ownLinks(L) | safe }}</div>
+        {#- lang="en" on a Spanish page unless the meeting is Spanish or bilingual. Nothing on an English page: s.language
+            is the language the meeting is held in, and many Spanish meetings are announced in English -#}
+        <div class="about-text card p-6 sm:p-8"{% if L.code == "es" and s.language != "Spanish" and s.language != "Bilingual" %} lang="en"{% endif %}>{{ s.about_html | ownLinks(L) | safe }}</div>
         {%- if L.code == "es" and s.language != "Spanish" %}<p class="mt-2 text-sm text-ink-500">{{ "calendar.event.as_written" | t(L) }}</p>{% endif %}
       </section>
       {%- endif %}
@@ -263,9 +266,12 @@ eleventyComputed:
       {#- an Area meeting (Assembly, ASC, Pre-Conference …): its agenda and minutes from the document library, the same
           files /service/area-meetings/ lists for it (svcAgendaFor / svcMinutesFor, src/_lib/plugins/service.js). Left
           out while the library has none: no "not posted yet" sentence (it would be false once they are posted) -#}
+      {#- only for the kinds whose papers are filed by meeting type (Assemblies, ASCs): for any other kind (Servathon,
+          orientation, Foro …) svcAgendaFor would take any agenda of that month, e.g. the next day's Assembly's -#}
       {%- if amKind %}
-      {%- set amAgenda = documents | svcAgendaFor(s.startDate, amKind) %}
-      {%- set amMins = (documents | svcMinutesFor(s.startDate, amKind)) if amKind in ["asa", "election", "shareback", "asc", "budget", "preconf"] else [] %}
+      {%- set amPaperKinds = ["asa", "election", "shareback", "asc", "budget", "preconf"] %}
+      {%- set amAgenda = (documents | svcAgendaFor(s.startDate, amKind)) if amKind in amPaperKinds else [] %}
+      {%- set amMins = (documents | svcMinutesFor(s.startDate, amKind)) if amKind in amPaperKinds else [] %}
       {%- if amAgenda.length or amMins.length %}
       <section id="minutes" class="reveal scroll-mt-28" aria-labelledby="minutes-title">
         <h2 id="minutes-title" class="mb-4 font-display text-2xl font-bold text-ink-950">{{ "calendar.event.am_papers" | t(L) }}</h2>
@@ -409,7 +415,7 @@ eleventyComputed:
       {%- if amKind %}
       <section class="sub-card" style="{{ 'ocean' | accent }}">
         <span class="icon-tile size-10">{% icon "calendar-range", "size-5" %}</span>
-        <p class="min-w-0 text-sm text-ink-700"><span class="block font-semibold text-ink-900">{{ "calendar.event.am_hint" | t(L) }}</span> <a href="{{ '/service/area-meetings/' | lurl(L) }}" class="font-semibold text-ocean-700 hover:underline">{{ "service.am.title" | t(L) }}</a>{% if amEarlier %} · <a href="{{ '/documents/minutes/' | lurl(L) }}#y{{ amYear }}" class="font-semibold text-ocean-700 hover:underline">{{ "calendar.event.am_minutes_year" | t(L, { year: amYear }) }}</a>{% endif %}</p>
+        <p class="min-w-0 text-sm text-ink-700"><span class="block font-semibold text-ink-900">{{ ("calendar.event.am_hint" if amInPanel else "calendar.event.am_hint_other") | t(L) }}</span> <a href="{{ '/service/area-meetings/' | lurl(L) }}" class="font-semibold text-ocean-700 hover:underline">{{ "service.am.title" | t(L) }}</a>{% if amEarlier %} · <a href="{{ '/documents/minutes/' | lurl(L) }}#y{{ amYear }}" class="font-semibold text-ocean-700 hover:underline">{{ "calendar.event.am_minutes_year" | t(L, { year: amYear }) }}</a>{% endif %}</p>
       </section>
       {%- endif %}
 
