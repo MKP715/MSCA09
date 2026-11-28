@@ -871,7 +871,9 @@ Conventions:
   search box never shows them. After changing either, run `npm run test:site-search`.
 - The Organization data on every page (base.njk) also says when the Area was formed (`founding_year` in
   `data/settings.csv`), that it is a member of Alcoholics Anonymous (`site.aa_name`, aa.org and its Wikidata entry)
-  and that it serves in English and Spanish.
+  and that it serves in English and Spanish. It is the same node on every page, also where an Event names the Area as
+  its organizer: type NGO, the English `site.name` as its name, and the Spanish name and `site.alt_names` (both
+  languages) as alternate names; the pages' visible text stays in their own language.
 - Breadcrumbs: a page's trail (`crumbs` for `layouts/page.njk`; the event, district, committee and Forum pages set
   their own `crumbs` list and draw it from that) is also given to search engines as a BreadcrumbList by `breadcrumbLd`
   in `macros/ui.njk`: Home plus the page at least, so a page right under Home ("Home › Districts") gets one too; the

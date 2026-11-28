@@ -133,12 +133,12 @@ export default function (eleventyConfig) {
   });
   // calendar types (data/event-types.csv keys) whose events the Area itself holds
   const AREA_HOSTED = ["Area", "Area Committee", "Assembly", "Servathon", "Area Event"];
-  // The Area itself (an organizer whose website is this site's home page): the Organization with the same @id as on every
-  // page (layouts/base.njk). Another organization: its name in the page's language (name_es only when it has a Spanish
-  // name of its own) and its own website.
+  // The Area itself (an organizer whose website is this site's home page): the node with the same @id, type (NGO) and
+  // English name as on every page (layouts/base.njk), whatever the page's language. Another organization: its name in
+  // the page's language (name_es only when it has a Spanish name of its own) and its own website.
   const csvSite = String(readCsv("settings.csv").find((r) => r.key === "site_url")?.value || "https://msca09aa.org").replace(/\/$/, "");
   const homeUrls = new Set([base, csvSite]);
-  const areaOrg = (L) => ({ "@type": "Organization", "@id": `${base}/#organization`, name: t("site.name", L), url: `${base}/` });
+  const areaOrg = () => ({ "@type": "NGO", "@id": `${base}/#organization`, name: t("site.name", "en"), url: `${base}/` });
   const orgLd = (o, L) =>
     o.url && homeUrls.has(o.url.replace(/\/$/, "")) ? areaOrg(L)
       : { "@type": "Organization", name: (L === "es" && o.name_es) || o.name_en, ...(o.url ? { url: o.url } : {}) };

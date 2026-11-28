@@ -172,8 +172,10 @@
   <script defer src="/assets/vendor/alpine-intersect.min.js?v={{ site.build.ms }}"></script>
   <script defer src="/assets/vendor/alpine-persist.min.js?v={{ site.build.ms }}"></script>
   <script defer src="/assets/vendor/alpine.min.js?v={{ site.build.ms }}"></script>
-  {#- Structured data for search engines. The Organization on every page: one @id, and its name in the other language
-      among the alternate names, so the English and Spanish pages describe the same Area; its registered name (the one
+  {#- Structured data for search engines. The Organization on every page: one @id, typed NGO (the most specific
+      schema.org type for a nonprofit; the districts stay Organization), with the same English name and the same
+      alternate names (the Spanish name first, then site.alt_names in both languages, the domain last) on every page, as
+      og:site_name and the WebSite say it, so the English and Spanish pages describe the same Area; its registered name (the one
       the About page shows, about.glance_legal_value) ties it to "Alcoholics Anonymous"; the address only when
       mailing_city in data/settings.csv reads "City, ST 12345" (_data/site.js). foundingDate: founding_year in
       data/settings.csv (left out when it is not four digits). memberOf: A.A. as a whole (site.aa_name), with aa.org and
@@ -185,13 +187,19 @@
       root of the domain only. -#}
   {%- set altNames = [] -%}
   {%- for n in ("site.alt_names" | t(L)).split("|") %}{% if n | trim %}{% set _ = altNames.push(n | trim) %}{% endif %}{% endfor %}
+  {%- set orgNames = [] %}
+  {%- set orgDomains = [] %}
+  {%- for n in [("site.name" | t("es"))].concat(("site.alt_names" | t("en")).split("|"), ("site.alt_names" | t("es")).split("|")) %}
+  {%- set nm = n | trim %}
+  {%- if nm and (nm not in orgNames) and (nm not in orgDomains) %}{% if r/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(nm) %}{% set _ = orgDomains.push(nm) %}{% else %}{% set _ = orgNames.push(nm) %}{% endif %}{% endif %}
+  {%- endfor %}
   <script type="application/ld+json">{{ {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "NGO",
     "@id": site.url + "/#organization",
-    "name": siteName,
+    "name": "site.name" | t("en"),
     "legalName": "about.glance_legal_value" | t(L),
-    "alternateName": [("site.name" | t(L.other))].concat(altNames),
+    "alternateName": orgNames.concat(orgDomains),
     "url": site.url + "/",
     "description": "site.description" | t(L),
     "foundingDate": site.foundingDate,
