@@ -584,9 +584,9 @@ and an optional `note`.
    they show the new logo from the next build. The app's icons are drawn from `logo-en.png` and `logo-es.png`
    at every build too; see [The app](#the-app) for what people who installed it see.
 5. Update `data/gsc.csv` with the new Conference cycle.
-6. `/security.txt` (where to report a security problem with the site) expires at the end of the panel's last year in
-   `panel_years`, so step 1 renews it; it names `email_footer` as the contact, so make sure the incoming servant reads
-   that mailbox (`src/pages/security-txt.11ty.js`; it also says what to change to serve it at `/.well-known/` too).
+6. `/.well-known/security.txt` (where to report a security problem with the site; also at `/security.txt`) expires at
+   the end of the panel's last year in `panel_years`, so step 1 renews it; it names `email_footer` as the contact, so
+   make sure the incoming servant reads that mailbox (`src/pages/security-txt.11ty.js`).
 
 The link-preview pictures (what chat apps show when someone shares a link: `src/assets/img/social-card.jpg`,
 and `social-card-es.jpg` with the Spanish logo and words for the Spanish pages) are redrawn on every deploy from
@@ -882,8 +882,9 @@ Conventions:
 - Titles: `meta_title_key` (or a computed `metaTitle`) gives a page a longer title for `<title>` and `og:title` only;
   the heading, breadcrumbs, share buttons and site search keep `title`. `title_suffix_key` replaces `site.title_suffix`
   after it (the Forum pages use `prf.title_suffix`), and the suffix is added only while the whole title, ` · ` and
-  suffix included, stays within 60 characters. A Delegate's Corner post is an `og:type` article with
-  `article:published_time` / `article:modified_time` (the days of its BlogPosting data).
+  suffix included, stays within 60 characters and the title does not already contain it; otherwise a title that does
+  not say A.A. or Alcoholics Anonymous gets the short ` · A.A.` (`site.title_suffix_short`). A Delegate's Corner post
+  is an `og:type` article with `article:published_time` / `article:modified_time` (the days of its BlogPosting data).
   `ogImageAlt` (or a text key in `og_image_alt_key`, as on the Forum pages) describes a page's `ogImage` (the default
   picture uses `site.og_image_alt`). A page whose `ogImage` is a Drive flyer (event pages, the contributions page)
   also gives its width and height, from `data/flyer-sizes.json`: `npm run fetch` reads each new flyer's size there
@@ -928,7 +929,7 @@ Nothing in it is typed by hand: `src/pages/llms-txt.11ty.js` builds both files f
 edit by themselves.
 - Its sentences and headings: `data/text/llms.csv` (`en` / `es`).
 - The lists: the menu (`data/nav.csv`) with each page's own search-engine description, `data/districts.csv`,
-  `data/central-offices.csv` (shown rows; "Phone numbers checked on … or later" is the oldest `verified` date of
+  `data/central-offices.csv` (shown rows; "Phone numbers checked on or after …" is the oldest `verified` date of
   those with a number, and is left out while one has none; the `/calendar/central-offices/` link only when that page
   is built), the officer rows of `data/committees.csv` (role mailboxes `…@msca09aa.org` only, plus `email_footer` in
   `data/settings.csv` as the general contact, and its `email_contributions` and `zelle_name` for the Zelle line,

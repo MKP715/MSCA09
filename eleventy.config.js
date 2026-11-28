@@ -24,6 +24,8 @@ const RESERVED = new Set([
   "", "es", "assets", "pagefind", "calendar", "events", "districts", "committees", "service", "documents",
   "about", "contact", "newcomers", "resources", "contribute", "404.html", "sitemap.xml", "sitemap-old-addresses.xml", "robots.txt",
   "llms.txt", // the guide for AI assistants (src/pages/llms-txt.11ty.js), also /es/llms.txt
+  "opensearch.xml", // the browser's site-search entry (src/pages/opensearch.11ty.js), also /es/opensearch.xml
+  "security.txt", ".well-known", // where to report a security problem (src/pages/security-txt.11ty.js)
   "calendar.ics", "calendar-es.ics", "site.webmanifest", "favicon.ico", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
   "offline", "sw.js", "version.json", // the installable app (scripts/build-pwa.mjs, src/pages/offline.njk)
 ]);

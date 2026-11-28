@@ -256,6 +256,15 @@ export function ownLinks(html, lang) {
   });
 }
 
+/** The day by which every listed office's phone number had been checked: the OLDEST `verified` date
+ *  (data/central-offices.csv) of the offices with a number, so "checked on or after …" is true of each of them, even
+ *  after only some are checked again. "" while one of those offices has no real YYYY-MM-DD date: then nothing is said.
+ *  Used by the home, newcomers and resources pages and /llms.txt. */
+export function officesCheckedOn(list) {
+  const dates = (list || []).filter((o) => o && (o.phone || o.phone_2)).map((o) => String(o.verified || "").trim());
+  return dates.length && dates.every((v) => /^\d{4}-\d{2}-\d{2}$/.test(v) && toDateTime(v)?.isValid) ? [...dates].sort()[0] : "";
+}
+
 export function registerFilters(eleventyConfig) {
   eleventyConfig.on("eleventy.before", () => resetText());
   eleventyConfig.on("eleventy.contentMap", ({ urlToInputPath }) => {
@@ -351,6 +360,7 @@ export function registerFilters(eleventyConfig) {
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("offset", (arr, n) => (arr || []).slice(n));
   eleventyConfig.addFilter("pluck", (arr, key) => (arr || []).map((x) => x?.[key]));
+  eleventyConfig.addFilter("officesCheckedOn", officesCheckedOn);
   eleventyConfig.addFilter("unique", (arr) => [...new Set(arr || [])]);
   eleventyConfig.addFilter("compact", (arr) => (arr || []).filter(Boolean));
   eleventyConfig.addFilter("flatten", (arr) => (arr || []).flat());

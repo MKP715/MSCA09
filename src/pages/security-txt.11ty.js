@@ -8,11 +8,11 @@
 //              scripts/check-site.mjs warns a month before. RFC 9116 recommends an Expires less than a year ahead;
 //              this one is up to two years ahead, on purpose: a date nobody has to move by hand between rotations.
 //   Preferred-Languages: English and Spanish. Canonical: every address the file is served at (PATHS).
-// Why not /.well-known/security.txt yet (RFC 9116's main address; /security.txt is its fallback): GitHub's Pages upload
-// (actions/upload-pages-artifact in .github/workflows/deploy.yml) leaves out folders that start with a dot, so that
-// address would be a 404 named as Canonical. Once that step sets `include-hidden-files: true`, put
-// "/.well-known/security.txt" first in PATHS (scripts/check-site.mjs checks every address in it).
-export const PATHS = ["/security.txt"];
+// Served at /.well-known/security.txt (RFC 9116's main address) and at /security.txt (its fallback). The first needs
+// `include-hidden-files: true` on the Pages upload in .github/workflows/deploy.yml (folders that start with a dot are
+// left out otherwise); take that line out and this address becomes a 404 named as Canonical.
+// scripts/check-site.mjs checks every address in PATHS.
+export const PATHS = ["/.well-known/security.txt", "/security.txt"];
 const ROLE_MAILBOX = /^[\w.+-]+@msca09aa\.org$/i;
 
 /** The file from the settings (site data: data/settings.csv), or null when it cannot be valid (no role mailbox, no panel year). */

@@ -13,7 +13,7 @@ bare: true
 bodyClass: ff-page
 source: data/finance-forms.csv
 scripts: ["/assets/js/forms.js"]
-jsText: ["forms.js.line_n", "forms.js.remove_line", "forms.js.line_added", "forms.js.line_removed", "forms.js.confirm_reset", "forms.js.reset_done", "forms.js.copied", "forms.js.restored", "forms.js.forgotten", "forms.js.printed_from",
+jsText: ["forms.js.line_n", "forms.js.remove_line", "forms.js.line_added", "forms.js.line_removed", "forms.js.confirm_reset", "forms.js.reset_done", "forms.js.copied", "forms.copied", "forms.budget.sent", "forms.js.restored", "forms.js.forgotten", "forms.js.printed_from",
   "forms.js.e_date", "forms.js.e_year", "forms.js.e_name", "forms.js.e_contact", "forms.js.e_email", "forms.js.e_pick", "forms.js.e_lang",
   "forms.js.e_item_desc", "forms.js.e_item_amt", "forms.js.e_item_money", "forms.js.e_item_money1", "forms.js.e_item_miles", "forms.js.e_total",
   "forms.js.bud_subject", "forms.js.bud_file", "forms.js.bud_heading", "forms.js.bud_attach", "forms.js.miles_at", "forms.js.mail_short", "forms.js.mail_footer", "forms.js.mail_after_deadline",
@@ -232,13 +232,13 @@ noAutoReload: true
           <button type="button" class="btn btn-ghost btn-lg bg-white" @click="print()">{% icon "printer", "size-5" %}{{ "forms.print_cta" | t(L) }}</button>
           <button type="button" class="btn btn-ghost bg-white" @click="copy()">
             <span x-show="!copied" class="inline-flex items-center gap-2">{% icon "clipboard-copy", "size-4" %}{{ "forms.copy_cta" | t(L) }}</span>
-            <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-2 text-sage-700">{% icon "check", "size-4" %}{{ "forms.copied" | t(L) }}</span>
+            <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-2 text-sage-700">{% icon "check", "size-4" %}<span x-text="MSCA.tr('forms.copied')"></span></span>
           </button>
           <button type="button" class="btn btn-ghost bg-white text-coral-800" @click="startOver()">{% icon "rotate-ccw", "size-4" %}{{ "forms.start_over" | t(L) }}</button>
         </div>
         <div class="ff-sent pop-in" x-cloak x-show="sent" role="status">
           {% icon "circle-check", "size-5 mt-0.5 shrink-0" %}
-          <p>{{ "forms.budget.sent" | t(L) }} {% if to %}{{ emailLink({ email: to.email, lang: L }) }}{% endif %}</p>
+          <p><span x-text="MSCA.tr('forms.budget.sent')"></span> {% if to %}{{ emailLink({ email: to.email, lang: L }) }}{% endif %}</p>
         </div>
         {{ ffForget({ lang: L }) }}
         <label class="ff-keep mt-6">

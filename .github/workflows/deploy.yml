@@ -268,8 +268,23 @@ jobs:
           cp data/central-office-events.json data/office-flyer-review.csv "$RUNNER_TEMP/keep/data/"
           echo "Central-office events handed to the keep job."
 
+      - name: Hand the flyer sizes to the keep job
+        # `npm run fetch` reads the width and height of each new link-preview flyer into data/flyer-sizes.json
+        # (scripts/fetch-calendar.mjs). Keeping the file means a flyer is read once, not again on every run, and a page
+        # does not lose its og:image:width/height for a day when Drive is slow. It holds Drive file ids already public
+        # on the pages and three numbers or words each, nothing else.
+        run: |
+          if git diff --quiet -- data/flyer-sizes.json \
+             && [ -z "$(git ls-files --others --exclude-standard -- data/flyer-sizes.json)" ]; then
+            echo "The flyer sizes have not changed."
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/keep/data"
+          cp data/flyer-sizes.json "$RUNNER_TEMP/keep/data/flyer-sizes.json"
+          echo "Flyer sizes handed to the keep job."
+
       - name: Upload the copies for the keep job
-        # Only what the two steps above handed over (often nothing but this note); kept for one day
+        # Only what the steps above handed over (often nothing but this note); kept for one day
         run: |
           mkdir -p "$RUNNER_TEMP/keep"
           (cd "$RUNNER_TEMP/keep" && find . -type f | sort) > "$RUNNER_TEMP/keep/handed-over.txt"
@@ -429,20 +444,23 @@ jobs:
           echo "key=${key%.txt}" >> "$GITHUB_OUTPUT"
           echo "urls=$urls" >> "$GITHUB_OUTPUT"
 
-      # upload-pages-artifact v4+ leaves out dot files (_site/.nojekyll): a GitHub Actions deployment does not need it.
+      # upload-pages-artifact v4+ leaves out dot files and folders unless include-hidden-files is set. It is set on purpose:
+      # /.well-known/security.txt (RFC 9116's address; src/pages/security-txt.11ty.js) must be published. _site/.nojekyll
+      # goes along too, which is harmless.
       - uses: actions/upload-pages-artifact@v5
         if: steps.fingerprint.outputs.skip != 'true'
         with:
           path: _site
+          include-hidden-files: true
 
   # Commits the copies the build handed over and keeps the schedule switched on. It has the write token, so it runs
-  # no package code: no npm install, only git and gh on files the build checked.
+  # no package code: no npm install, only git, gh and the runner's Python (one shape check) on files the build checked.
   keep:
     needs: build
     if: always()
     runs-on: ubuntu-latest
     permissions:
-      contents: write # commit the calendar copy, the Archives file list and the central offices' events
+      contents: write # commit the calendar copy, the Archives file list, the central offices' events and the flyer sizes
       actions: write # "Keep the scheduled runs switched on"
     steps:
       - uses: actions/checkout@v7
@@ -457,8 +475,8 @@ jobs:
           name: keep
           path: ${{ runner.temp }}/keep
 
-      - name: Keep the calendar copy, the Archives file list and the central offices' events in the repository
-        # Only these five files are taken from the build's hand-over, and only when they differ from the repository.
+      - name: Keep the calendar copy, the Archives file list, the central offices' events and the flyer sizes in the repository
+        # Only these six files are taken from the build's hand-over, and only when they differ from the repository.
         # [skip ci] stops a rebuild loop.
         env:
           GH_TOKEN: ${{ github.token }}
@@ -483,13 +501,25 @@ jobs:
             git add data/central-office-events.json data/office-flyer-review.csv
             git diff --cached --quiet || git commit -m "Refresh central-office events [skip ci]"
           fi
+          # Flyer sizes: taken only when the file is exactly one JSON object of "<Drive id>": [width, height, picture type]
+          # (whole numbers above 0, an image type): nothing else can reach the repository through it. Checked with the
+          # runner's own Python (its standard library only, no package code).
+          if [ -f "$k/data/flyer-sizes.json" ]; then
+            if python3 -c 'import json,re,sys; d=json.load(open(sys.argv[1],encoding="utf-8")); sys.exit(0 if isinstance(d,dict) and all(re.fullmatch(r"[A-Za-z0-9_-]{20,}",k) and isinstance(v,list) and len(v)==3 and all(type(n) is int and n>0 for n in v[:2]) and v[2] in ("image/jpeg","image/png","image/gif","image/webp") for k,v in d.items()) else 1)' "$k/data/flyer-sizes.json"; then
+              cp "$k/data/flyer-sizes.json" data/flyer-sizes.json
+              git add data/flyer-sizes.json
+              git diff --cached --quiet || git commit -m "Record link-preview flyer sizes [skip ci]"
+            else
+              echo "::warning::data/flyer-sizes.json from the build is not in the expected shape; not kept."
+            fi
+          fi
           if [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]; then
             echo "Nothing to keep."
             exit 0
           fi
           # GitHub hides the token in the log
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}" \
-            || echo "::warning::Could not push the calendar copy / Archives file list / central-office events (not fatal)."
+            || echo "::warning::Could not push the calendar copy / Archives file list / central-office events / flyer sizes (not fatal)."
 
       - name: Keep the scheduled runs switched on
         # Once a day (the first run after midnight UTC), even when the build failed; never fatal.

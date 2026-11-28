@@ -210,10 +210,10 @@ jsText: ["newcomers.city_near", "newcomers.city_all", "newcomers.no_offices"]
         {%- endif %}
         <p x-cloak x-show="shown === 0" class="rounded-3xl bg-white p-6 text-center text-ink-600 shadow-soft" x-text="MSCA.tr('newcomers.no_offices')"></p>
         <p class="mt-6 flex items-start gap-2 text-sm leading-relaxed text-ink-500 xl:hidden">{% icon "info", "mt-0.5 size-4 shrink-0" %}{{ "newcomers.call_gap" | t(L) }}</p>
-        {#- the newest "verified" day of the offices shown (data/central-offices.csv): when someone last checked the numbers -#}
-        {%- set checkedOn = (offices.list or []) | pluck("verified") | compact | sort | last %}
+        {#- the oldest "verified" day of the offices shown with a number (officesCheckedOn, src/_lib/filters.js): every number was checked then or later -#}
+        {%- set checkedOn = (offices.list or []) | officesCheckedOn %}
         {%- if checkedOn and (checkedOn | dt("full", L)) %}
-        <p class="mt-4 flex items-start gap-2 text-sm leading-relaxed text-ink-500">{% icon "badge-check", "mt-0.5 size-4 shrink-0" %}<span>{{ "newcomers.offices_checked" | t(L) }} <time datetime="{{ checkedOn }}">{{ checkedOn | dt("full", L) }}</time></span></p>
+        <p class="mt-4 flex items-start gap-2 text-sm leading-relaxed text-ink-500">{% icon "badge-check", "mt-0.5 size-4 shrink-0" %}<span>{{ "newcomers.offices_checked" | t(L) }} <time datetime="{{ checkedOn }}">{{ checkedOn | dt("full", L) }}</time>.</span></p>
         {%- endif %}
         {#- the offices' own events (banquets, picnics, conventions), gathered from their websites -#}
         <p class="mt-4"><a href="{{ '/calendar/central-offices/' | lurl(L) }}" class="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-coral-700 hover:underline">{% icon "calendar-heart", "size-4 shrink-0" %}{{ "newcomers.office_events" | t(L) }}{% icon "arrow-right", "size-4 shrink-0" %}</a></p>
@@ -408,9 +408,9 @@ jsText: ["newcomers.city_near", "newcomers.city_all", "newcomers.no_offices"]
           <div class="mt-6 flex flex-wrap gap-2">
             <a href="{{ R['aa-es'].url if R['aa-es'] else 'https://www.aa.org/es' }}" target="_blank" rel="noopener" class="btn btn-white">{{ "newcomers.es_aa" | t(es) }}{% icon "external-link", "size-3.5 opacity-60" %}</a>
             <a href="{{ R['la-vina'].url if R['la-vina'] else 'https://www.aalavina.org/' }}" target="_blank" rel="noopener" class="btn bg-coral-950/30 text-white ring-1 ring-white/50 backdrop-blur-md hover:bg-coral-950/45">La Viña{% icon "external-link", "size-3.5 opacity-80" %}</a>
-            {#- the six Spanish-speaking districts (20–25), on the Spanish districts page like the rest of this section -#}
+            {# the six Spanish-speaking districts (20–25), on the Spanish districts page like the rest of this section #}
             <a href="{{ '/districts/' | lurl(es) }}#spanish" class="btn bg-coral-950/30 text-white ring-1 ring-white/50 backdrop-blur-md hover:bg-coral-950/45"{% if L.code != "es" %} hreflang="es"{% endif %}>{% icon "map", "size-4" %}{{ "newcomers.es_districts" | t(es) }}</a>
-            {%- if L.code != "es" %}<a href="{{ '/newcomers/' | lurl(es) }}" class="btn bg-coral-950/30 text-white ring-1 ring-white/50 backdrop-blur-md hover:bg-coral-950/45" hreflang="es">{{ "newcomers.es_page" | t(es) }}{% icon "arrow-right", "size-4" %}</a>{% endif %}
+            {% if L.code != "es" %}<a href="{{ '/newcomers/' | lurl(es) }}" class="btn bg-coral-950/30 text-white ring-1 ring-white/50 backdrop-blur-md hover:bg-coral-950/45" hreflang="es">{{ "newcomers.es_page" | t(es) }}{% icon "arrow-right", "size-4" %}</a>{% endif %}
           </div>
         </div>
         <ul class="grid grid-cols-1 gap-3 self-center sm:grid-cols-2 lg:col-span-7">

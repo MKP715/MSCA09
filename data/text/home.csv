@@ -123,5 +123,5 @@ home.new.call_lead,Tap a number to call. Spanish-speaking offices are marked.,To
 home.new.all_offices,All offices & hotlines,Todas las oficinas y líneas de ayuda,
 home.new.districts,Districts {list},Distritos {list},
 home.new.more,Show {n} more offices,Mostrar {n} oficinas más,
-home.new.offices_checked,Phone numbers last checked:,Teléfonos revisados por última vez:,"Before the newest ""verified"" date of the offices listed (data/central-offices.csv), under the home page's office numbers"
+home.new.offices_checked,Phone numbers checked on or after,Teléfonos revisados a partir del,"Before the oldest ""verified"" date of the offices listed with a number (data/central-offices.csv; officesCheckedOn: every number was checked that day or since), under the home page's office numbers"
 home.new.online,Prefer to meet online? The Online Intergroup of A.A. lists meetings around the clock:,¿Prefieres reunirte en línea? El Intergrupo en Línea de A.A. tiene reuniones a toda hora:,

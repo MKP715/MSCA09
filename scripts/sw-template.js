@@ -125,7 +125,8 @@ precaching.addPlugins([
 precaching.precacheAndRoute(CONFIG.precache, { ignoreURLParametersMatching: [/^source$/, /^utm_/, /^fbclid$/] });
 
 /* ---------------------------------------------------------------- pages */
-// a page address: ends in "/" or ".html", or has no extension. Other navigations (.ics, .pdf, .xml …) are left alone.
+// a page address: ends in "/" or ".html", or has no extension. Other navigations (.ics, .pdf, .xml …) only take the
+// browser's preloaded answer (the last route of this file).
 const isPage = (path) => path.endsWith("/") || path.endsWith(".html") || !/\.[a-z0-9]+$/i.test(path.split("/").pop());
 
 async function offlinePage(url) {
@@ -153,12 +154,14 @@ async function page({ event, request, url }) {
   // to the browser as soon as it starts arriving; the copy is saved alongside and never holds it up or fails it.
   // Navigation preload (activate, above): the browser has already asked for the page while this worker was starting
   // up, and that answer is used — unless the browser took it from its own cache (GitHub lets it keep a page for 10
-  // minutes): such an answer is the copy saved here last time, with the same Date, and the page is asked again as above
+  // minutes): such an answer is no newer than the copy saved here (its Date is the same or older; the browser's cache
+  // keeps one copy per full address, ?query included, this one per page), and the page is asked again as above
   const asked = () => fetch(new Request(request, { cache: "no-cache", referrer: request.referrer, referrerPolicy: request.referrerPolicy }));
   const preloaded = Promise.resolve(event && event.preloadResponse).catch(() => undefined);
   const network = preloaded.then((pre) => {
-    const date = pre && pre.headers.get("date");
-    return pre && !(kept && date && date === kept.headers.get("date")) ? pre : asked();
+    const preDate = Date.parse((pre && pre.headers.get("date")) || "");
+    const keptDate = Date.parse((kept && kept.headers.get("date")) || "");
+    return pre && !(preDate && keptDate && preDate <= keptDate) ? pre : asked();
   }).then((response) => {
     if (cache && response.status === 200 && response.type === "basic" && /text\/html/i.test(response.headers.get("content-type") || "")) {
       const copy = response.clone();
@@ -271,6 +274,16 @@ async function flyer({ event, request }) {
 routing.registerRoute(
   ({ request, url }) => handled(request) && url.hostname === "lh3.googleusercontent.com" && request.destination === "image",
   flyer,
+);
+
+/* ---------------------------------------------------------------- other navigations of this site */
+// A visitor opening a file of this site that is not a page (/calendar.ics, /llms.txt, /sitemap.xml …) and that no
+// route above takes: the browser has already asked for it through navigation preload, so that answer is used (without
+// this route the browser drops it and asks a second time). Nothing is kept. Registered last, so it never comes before
+// the routes above.
+routing.registerRoute(
+  ({ request, url }) => request.mode === "navigate" && handled(request) && inSite(url) && !isPage(url.pathname),
+  async ({ event, request }) => (await Promise.resolve(event && event.preloadResponse).catch(() => undefined)) || fetch(request),
 );
 
 /* ---------------------------------------------------------------- the start pages */

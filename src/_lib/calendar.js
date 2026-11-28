@@ -1555,12 +1555,18 @@ function publicDetails(s, lang, siteUrl, { about = false, bilingual = false, loc
   const notesEs = s.notes_es || [];
   const notes = L === 'es' && notesEs.length ? notesEs : s.notes || [];
   for (const n of notes) lines.push(n);
-  if (bilingual && L !== 'es') for (const n of notesEs) lines.push(n);
+  // Both languages (the .ics files): the Spanish notes after the English. An entry whose only English is its
+  // announcement (about_text, no Note: line; its Spanish summary is a calendar.note_es row) gets them after the
+  // announcement, so an English calendar app shows English first.
+  const esToo = bilingual && L !== 'es' && notesEs.length > 0;
+  const esLast = esToo && !(s.notes || []).length && about && !!s.about_text;
+  if (esToo && !esLast) for (const n of notesEs) lines.push(n);
   if (s.web) {
     const es = L === 'es' && localUrl ? localUrl(s.web, 'es') : '';
     lines.push(es.startsWith('/es/') ? `${siteUrl || OWN_SITE}${es}` : s.web);
   }
   if (about && s.about_text) lines.push('', s.about_text, '');
+  if (esLast) lines.push(...notesEs, '');
   if (siteUrl) lines.push(`${siteUrl}${L === 'es' ? '/es' : ''}${s.url}`);
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }

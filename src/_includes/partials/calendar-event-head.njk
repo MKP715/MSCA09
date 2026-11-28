@@ -12,7 +12,10 @@
 {%- if heroFlyers.length %}
 {%- set hf = heroFlyers[0].id %}
 {%- set heroSizes = "(min-width: 1536px) 28rem, (min-width: 1280px) 25rem, (min-width: 1024px) 22rem, min(90vw, 24rem)" %}
+  {#- two connections: the page's own request for the flyer (a first visit), and the installed app's service worker,
+      which asks Drive anonymously (CORS, no cookies: scripts/sw-template.js flyer()), on later visits -#}
   <link rel="preconnect" href="https://lh3.googleusercontent.com">
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
   <link rel="preload" as="image" media="(max-width: 767px)" imagesrcset="{{ hf | driveImg(480) }} 480w, {{ hf | driveImg(800) }} 800w" imagesizes="{{ heroSizes }}" fetchpriority="high">
   <link rel="preload" as="image" media="not all and (max-width: 767px)" imagesrcset="{{ hf | driveImg(480) }} 480w, {{ hf | driveImg(800) }} 800w, {{ hf | driveImg(1200) }} 1200w" imagesizes="{{ heroSizes }}" fetchpriority="high">
 {%- endif %}

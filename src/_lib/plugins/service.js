@@ -173,22 +173,25 @@ export default function (eleventyConfig) {
 
   // Agendas for an Area meeting: documents whose title says "agenda" (never a Treasurer's report filed on
   // the same shelf), of the matching meeting type, dated that day — or that month when the file has no day.
-  // One per language; an exact date wins over a month-only date.
+  // One per language; an exact date wins over a month-only date. A meeting of another kind (Servathon, orientation,
+  // Foro …) has no meeting type to match, so it takes only an agenda dated that very day, and never an Assembly's or
+  // ASC's: with a month-only date it would otherwise take, say, the next day's Assembly agenda.
   eleventyConfig.addFilter("svcAgendaFor", (documents, ymd, kind) => {
     if (!documents || !ymd) return [];
     const all = Array.isArray(documents) ? documents : documents.all || [];
     const want = ["asa", "election", "shareback"].includes(kind) ? "asa" : ["asc", "preconf", "budget"].includes(kind) ? "asc" : "";
+    const isAsa = (mt, t) => /asa|assembl|asamb/.test(mt) || /assembl|asamblea/.test(t);
+    const isAsc = (mt, t) => /asc|csa|committee|comit/.test(mt) || /\basc\b|committee/.test(t);
     const typeOk = (d) => {
       const mt = lc(d.meeting_type || "");
       const t = lc(d.title);
       if (/board|junta|school|escuela|inter-?district|interdistrit/.test(mt + " " + t)) return false;
-      if (!want) return true;
-      if (want === "asa") return /asa|assembl|asamb/.test(mt) || /assembl|asamblea/.test(t);
-      return /asc|csa|committee|comit/.test(mt) || /\basc\b|committee/.test(t);
+      if (!want) return !isAsa(mt, t) && !isAsc(mt, t);
+      return want === "asa" ? isAsa(mt, t) : isAsc(mt, t);
     };
     const docs = all.filter((d) => d && d.url && /agenda|orden del d/i.test(`${d.title} ${d.title_es || ""}`) && !/treasur|tesorer/i.test(d.title || "") && typeOk(d));
     const exact = docs.filter((d) => String(d.date || "").slice(0, 10) === ymd);
-    const month = docs.filter((d) => String(d.date || "") === String(ymd).slice(0, 7));
+    const month = want ? docs.filter((d) => String(d.date || "") === String(ymd).slice(0, 7)) : [];
     const pick = exact.length ? exact : month;
     const seen = new Set();
     const order = (d) => (/^en/i.test(d.language || "") ? 0 : /^sp|^es/i.test(d.language || "") ? 1 : 2);

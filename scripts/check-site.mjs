@@ -33,6 +33,8 @@
 //     holds empty values or relative addresses, a BreadcrumbList that does not lead through indexable pages, an Event
 //     without its required properties, a reference to a node no page describes; an image preload that is not the
 //     page's picture
+//   - an icon (<use href="#i-…">) with no drawing in the page's own icon sprite (iconSprite, src/_lib/shortcodes.js):
+//     it would show blank
 // Prints warnings (does not stop) for links to the old WordPress site (or the old github.io address, also
 // percent-encoded inside another address), pages
 // without a title or heading, a <title> shared by several indexable pages, a meta description cut short
@@ -517,6 +519,16 @@ for (const file of pages) {
   }
 
   if (!/<title>[^<]+<\/title>/.test(html)) warn(rel, "page has no <title>");
+  // Icons point into the sprite the iconSprite transform writes once per page (src/_lib/shortcodes.js); an accent
+  // colour left inline means a colour of ACCENTS (src/_lib/filters.js) has no .ac-<colour> rule in site.css yet.
+  {
+    const drawn = new Set([...html.matchAll(/<symbol id="i-([a-z0-9-]+)"/g)].map((m) => m[1]));
+    const blank = new Set();
+    // every form of a reference the transform reads (USE_REF in src/_lib/shortcodes.js)
+    for (const m of html.matchAll(/href=(?:"|'|\\"|&quot;|&#34;)#i-([a-z0-9-]+)/g)) if (!drawn.has(m[1])) blank.add(m[1]);
+    if (blank.size) err(rel, `icon ${[...blank].map((i) => "#i-" + i).join(", ")} has no drawing in the page's icon sprite (it would show blank)`);
+    if (/\sstyle="[^"]*--a-50:var\(--color-/.test(text)) warn(rel, "an accent colour is still an inline style: add its .ac-<colour> rule to site.css (ACCENTS, src/_lib/filters.js)");
+  }
   if (!isStub) {
     const tm = /<title>([^<]+)<\/title>/.exec(html);
     // forwarding pages (old district numbers: an instant refresh, no noindex) are never indexed themselves

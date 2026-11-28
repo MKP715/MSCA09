@@ -9,7 +9,7 @@
 //     description its page gives search engines (the page's description_key in data/text/*.csv)
 //   - the districts: data/districts.csv (name and place as in search results, and the region)
 //   - the central offices: data/central-offices.csv (public office lines only — the phone check allows them), the
-//     oldest `verified` date of the listed rows with a number ("Phone numbers checked on … or later"; left out while
+//     oldest `verified` date of the listed rows with a number ("Phone numbers checked on or after …"; left out while
 //     one of them has no date) and the central-office events page
 //   - the Area meetings of the panel (panel_years in data/settings.csv): every one-time Assembly, ASC, FORO, Servathon
 //     and Area event of those years in the calendar, past and coming, with its date, host district(s) and place.
@@ -26,7 +26,7 @@
 import { t, loc, lurl } from "../_lib/i18n.js";
 import { districtMetaTitle } from "../_lib/plugins/districts.js";
 import { meetingKind, districtNumber } from "../_lib/plugins/service.js";
-import { formatDate } from "../_lib/filters.js";
+import { formatDate, officesCheckedOn } from "../_lib/filters.js";
 
 export const data = {
   pagination: { data: "langs", size: 1, alias: "llmsLang", addAllPagesToCollections: false },
@@ -80,7 +80,9 @@ export function render(d) {
   // address already listed is skipped (Central offices & hotlines = /resources/#offices). A page that is not built
   // (a menu row ahead of its page) is left out rather than linked.
   const pages = new Map((d.collections?.all || []).map((p) => [p.url, p.data || {}]));
-  const seen = new Set();
+  // The central offices' events page is listed under Central offices below (with the offices it gathers from), so it is
+  // not listed a second time here although it is in the menu.
+  const seen = new Set(["/calendar/central-offices/"]);
   const pageLines = [];
   const addPage = (label, url, fallback) => {
     const path = String(url || "").split("#")[0];
@@ -100,12 +102,11 @@ export function render(d) {
 
   // Central offices: what they serve, the Area 09 districts they serve ("1 & 3" → "1 y 3" in Spanish, as on the
   // district pages) and their public numbers, each with its label as on the resources page ("(714) 556-4555 · 24 hours").
-  // Above the list, the oldest `verified` date of the offices listed with a number, so "checked on … or later" holds
+  // Above the list, the oldest `verified` date of the offices listed with a number, so "checked on or after …" holds
   // for every number (a data date, never the build's); no such line while one of them has no date. Below the list,
   // the page of the offices' own events when it is built.
   const officeList = d.offices?.list || [];
-  const checkDates = officeList.filter((o) => o.phone || o.phone_2).map((o) => String(o.verified || "").trim());
-  const checked = checkDates.length && checkDates.every((v) => /^\d{4}-\d{2}-\d{2}$/.test(v)) ? checkDates.sort()[0] : "";
+  const checked = officesCheckedOn(officeList);
   const officeEvents = lurl("/calendar/central-offices/", L);
   section(
     t("llms.h.offices", L),

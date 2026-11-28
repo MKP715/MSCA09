@@ -67,10 +67,10 @@
         {%- else %}
         <a href="{{ '/resources/' | lurl(L) }}#offices" class="btn btn-ocean mt-5">{% icon "phone", "size-4" %}{{ "home.new.all_offices" | t(L) }}</a>
         {%- endif %}
-        {#- the newest "verified" day of the offices listed (data/central-offices.csv): when someone last checked the numbers -#}
-        {%- set checkedOn = offices | pluck("verified") | compact | sort | last %}
+        {#- the oldest "verified" day of the offices shown with a number (officesCheckedOn, src/_lib/filters.js): every number was checked then or later -#}
+        {%- set checkedOn = offices | officesCheckedOn %}
         {%- if offices.length and checkedOn and (checkedOn | dt("full", L)) %}
-        <p class="mt-4 text-xs text-ink-500">{{ "home.new.offices_checked" | t(L) }} <time datetime="{{ checkedOn }}">{{ checkedOn | dt("full", L) }}</time></p>
+        <p class="mt-4 text-xs text-ink-500">{{ "home.new.offices_checked" | t(L) }} <time datetime="{{ checkedOn }}">{{ checkedOn | dt("full", L) }}</time>.</p>
         {%- endif %}
         <p class="mt-5 flex items-start gap-2 rounded-2xl bg-ocean-50 px-4 py-3 text-sm text-ink-700">{% icon "globe", "size-4 mt-0.5 shrink-0 text-ocean-600" %}<span>{{ "home.new.online" | t(L) }} <a href="https://aa-intergroup.org/{{ 'es/' if L.code == 'es' }}" target="_blank" rel="noopener" class="font-semibold whitespace-nowrap text-ocean-700 hover:underline">aa-intergroup.org</a></span></p>
       </div>

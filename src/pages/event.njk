@@ -170,6 +170,7 @@ eleventyComputed:
                 pixel) stop at the 800px file, which is sharp at that size: the 1200px one cost them about half a second
                 on a slow connection. <picture class="contents"> keeps the img's own layout; a failed picture drops the
                 <source> as well, or it would keep winning over the Drive thumbnail -#}
+            {#- also in partials/calendar-event-head.njk (the flyer's preload links): change both together; check-site stops the deploy if they differ -#}
             {%- set heroSizes = "(min-width: 1536px) 28rem, (min-width: 1280px) 25rem, (min-width: 1024px) 22rem, min(90vw, 24rem)" %}
             <picture class="contents"><source media="(max-width: 767px)" srcset="{{ flyer.id | driveImg(480) }} 480w, {{ flyer.id | driveImg(800) }} 800w" sizes="{{ heroSizes }}">
             <img src="{{ flyer.id | driveImg(800) }}" srcset="{{ flyer.id | driveImg(480) }} 480w, {{ flyer.id | driveImg(800) }} 800w, {{ flyer.id | driveImg(1200) }} 1200w"
@@ -267,7 +268,8 @@ eleventyComputed:
           files /service/area-meetings/ lists for it (svcAgendaFor / svcMinutesFor, src/_lib/plugins/service.js). Left
           out while the library has none: no "not posted yet" sentence (it would be false once they are posted) -#}
       {#- only for the kinds whose papers are filed by meeting type (Assemblies, ASCs): for any other kind (Servathon,
-          orientation, Foro …) svcAgendaFor would take any agenda of that month, e.g. the next day's Assembly's -#}
+          orientation, Foro …) svcMinutesFor would take minutes of that month or week, e.g. the next day's Assembly's
+          (svcAgendaFor already takes only that day's agenda that is not an Assembly's or an ASC's) -#}
       {%- if amKind %}
       {%- set amPaperKinds = ["asa", "election", "shareback", "asc", "budget", "preconf"] %}
       {%- set amAgenda = (documents | svcAgendaFor(s.startDate, amKind)) if amKind in amPaperKinds else [] %}
@@ -285,7 +287,7 @@ eleventyComputed:
               <span class="doc-tile__icon">{% icon amIcon, "size-6" %}</span>
               <span class="min-w-0 flex-1">
                 <span class="block font-semibold text-ink-900 group-hover:text-iris-700">{{ ("service.am.col_minutes" if isMin else "service.next.agenda") | t(L) }} · {{ dLang }}{% if isMin and (d | isDraftDoc) %} · {{ "service.am.minutes_draft" | t(L) }}{% endif %}</span>
-                <span class="mt-0.5 block text-sm text-ink-500"{% if L.code == "es" and not d.title_es and d.title and d.language != "Spanish" %} lang="en"{% elif L.code != "es" and not d.title and d.title_es %} lang="es"{% endif %}>{{ d | docTitle(L) }}</span>
+                <span class="mt-0.5 block text-sm text-ink-500"{% if L.code == "es" and not d.title_es and d.title %} lang="en"{% elif L.code != "es" and not d.title and d.title_es %} lang="es"{% endif %}>{{ d | docTitle(L) }}</span>
               </span>
               {% icon "external-link", "size-4 shrink-0 text-ink-300 group-hover:text-ink-600" %}<span class="sr-only"> {{ "share.new_tab" | t(L) }}</span>
             </a>
