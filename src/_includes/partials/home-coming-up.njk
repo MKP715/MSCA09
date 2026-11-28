@@ -62,7 +62,7 @@
       <ol class="hm-area-list" role="list" data-limit="4" data-lastmod-skip>
         {%- for o in areaNext %}
         {%- set hosts = o | homeHosts(calendar, districts, L) %}
-        <li class="reveal" data-hide-after="{{ o.end }}" style="{{ (o.color or 'iris') | accent(loop.index0) }}; --reveal-delay: {{ (loop.index0 % 4) * 70 }}ms">
+        <li class="reveal"{% if loop.index > 4 %} hidden{% endif %} data-hide-after="{{ o.end }}" style="{{ (o.color or 'iris') | accent(loop.index0) }}; --reveal-delay: {{ (loop.index0 % 4) * 70 }}ms">
           <div class="hm-area-item group" data-when="{{ o.start }}" data-until="{{ o.end }}">
             <span class="hm-area-date" aria-hidden="true"><span class="block text-[11px] font-bold tracking-wider uppercase">{{ o.start | dt("mon", L) }}</span><span class="block font-display text-2xl leading-none font-extrabold">{{ o.start | dt("day", L) }}</span></span>
             <span class="min-w-0">
