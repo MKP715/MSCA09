@@ -145,6 +145,8 @@
   {%- endif %}
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+  {#- the site search for the browser's list of search engines, in the page's language (src/pages/opensearch.11ty.js) #}
+  <link rel="search" type="application/opensearchdescription+xml" title="{{ 'search.opensearch_name' | t(L) }}" href="{{ '/es/opensearch.xml' if lc == 'es' else '/opensearch.xml' }}">
   {%- if site.appOn %}
   {#- The installable app (README "The app"): one manifest for both languages; the home-screen icon of iPhones and
       iPads in the page's language (scripts/build-pwa.mjs draws it and swaps the build time for its hash); the same

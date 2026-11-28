@@ -874,7 +874,9 @@ Conventions:
   district page the other ways to write its number, on the home page `site.alt_names`) and `keywords` (its
   `search.kw.*` row). `RANKING.metaWeights` in
   `src/assets/js/app.js` weights them so the hub comes before the event pages and posts that mention it, and the
-  search box never shows them. After changing either, run `npm run test:site-search`.
+  search box never shows them. After changing either, run `npm run test:site-search`. Browsers can add the site
+  search to their search engines from `/opensearch.xml` (`/es/opensearch.xml`, linked from every page; words in
+  `search.opensearch_*`): it opens the search box from `/?q=…`.
 - The Organization data on every page (base.njk) also says when the Area was formed (`founding_year` in
   `data/settings.csv`), that it is a member of Alcoholics Anonymous (`site.aa_name`, aa.org and its Wikidata entry)
   and that it serves in English and Spanish. It is the same node on every page, also where an Event names the Area as
