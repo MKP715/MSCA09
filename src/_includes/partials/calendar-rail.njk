@@ -32,7 +32,7 @@
         <template x-if="past"><p class="col-span-4 rounded-2xl bg-white/15 py-3 font-display text-lg font-bold" x-text="MSCA.tr('time.in_progress')"></p></template>
       </div>
       <div class="mt-5 flex flex-wrap gap-2">
-        <a href="{{ o.url | lurl(L) }}" class="btn btn-white btn-sm">{% icon "info", "size-4" %}{{ "calendar.rail.details" | t(L) }}</a>
+        <a href="{{ o.url | lurl(L) }}" class="btn btn-white btn-sm">{% icon "info", "size-4" %}{{ "calendar.rail.details" | t(L) }}<span class="sr-only"> – {{ o | calTitle(L) }}</span></a>
         {%- set s = C.bySlug[o.slug] %}
         {%- if s %}<a href="{{ s | calGoogle(o, L) }}" target="_blank" rel="noopener" class="btn btn-glass btn-sm">{% icon "calendar-plus", "size-4" %}{{ "calendar.add.short" | t(L) }}</a>{% endif %}
       </div>

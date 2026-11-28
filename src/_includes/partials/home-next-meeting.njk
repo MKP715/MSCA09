@@ -69,7 +69,7 @@
   </p>
 
   <div class="mt-5 flex flex-wrap gap-2">
-    <a href="{{ occ.url | lurl(L) }}" class="btn {{ 'btn-white' if glass else 'btn-ocean' }}">{{ "home.next.details" | t(L) }}{% icon "arrow-right", "size-4" %}</a>
+    <a href="{{ occ.url | lurl(L) }}" class="btn {{ 'btn-white' if glass else 'btn-ocean' }}">{{ "home.next.details" | t(L) }}<span class="sr-only"> – {{ occ | loc("title", L) }}</span>{% icon "arrow-right", "size-4" %}</a>
     <a href="{{ '/service/area-meetings/' | lurl(L) }}" class="btn {{ 'btn-glass' if glass else 'btn-ghost' }}">{{ "home.next.all" | t(L) }}</a>
   </div>
   </div>
