@@ -704,7 +704,8 @@ the last page read inside the app).
 **Changes reach everyone by themselves.** Nobody needs to reload anything after an edit:
 
 - every click in the app or the website fetches the newest page while online (a copy is kept for offline use; on a
-  very slow connection a copy downloaded within the last hour may be shown first);
+  very slow connection a copy downloaded within the last hour may be shown first; a page the app has not saved yet
+  may come from the browser's own copy, at most 10 minutes old);
 - a page left open (an app in the background, a tab) checks for a newer version when it comes back on screen, when
   the device comes back online and every 10 minutes. If *that page* changed, it reloads itself at a moment that
   cannot disturb anyone: while it is not on screen, or the instant it comes back, at the same place on the page,
@@ -722,8 +723,8 @@ and its **icon** (drawn from the panel logo). Chrome and Edge ask people who ins
 name or icon (menu → *Review app update*); iPhones, iPads and Mac Safari keep the name and icon they had when the
 app was added (removing and adding it again shows the new ones). Everything else in the app follows the website.
 
-**Offline.** Pages someone has opened (the last 80, for 30 days from their last download), the home pages with their
-styles and scripts (not all their banner photos; not at all where the browser is set to save data) and everything the
+**Offline.** Pages someone has opened (the last 80, for 30 days from their last download), the home pages (not where
+the browser is set to save data) with their styles and scripts (not all their banner photos) and everything the
 offline page needs are kept on the device — but for the iPhone home-screen icon and the fonts' rare extra letters
 (kept once a page uses them), as the files kept at install are downloaded again on a newcomer's first visit. A page
 never opened shows a short "You're offline" page listing the main pages that are saved, and opens by itself once the
@@ -746,7 +747,9 @@ worker uses Google's open-source Workbox library (`node_modules/workbox-*`, copi
 is the offline page. Everything is made from the built files alone, so an identical build gives identical files and
 the three-hourly build still skips publishing it. `npm run check` fails the build when the pages, the manifest and
 the service worker disagree. A local `npm start` has no fingerprints, so no service worker runs there (and any left
-from testing a build on the same address is removed).
+from testing a build on the same address is removed). Navigation preload (switched on in the worker's `activate`)
+stays on in every visitor's browser whatever later worker it runs: to take it out, keep that listener with
+`disable()` in place of `enable()` for good, as a worker that ignores it has every page requested twice.
 
 ---
 
