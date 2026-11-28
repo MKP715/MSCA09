@@ -220,7 +220,7 @@ the name of an entry that already has its page, add a row `calendar.title_en.<sl
 | `Título:` (or `Title-ES:`) | Spanish title, shown on the Spanish site (with accents, e.g. *Comité de Servicio de Área*) |
 | `Newcomers:` (or `Recién llegados:`) | `yes` lists the entry on the newcomers page (`/newcomers/`) as well as on the calendar; `no` keeps a `Recovery` entry off it. Any other word is reported by the calendar check and ignored. See [Meetings for newcomers](#meetings-for-newcomers). |
 | `Host:` | Host district(s): `D5`, or `D6 & D12`. The event then appears on those district pages. |
-| `Organizer:` (or `Organizador:`) | The organization that holds a one-time event when it is not one of the Area's own types or one district (`Host:`): an intergroup or central office, a convention or roundup committee, G.S.O.'s General Service Board, a YPAA committee, or `Area 09` for an Area workshop. **Never a person.** Type the name as listed in [`data/organizers.csv`](data/organizers.csv) (`Organizer: Central Intergroup Office of the Desert`, `Organizer: Area 09`). A host that is not in that file: its name, then its own website (`Organizer: 67th ICYPAA Host Committee https://www.icypaa.org/`), or add a row to the file. One line per host. The page shows it under "Hosts & committees", and search engines read it as the event's organizer. |
+| `Organizer:` (or `Organizador:`) | The organization that holds an event or a repeating meeting when it is not one of the Area's own types or one district (`Host:`): a group, an intergroup or central office, a convention or roundup committee, G.S.O.'s General Service Board, a YPAA committee, or `Area 09` for an Area workshop or a meeting the Area holds. **Never a person.** Type the name as listed in [`data/organizers.csv`](data/organizers.csv) (`Organizer: Central Intergroup Office of the Desert`, `Organizer: Area 09`). A host that is not in that file: its name, then its own website (`Organizer: 67th ICYPAA Host Committee https://www.icypaa.org/`), or add a row to the file. One line per host. The page shows it under "Hosts & committees" ("Hosted by"). For a one-time event, search engines also read it as the event's organizer; a repeating meeting gives them no event data. |
 | `Email:` | A **role** address (`…@msca09aa.org`), never a personal one |
 | `ZoomID:` · `Passcode:` | The Zoom meeting. **Never a Zoom personal meeting ID (PMI)** — that number is often the host's own phone number. Schedule a meeting with its own ID. |
 | `ZoomLink:` | The join link. Needed for **hybrid** meetings; for a virtual meeting the link goes in *Location*. |
@@ -308,9 +308,13 @@ such section. To put a meeting there:
 - **The words people read go in `Note:` and `Nota:` lines.** The text under the `--` is never shown for a repeating
   meeting, so put the public description in those lines (what happens at the meeting, that no passcode is needed).
 - **A Zoom meeting with no passcode:** leave out the `Passcode:` line.
-- **Who holds it:** if you know, add an `Organizer:` line naming the group, office or committee (never a person), or
-  `Area 09` if the Area holds it. If you don't know, leave it out: the site's wording never says who holds the meetings
-  it lists (the FAQ says *most* meetings are held by groups), so it stays true either way.
+- **Who holds it:** add this only if you know. A district: `Host: D5` (the meeting is then also listed on that
+  district's page). An Area committee: its role e-mail (`Email: archiveschair@…`; the meeting is then also listed on
+  that committee's page). The Area itself or another organization (a group, a central office or intergroup; never a
+  person): an `Organizer:` line as in the field table, such as `Organizer: Area 09`. The meeting's page then names the
+  host under "Hosts & committees". If you don't know, leave these lines out: the site's general text (the FAQ, the
+  newcomers, home and districts pages, and `/llms.txt`) never says who holds a listed meeting, and the FAQ says only
+  that *most* meetings are held by groups, so it stays true either way.
 
 For example, the Plain Language Big Book Study (Mondays, 7:00–8:00 PM, on Zoom, all of 2027):
 

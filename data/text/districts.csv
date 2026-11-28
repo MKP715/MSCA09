@@ -129,7 +129,7 @@ districts.history.h8,District 3 begins meeting with District 1 as District 1 & 3
 districts.history.h9,District 11 becomes inactive and joins District 8.,El Distrito 11 queda inactivo y se une al Distrito 8.,2023
 districts.history.source,"Sources: The Chronicles of MSCA Area 09 History (Archives Committee, Revision U, 2023), the Archives' “Timeline of MSCA09” and “Notes the Year MSCA 09 Districts Formed”, and the Area's district pages.","Fuentes: The Chronicles of MSCA Area 09 History (Comité de Archivos Históricos, Revisión U, 2023), el «Timeline of MSCA09» y las «Notes the Year MSCA 09 Districts Formed» de los Archivos Históricos, y las páginas de distritos del Área.",
 districts.cta.title,Looking for an A.A. meeting?,¿Buscas una reunión de A.A.?,
-districts.cta.body,"Districts are service bodies and don't keep meeting lists. Local central offices and intergroups do, and many of them answer the phone around the clock.","Los distritos son entidades de servicio y no llevan listas de reuniones. Eso lo hacen las oficinas centrales e intergrupos locales, y muchas contestan el teléfono a toda hora.",
+districts.cta.body,"Districts are service bodies. Local central offices and intergroups keep meeting lists, and many of them answer the phone around the clock.","Los distritos son entidades de servicio. Las oficinas centrales e intergrupos locales llevan listas de reuniones, y muchas contestan el teléfono a toda hora.",
 districts.cta.newcomers,New to A.A.?,¿Nuevo en A.A.?,
 districts.cta.offices,Central offices & hotlines,Oficinas centrales y líneas de ayuda,
 districts.learn.title,Learn more,Para saber más,
@@ -278,7 +278,7 @@ districts.give.zelle_qr_alt,Zelle QR code for contributions to {name},Código QR
 districts.give.zelle_qr_caption,Scan with the Zelle QR scanner in your bank's app.,Escanéalo con el lector QR de Zelle en la aplicación de tu banco.,Under the district's Zelle QR code (computer and tablet screens only)
 districts.give.safe_zelle,Zelle sends the contribution from your bank straight to the district's account: this website never sees your payment details.,Zelle envía la contribución desde tu banco directamente a la cuenta del distrito: este sitio web nunca ve tus datos de pago.,"Shown when the district has Zelle (beside the PayPal / Venmo line when it has those too)"
 districts.find.title,Find an A.A. meeting near you,Encuentra una reunión de A.A. cerca de ti,
-districts.find.lead,"Meeting lists are kept by local central offices and intergroups, not by the district or the Area. Call or visit:","Las listas de reuniones las llevan las oficinas centrales e intergrupos locales, no el distrito ni el Área. Llama o visita:",
+districts.find.lead,"Local central offices and intergroups keep meeting lists for this part of the Area. Call or visit:","Las oficinas centrales e intergrupos locales llevan las listas de reuniones de esta parte del Área. Llama o visita:",
 districts.find.guide,Meeting Guide app,Aplicación Meeting Guide,
 districts.find.guide_url,https://www.aa.org/meeting-guide-app,https://www.aa.org/es/meeting-guide-app,Link (one per language)
 districts.find.guide_body,"A.A.'s free app, with meetings near you kept up to date by local offices.","La aplicación gratuita de A.A., con reuniones cerca de ti actualizadas por las oficinas locales.",
@@ -312,7 +312,7 @@ districts.as_listed_body,"The format, place and times above come from {source}, 
 districts.as_listed_web,the district's website ({site}),el sitio web del distrito ({site}),{site} = website name
 districts.as_listed_district,the district,el distrito,
 districts.events.title_all,District events,Eventos del distrito,Events section title when nothing is coming up
-districts.events.lead_none,"Nothing this district hosts is on the Area calendar right now. Its workshops, socials and Area meetings show up here once they are posted.","Por ahora no hay en el calendario del Área eventos que organice este distrito. Sus talleres, convivios y reuniones del Área aparecen aquí en cuanto se publican.",
+districts.events.lead_none,"No workshops, socials or Area meetings this district hosts are on the Area calendar right now. They will show up here once they are posted.","Por ahora no hay en el calendario del Área talleres, convivios ni reuniones del Área organizados por este distrito. Aparecerán aquí en cuanto se publiquen.",
 districts.recent_title,Recently hosted,Organizados recientemente,Past events of the last 12 months
 districts.events.area,Coming up in the Area,Próximamente en el Área,"Next Area meetings, shown when the district has nothing coming up"
 districts.events.host_title,Hosting a workshop or event?,¿Tu distrito organiza un taller o evento?,
