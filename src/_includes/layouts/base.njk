@@ -182,8 +182,8 @@
   <script defer src="/assets/vendor/alpine.min.js?v={{ site.build.ms }}"></script>
   {#- Structured data for search engines. The Organization on every page: one @id, typed NGO (the most specific
       schema.org type for a nonprofit; the districts stay Organization), with the same English name and the same
-      alternate names (the Spanish name first, then site.alt_names in both languages, the domain last) on every page, as
-      og:site_name and the WebSite say it, so the English and Spanish pages describe the same Area; its registered name (the one
+      alternate names (the Spanish name first, then site.alt_names in both languages, the domain last) on every page (the
+      name the WebSite gives), so the English and Spanish pages describe the same Area; its registered name (the one
       the About page shows, about.glance_legal_value) ties it to "Alcoholics Anonymous"; the address only when
       mailing_city in data/settings.csv reads "City, ST 12345" (_data/site.js). foundingDate: founding_year in
       data/settings.csv (left out when it is not four digits). memberOf: A.A. as a whole (site.aa_name), with aa.org and
