@@ -890,18 +890,26 @@ Conventions:
 `https://msca09aa.org/llms.txt` (English) and `/es/llms.txt` (Spanish) are a short plain-text map of the site in the
 [llms.txt](https://llmstxt.org) format, for AI assistants and other programs that someone points at the site: what
 Area 09 is, that it keeps no full meeting list and how to find a meeting, that times are Pacific, the anonymity rule, and
-lists of the key pages, the districts, the central offices, the officers' role e-mail addresses and the calendar
-files. Search engines do not need it (they read the pages and the sitemap), and it is not in the sitemap, the site
+lists of the key pages, the districts, the central offices (with the date by which their numbers were checked and a
+link to their events page), this panel's Area meetings (from the calendar), the officers' role e-mail addresses, how to
+contribute by Zelle and the calendar files. Search engines do not need it (they read the pages and the sitemap), and it is not in the sitemap, the site
 search or the app.
 
 Nothing in it is typed by hand: `src/pages/llms-txt.11ty.js` builds both files from the data, so they follow every
 edit by themselves.
 - Its sentences and headings: `data/text/llms.csv` (`en` / `es`).
 - The lists: the menu (`data/nav.csv`) with each page's own search-engine description, `data/districts.csv`,
-  `data/central-offices.csv`, the officer rows of `data/committees.csv` (role mailboxes `…@msca09aa.org` only, plus
-  `email_footer` in `data/settings.csv` as the general contact), `data/document-categories.csv` and the committees.
-- Never in it: servants' names, personal e-mails or phones, Zoom details, or a build date — so the files change only
-  when the data does. `npm run check` checks them like a page (contacts, full names, held files, links to this site).
+  `data/central-offices.csv` (shown rows; "Phone numbers checked on … or later" is the oldest `verified` date of
+  those with a number, and is left out while one has none; the `/calendar/central-offices/` link only when that page
+  is built), the officer rows of `data/committees.csv` (role mailboxes `…@msca09aa.org` only, plus `email_footer` in
+  `data/settings.csv` as the general contact, and its `email_contributions` and `zelle_name` for the Zelle line,
+  shown only while that address is an `…@msca09aa.org` mailbox), `data/document-categories.csv` and the committees.
+- The Area meetings: every one-time Assembly, ASC, Pre-Conference, FORO, Servathon or Area event of `panel_years`
+  (`data/settings.csv`) in the calendar, past and coming, with its date, kind (as on the `/service/` timeline), `Host:`
+  district(s), place and format; the General Service Conference is left out. It is built from the entries, not from
+  the build's date window, so it changes only when the calendar does.
+- Never in it: servants' names, personal e-mails or phones, Zoom details, or a build date — its only dates are data
+  dates (the calendar's, the offices' `verified`), so the files change only when the data does. `npm run check` checks them like a page (contacts, full names, held files, links to this site).
 
 ---
 

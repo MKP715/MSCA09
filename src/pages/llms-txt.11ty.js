@@ -9,7 +9,8 @@
 //     description its page gives search engines (the page's description_key in data/text/*.csv)
 //   - the districts: data/districts.csv (name and place as in search results, and the region)
 //   - the central offices: data/central-offices.csv (public office lines only — the phone check allows them), the
-//     newest `verified` date of those rows ("Phone numbers last checked") and the central-office events page
+//     oldest `verified` date of the listed rows with a number ("Phone numbers checked on … or later"; left out while
+//     one of them has no date) and the central-office events page
 //   - the Area meetings of the panel (panel_years in data/settings.csv): every one-time Assembly, ASC, FORO, Servathon
 //     and Area event of those years in the calendar, past and coming, with its date, host district(s) and place.
 //     It is built from the entries themselves, not from the build's date window, so it does not change as days pass.
@@ -99,15 +100,12 @@ export function render(d) {
 
   // Central offices: what they serve, the Area 09 districts they serve ("1 & 3" → "1 y 3" in Spanish, as on the
   // district pages) and their public numbers, each with its label as on the resources page ("(714) 556-4555 · 24 hours").
-  // Above the list, the newest `verified` date of the offices listed with a number (a data date, never the build's);
-  // below it, the page of the offices' own events when it is built.
+  // Above the list, the oldest `verified` date of the offices listed with a number, so "checked on … or later" holds
+  // for every number (a data date, never the build's); no such line while one of them has no date. Below the list,
+  // the page of the offices' own events when it is built.
   const officeList = d.offices?.list || [];
-  const checked = officeList
-    .filter((o) => o.phone || o.phone_2)
-    .map((o) => String(o.verified || "").trim())
-    .filter((v) => /^\d{4}-\d{2}-\d{2}$/.test(v))
-    .sort()
-    .pop();
+  const checkDates = officeList.filter((o) => o.phone || o.phone_2).map((o) => String(o.verified || "").trim());
+  const checked = checkDates.length && checkDates.every((v) => /^\d{4}-\d{2}-\d{2}$/.test(v)) ? checkDates.sort()[0] : "";
   const officeEvents = lurl("/calendar/central-offices/", L);
   section(
     t("llms.h.offices", L),
