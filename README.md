@@ -268,7 +268,9 @@ a row in [`data/text/calendar.csv`](data/text/calendar.csv) can stand in:
   e.g. `calendar.title_es.74th-scaa-convention-2026-10-16`.
 - `calendar.note_es.<slug>` — the Spanish version of the entry's `Note:` lines (several lines separated by ` | `).
   It is used only while its `en` column still matches the calendar word for word, so an outdated
-  translation is never shown; `scripts/check-calendar.mjs` lists the ones that need updating.
+  translation is never shown; `scripts/check-calendar.mjs` lists the ones that need updating. For an entry with no
+  `Note:` lines, a row with an **empty** `en` column gives the Spanish page a short Spanish summary of what the entry's
+  English announcement says (only that, no new facts); it stops being used if `Note:` lines are added later.
 
 Once Google Calendar has its own `Título:` / `Nota:` lines, these rows can be deleted.
 
