@@ -141,6 +141,7 @@ committees.older_versions,Earlier versions ({n}),Versiones anteriores ({n}),
 committees.library_copies,More copies in the document library ({n}),Más copias en la biblioteca de documentos ({n}),
 committees.all_guidelines,All guidelines & bylaws,Todas las guías y estatutos,
 committees.reports_title,Reports & records,Informes y registros,
+committees.shelf_link,"{shelf}: every document, year by year","{shelf}: todos los documentos, año por año","Link under a committee's reports to its shelf of the document library (/documents/<shelf>/, the shelf column of data/committees.csv); {shelf} = the shelf's name"
 committees.reports_lead,"Minutes, reports and flyers from the document library, newest first.","Actas, informes y volantes de la biblioteca de documentos, de los más recientes a los más antiguos.",
 committees.literature_title,A.A. literature & service material,Literatura y material de servicio de A.A.,
 committees.literature_lead,"From the General Service Office (aa.org): guidelines, workbooks and pamphlets for this service, in English and Spanish. The codes help when ordering printed copies.","De la Oficina de Servicios Generales (aa.org): guías, libros de trabajo y folletos para este servicio, en inglés y en español. Los códigos ayudan a pedir ejemplares impresos.",
