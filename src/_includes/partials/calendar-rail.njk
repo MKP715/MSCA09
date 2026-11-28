@@ -11,7 +11,7 @@
   <ul data-limit="1" data-empty="#area-next-empty" role="list" data-lastmod-skip>
     {%- for o in C.nextAreaMeetings %}
     {%- set host = C.districts | find("slug", o.district) %}
-    <li data-hide-after="{{ o.end }}" data-when="{{ o.start }}" data-until="{{ o.end }}">
+    <li{% if not loop.first %} hidden{% endif %} data-hide-after="{{ o.end }}" data-when="{{ o.start }}" data-until="{{ o.end }}">
       <a href="{{ o.url | lurl(L) }}" class="group mt-3 block">
         <h3 class="font-display text-2xl leading-tight font-extrabold text-balance text-white group-hover:underline"{% if L.code == "es" and not o.title_es and o.language != "Spanish" %} lang="en"{% endif %}>{{ o | calTitle(L) }}</h3>
       </a>

@@ -36,7 +36,7 @@
 {%- if o.dates and o.dates | length %}
 <ul class="dx-dates" data-limit="{{ o.limit or 1 }}" data-lastmod-skip {% if o.id %}id="{{ o.id }}"{% endif %}>
   {%- for x in o.dates %}
-  <li data-hide-after="{{ x.end or x.start }}" data-when="{{ x.start }}" data-until="{{ x.end or x.start }}">
+  <li{% if loop.index > (o.limit or 1) %} hidden{% endif %} data-hide-after="{{ x.end or x.start }}" data-when="{{ x.start }}" data-until="{{ x.end or x.start }}">
     {%- if o.prefix %}<span class="dx-dates-label">{{ o.prefix }}</span>{% endif -%}
     <time datetime="{{ x.start }}">{{ x.start | dt("date", o.lang) }}</time>
     <span data-rel hidden class="dx-rel"></span>
@@ -127,7 +127,7 @@
         {%- if dates | length %}
         <span class="dx-row-next" data-limit="1" data-lastmod-skip>
           {%- for x in dates %}
-          <span data-hide-after="{{ x.end or x.start }}" data-when="{{ x.start }}" data-until="{{ x.end or x.start }}">
+          <span{% if not loop.first %} hidden{% endif %} data-hide-after="{{ x.end or x.start }}" data-when="{{ x.start }}" data-until="{{ x.end or x.start }}">
             <span class="sr-only">{{ "districts.card.next" | t(L) }}</span><time datetime="{{ x.start }}" class="font-semibold text-ink-800">{{ x.start | dt("wkd", L) | replace(".", "") }} {{ x.start | dt("short", L) }}</time><span data-rel hidden class="dx-rel"></span>
           </span>
           {%- endfor %}

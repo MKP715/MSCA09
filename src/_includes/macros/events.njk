@@ -157,7 +157,7 @@
 {%- for d in (o.dates or []) %}{% set _ = dl.push([d.start, d.end, d.start | dt("mon", L) | replace(".", ""), d.start | dt("day", L), d.start | dt("wkd", L) | replace(".", ""), ("" + _whenText(d, L)) | trim]) %}{% endfor -%}
 {#- seriesKey / seriesNext (dxEvents): a repeating event sent with its following date, which stays hidden
     until the first has passed (data-series in app.js) -#}
-<{{ tag }} class="ev ev--{{ v }}{{ ' is-cancelled' if cancelled }}" style="{{ occ.color | accent }}" data-hide-after="{{ o.hideAfter or occ.end }}" data-when="{{ occ.start }}" data-until="{{ occ.end }}" data-lastmod-skip{% if occ.seriesKey %} data-series="{{ occ.seriesKey }}"{% endif %}{% if occ.seriesNext %} hidden{% endif %}{% if zoom %} data-gallery{% endif %}{% if dl.length %} data-dates="{{ dl | json }}"{% endif %}{% for dk, dv in (o.data or {}) %} data-{{ dk }}="{{ dv }}"{% endfor %}>
+<{{ tag }} class="ev ev--{{ v }}{{ ' is-cancelled' if cancelled }}" style="{{ occ.color | accent }}" data-hide-after="{{ o.hideAfter or occ.end }}" data-when="{{ occ.start }}" data-until="{{ occ.end }}" data-lastmod-skip{% if occ.seriesKey %} data-series="{{ occ.seriesKey }}"{% endif %}{% if occ.seriesNext or o.hidden %} hidden{% endif %}{% if zoom %} data-gallery{% endif %}{% if dl.length %} data-dates="{{ dl | json }}"{% endif %}{% for dk, dv in (o.data or {}) %} data-{{ dk }}="{{ dv }}"{% endfor %}>
 {%- if v == "flyer" %}
   {%- if zoom %}
   <div class="ev-flyer ev-flyer--zoom group">
@@ -378,8 +378,10 @@
 {%- set listId = o.id or ("upcoming" | calUid) -%}
 {%- set classes = o.class or ("ev-grid ev-grid--flyer" if v == "flyer" else ("ev-list" if v == "compact" else "ev-grid")) -%}
 <ul id="{{ listId }}" role="list" class="{{ classes }}" data-limit="{{ lim }}" data-empty="#{{ listId }}-empty"{% if not items.length %} hidden{% endif %}>
+  {%- set shownN = [] %}
   {%- for occ in items %}
-  {{ eventCard({ occ: occ, lang: L, variant: v, tag: "li", sizes: o.sizes, prio: (('high' if loop.first else 'eager') if (loop.index0 < (o.eager or 0) and not occ.seriesNext) else '') }) }}
+  {%- if not occ.seriesNext %}{% set _ = shownN.push(1) %}{% endif %}
+  {{ eventCard({ occ: occ, lang: L, variant: v, tag: "li", sizes: o.sizes, prio: (('high' if loop.first else 'eager') if (loop.index0 < (o.eager or 0) and not occ.seriesNext) else ''), hidden: (shownN.length > lim) }) }}
   {%- endfor %}
 </ul>
 {#- the "nothing is scheduled" notice: as text only when the build found nothing. Otherwise it is sent hidden with its
@@ -501,7 +503,7 @@
         {%- if s.recurring and nexts.length %}
         <ul class="mt-2" data-limit="1" role="list" data-lastmod-skip>
           {%- for n in nexts %}
-          <li class="mi-next" data-hide-after="{{ n.end }}" data-when="{{ n.start }}" data-until="{{ n.end }}">
+          <li class="mi-next"{% if not loop.first %} hidden{% endif %} data-hide-after="{{ n.end }}" data-when="{{ n.start }}" data-until="{{ n.end }}">
             <span class="inline-flex items-center gap-1.5 whitespace-nowrap">{% icon "arrow-right", "size-3.5 shrink-0" %}{{ "calendar.info.next" | t(L) }}:</span>
             <strong class="text-ink-900">{{ n.start | dt("date", L) }}</strong>
             <span data-rel hidden class="rel-badge"></span>

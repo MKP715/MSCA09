@@ -198,7 +198,7 @@ eleventyComputed:
           {%- if dates | length %}
           <ol class="grid grid-cols-1 gap-2.5 max-sm:[&_li:nth-child(n+3)]:hidden sm:grid-cols-2 2xl:grid-cols-4" data-limit="4" data-empty="#dx-nodates" data-lastmod-skip>
             {%- for x in dates | limit(8) %}
-            <li class="flex items-center gap-3.5 rounded-2xl bg-white p-2.5 pr-3 ring-1 ring-ink-900/5 2xl:flex-col 2xl:items-start 2xl:gap-2.5 2xl:p-3" data-hide-after="{{ x.end or x.start }}" data-when="{{ x.start }}" data-until="{{ x.end or x.start }}">
+            <li class="flex items-center gap-3.5 rounded-2xl bg-white p-2.5 pr-3 ring-1 ring-ink-900/5 2xl:flex-col 2xl:items-start 2xl:gap-2.5 2xl:p-3"{% if loop.index > 4 %} hidden{% endif %} data-hide-after="{{ x.end or x.start }}" data-when="{{ x.start }}" data-until="{{ x.end or x.start }}">
               <span class="grid w-14 shrink-0 place-items-center rounded-xl py-1.5 text-white" style="background: linear-gradient(140deg, var(--a-700), var(--a-900));">
                 <span class="text-[11px] font-bold uppercase">{{ x.start | dt("mon", L) }}</span>
                 <span class="font-display text-2xl leading-none font-extrabold">{{ x.start | dt("day", L) }}</span>
@@ -278,7 +278,7 @@ eleventyComputed:
             <p class="text-xs font-bold tracking-[0.16em] text-white uppercase">{{ "districts.aside.next" | t(L) }}</p>
             <ol data-limit="1">
               {%- for x in dates | limit(6) %}
-              <li data-hide-after="{{ x.end or x.start }}" data-when="{{ x.start }}" data-until="{{ x.end or x.start }}">
+              <li{% if not loop.first %} hidden{% endif %} data-hide-after="{{ x.end or x.start }}" data-when="{{ x.start }}" data-until="{{ x.end or x.start }}">
                 <div class="mt-2 font-display text-2xl leading-tight font-extrabold">{{ x.start | dt("long", L) }}</div>
                 <p class="mt-1 text-white">{{ x.start | dt("time", L) }}{% if x.end and x.end != x.start %} – {{ x.end | dt("time", L) }}{% endif %} <span data-rel hidden class="ml-1 rounded-full bg-black/20 px-2 py-0.5 text-xs font-bold"></span></p>
               </li>

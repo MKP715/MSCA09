@@ -19,7 +19,7 @@
     <ul class="home-rail hm-ann-list" role="list" data-limit="8">
       {%- for a in items %}
       {%- set link = a.url if a.external else (a.url | lurl(L)) %}
-      <li class="hm-ann-item reveal" {% if a.hideAfter %}data-hide-after="{{ a.hideAfter }}"{% endif %} style="{{ a.color | accent(loop.index0) }}; --reveal-delay: {{ (loop.index0 % 4) * 70 }}ms">
+      <li class="hm-ann-item reveal"{% if loop.index > 8 %} hidden{% endif %} {% if a.hideAfter %}data-hide-after="{{ a.hideAfter }}"{% endif %} style="{{ a.color | accent(loop.index0) }}; --reveal-delay: {{ (loop.index0 % 4) * 70 }}ms">
         <article class="hm-ann-card {{ 'is-pinned' if a.pin }}">
           <div class="flex items-start gap-4">
             <span class="icon-tile shrink-0">{% icon a.icon or "megaphone", "size-6" %}</span>
