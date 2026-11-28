@@ -665,6 +665,12 @@
   .doc-year-sum .doc-year-h { position: static; flex: 1; margin: 0; padding: 0; background: none; backdrop-filter: none; }
   .doc-year-sum:hover .doc-fold-ico { color: var(--color-ink-800); }
   .doc-year-fold:not([open]) > .doc-year-sum { margin-bottom: 0; position: static; }
+  /* A long shelf (the minutes: 800+ rows, every year open on wide screens, 16,000 elements): a row out of view is
+     neither laid out nor drawn until it comes near (content-visibility), and holds a row's usual height meanwhile, so
+     the page keeps its length and a link to a year lands where it should. Find in page, links and screen readers
+     still reach every row. A row then paints only inside its own box: its focus ring is drawn just inside the edge. */
+  .doc-year-fold > ul > li { content-visibility: auto; contain-intrinsic-height: auto 4.5rem; }
+  .doc-year-fold .doc-pair-link:focus-visible::after { outline-offset: -3px; }
   .doc-cat-year:has(> .doc-year-fold:not([open])) { margin-top: 0.25rem; }
   /* wide screens: documents.js opens every year at start-up, so the years do not fade there (the folds' fade-in,
      .fold-fade in site.css, is for a year a visitor opens on a phone or tablet) */

@@ -148,12 +148,76 @@ export function driveDownload(urlOrId) {
   return id ? `https://drive.google.com/uc?export=download&id=${id}` : urlOrId || "";
 }
 
+const SHADES = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"];
 export function accentVars(color, fallbackIndex = 0) {
   let c = String(color || "").trim().toLowerCase();
   if (!ACCENTS.includes(c)) c = ACCENT_CYCLE[Math.abs(Number(fallbackIndex) || 0) % ACCENT_CYCLE.length];
-  return ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"]
-    .map((s) => `--a-${s}:var(--color-${c}-${s})`)
-    .join(";");
+  return SHADES.map((s) => `--a-${s}:var(--color-${c}-${s})`).join(";");
+}
+
+/* An accent in a page (style="{{ color | accent }}", 45,000 times across the site) becomes a class: class="ac-<colour>",
+   which src/assets/css/site.css defines once with the same ten variables (the accentClasses transform,
+   eleventy.config.js). Nothing else sets --a-*, so the class gives every element the colours the inline style gave it;
+   the style's other declarations (--reveal-delay …) stay inline. Only colours site.css defines exactly as accentVars
+   writes them become classes; an element written another way (two accents, a class or style not in double quotes)
+   keeps its inline style. Scripts and the JSON they read keep accentVars as it is. */
+const ACCENT_STYLE = new RegExp(SHADES.map((s, i) => `--a-${s}:var\\(--color-${i ? "\\1" : "([a-z]+)"}-${s}\\)`).join(";"), "g");
+const ACCENT_MARK = "--a-50:var(--color-";
+const START_TAG = /<[a-zA-Z][\w:-]*(?:\s+[^\s"'>/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*\s*\/?>/g;
+const TAG_ATTR = /(\s+)([^\s"'>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+const RAW_TEXT = /<(script|style|textarea)\b[\s\S]*?<\/\1\s*>|<!--[\s\S]*?-->/gi;
+const SITE_CSS = new URL("../assets/css/site.css", import.meta.url);
+let accentCss = { at: -1, ok: new Set() };
+function accentClassColours() {
+  let at = 0;
+  try {
+    at = fs.statSync(SITE_CSS).mtimeMs;
+  } catch {}
+  if (at !== accentCss.at) {
+    const ok = new Set();
+    try {
+      for (const [, c, body] of fs.readFileSync(SITE_CSS, "utf8").matchAll(/\.ac-([a-z]+)\s*\{([^}]*)\}/g))
+        if (ACCENTS.includes(c) && body.replace(/\s+/g, "").replace(/;$/, "") === accentVars(c)) ok.add(c);
+    } catch {}
+    accentCss = { at, ok };
+  }
+  return accentCss.ok;
+}
+function accentTag(tag, ok) {
+  const name = /^<[a-zA-Z][\w:-]*/.exec(tag)[0];
+  const end = /\s*\/?>$/.exec(tag);
+  const body = tag.slice(name.length, end.index);
+  const attrs = [...body.matchAll(TAG_ATTR)];
+  if (attrs.map((a) => a[0]).join("") !== body) return tag;
+  const named = (n) => attrs.filter((a) => a[2].toLowerCase() === n);
+  const [style, ...moreStyles] = named("style");
+  const [cls, ...moreClasses] = named("class");
+  if (!style || style[3] === undefined || moreStyles.length || moreClasses.length || (cls && cls[3] === undefined)) return tag;
+  const found = [...style[3].matchAll(ACCENT_STYLE)];
+  if (found.length !== 1 || !ok.has(found[0][1])) return tag;
+  const v = style[3];
+  const before = v.slice(0, found[0].index).replace(/[\s;]+$/, "");
+  const after = v.slice(found[0].index + found[0][0].length).replace(/^[\s;]+/, "");
+  const rest = before && after ? `${before}; ${after}` : before || after;
+  const ac = `ac-${found[0][1]}`;
+  const parts = attrs.map((a) => a[0]);
+  const si = attrs.indexOf(style);
+  if (cls) parts[attrs.indexOf(cls)] = `${cls[1]}class="${cls[3] ? `${cls[3]} ${ac}` : ac}"`;
+  parts[si] = (cls ? "" : `${style[1]}class="${ac}"`) + (rest ? `${style[1]}style="${rest}"` : "");
+  return name + parts.join("") + end[0];
+}
+export function accentClasses(html) {
+  if (typeof html !== "string" || !html.includes(ACCENT_MARK)) return html;
+  const ok = accentClassColours();
+  if (!ok.size) return html;
+  const fix = (part) => (part.includes(ACCENT_MARK) ? part.replace(START_TAG, (tag) => (tag.includes(ACCENT_MARK) ? accentTag(tag, ok) : tag)) : part);
+  let out = "";
+  let last = 0;
+  for (const m of html.matchAll(RAW_TEXT)) {
+    out += fix(html.slice(last, m.index)) + m[0];
+    last = m.index + m[0].length;
+  }
+  return out + fix(html.slice(last));
 }
 
 // Every page address of this build (Eleventy's content map, known before the first page renders): ownUrl sends a

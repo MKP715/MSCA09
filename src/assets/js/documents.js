@@ -394,7 +394,26 @@
           defaultView = lsGet("msca-doc-view") || (this.phone ? "list" : "cards");
           this.view = defaultView;
           const hadFilters = this.readParams(new URLSearchParams(window.location.search));
-          this.load(hadFilters);
+          // documents.json (over 1 MB) comes when the library is about to scroll into view, or as soon as the visitor
+          // goes into the page's search or filters, whichever is first — at once for an address that asks for a
+          // filtered list or for the library itself (#library), and where the browser cannot tell
+          const lib = document.getElementById("library");
+          let started = false;
+          let seen = null;
+          const start = () => {
+            if (started) return;
+            started = true;
+            if (seen) seen.disconnect();
+            this.$el.removeEventListener("focusin", start);
+            this.$el.removeEventListener("pointerdown", onPointer);
+            this.load(hadFilters);
+          };
+          const onPointer = (e) => e.target.closest && e.target.closest("input, select, textarea, button, label, summary") && start();
+          if (hadFilters || window.location.hash === "#library" || !lib || !("IntersectionObserver" in window)) return start();
+          seen = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && start(), { rootMargin: "100% 0px" });
+          seen.observe(lib);
+          this.$el.addEventListener("focusin", start);
+          this.$el.addEventListener("pointerdown", onPointer, { passive: true });
         },
 
         async load(scrollToLibrary) {
@@ -597,6 +616,7 @@
 
         ensureFuse() {
           if (fusePromise) return fusePromise;
+          if (!this.ready) return Promise.resolve(); // a search typed before the documents came: load() asks again
           fusePromise = import(M.url("/assets/vendor/fuse.min.mjs"))
             .then((mod) => {
               Fuse = mod.default || mod.Fuse;
