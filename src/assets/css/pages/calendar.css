@@ -766,6 +766,9 @@ html:not([data-motion="paused"]) .cal-fc .fc-popover { animation: pop-in 0.14s e
   .series-card__meta { @apply flex items-center gap-1.5 text-sm text-ink-600; }
   .series-card__meta > svg { color: var(--a-500); }
   .archive-year { @apply rounded-3xl bg-white p-4 ring-1 ring-ink-900/5 shadow-soft sm:p-5; }
+  /* the open year at the foot of /events/ (60+ past events) is neither laid out nor drawn until it comes near the
+     screen (content-visibility); its padding leaves room for the rows' rings and shadows, which it then clips to */
+  .archive-year[open] { content-visibility: auto; contain-intrinsic-height: auto 120rem; }
   .archive-year__head { @apply flex cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl px-1 py-1; }
   .archive-year__head::-webkit-details-marker { display: none; }
   .archive-year__thumbs { @apply ml-auto hidden -space-x-3 sm:flex; }
