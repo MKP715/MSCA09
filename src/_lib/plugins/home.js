@@ -12,8 +12,9 @@ const INCLUDES = path.join(process.cwd(), "src", "_includes");
 
 /* ------------------------------------------------------------------ hero photos
    Every banner photo is published twice:
-   - "wide": the whole photo, for tablets and computers (640–2560 px wide; 2560 is
-     enough for a 1440 px retina laptop, and a 3840 px file would weigh three times more);
+   - "wide": the whole photo, for tablets and computers (640–1920 px wide). It lies under the banner's dark
+     veil, so 1920 looks the same on high-density tablets and laptops, which with a 2560 file on offer took it
+     (443 KB in AVIF against 275 KB at 1920 — the page's main picture);
    - "phone": a tall crop (3 wide : 5 high) for screens up to 767 px, cut around the
      position_mobile point of data/hero.csv — or a separate photo named in file_mobile.
      A phone shows the banner as a tall box, so the wide photo would be blown up 2–3×
@@ -23,7 +24,7 @@ const INCLUDES = path.join(process.cwd(), "src", "_includes");
    The phone crop stops at 960 px: phone screens count 2.6–3.5 pixels per CSS pixel, so
    with 1280/1600 on offer they took the 1280 file for a 425 px box, the page's main
    picture, and it came 0.3–0.5 s later on a slow connection. */
-export const HERO_WIDTHS = [640, 960, 1280, 1920, 2560];
+export const HERO_WIDTHS = [640, 960, 1280, 1920];
 export const HERO_PHONE_WIDTHS = [480, 720, 960];
 const PHONE_RATIO = 0.6; // width ÷ height of the phone crop
 const PHONE_MEDIA = "(max-width: 767px)";
