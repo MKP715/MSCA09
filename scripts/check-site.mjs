@@ -29,9 +29,10 @@
 //     a meeting (data/recording-series.csv) listed twice, without a name or linking nowhere
 //   - what search engines and link previews read in the pages (scripts/lib/seo-checks.mjs, which lists each rule): a
 //     page without its link-preview tags (og:*, twitter:card); canonical addresses, language alternates (hreflang)
-//     and the sitemap that disagree; JSON-LD that does not parse, holds empty values or relative addresses, a
-//     BreadcrumbList that does not lead through indexable pages, an Event without its required properties, a
-//     reference to a node no page describes; an image preload that is not the page's picture
+//     and the sitemap that disagree; a forwarding page that forwards to another one; JSON-LD that does not parse,
+//     holds empty values or relative addresses, a BreadcrumbList that does not lead through indexable pages, an Event
+//     without its required properties, a reference to a node no page describes; an image preload that is not the
+//     page's picture
 // Prints warnings (does not stop) for links to the old WordPress site (or the old github.io address, also
 // percent-encoded inside another address), pages
 // without a title or heading, a <title> shared by several indexable pages, a meta description cut short
@@ -40,8 +41,9 @@
 // look like a member's own phone number, committee website, flyer or work-log rows
 // (data/committee-resources.csv) that are missing their address, description, pictures or PDF,
 // recordings whose show is empty or whose length, part or track cannot be read, Drive flyers in link previews
-// without their size (data/flyer-sizes.json), links to forwarding pages, data files the browser loads
-// (/assets/data/*.json) over 1.5 MB, and a security.txt that is missing or expires within a month.
+// without their size (data/flyer-sizes.json), links to forwarding pages, a forwarding page whose new page is noindex
+// (an event page two years after the event), an http (not https) website in JSON-LD (an Organizer: line, data/districts.csv),
+// data files the browser loads (/assets/data/*.json) over 1.5 MB, and a security.txt that is missing or expires within a month.
 //
 // Allowed contact details live in data/contact-allowlist.csv (value, kind, reason): role
 // mailboxes that happen to be on gmail/outlook (their name must say which role), public

@@ -17,17 +17,19 @@
 //                   missing from the sitemap, or naming another canonical; a language alternate (hreflang) that leads
 //                   to a missing, noindex or forwarding page, does not link back, or differs from the sitemap's; a
 //                   noindex or forwarding page with language alternates; a forwarding page whose new page is itself
-//                   a forwarding page or noindex
+//                   a forwarding page
 //   structured data JSON-LD that does not parse; a null or "" value; a url, item, image, logo or sameAs that is not
-//                   an absolute https address; a BreadcrumbList whose positions are not 1, 2, 3 … or whose links are
+//                   an absolute address; a BreadcrumbList whose positions are not 1, 2, 3 … or whose links are
 //                   not the canonical address of an indexable page in the page's language; an Event without name,
 //                   startDate, location, eventStatus or eventAttendanceMode, or ending before it starts; a reference
 //                   ({"@id": …}) to a node that no page describes
 //   pictures        an image preload (<link rel="preload" as="image" imagesrcset>) that is not exactly the srcset and
 //                   sizes of a picture on the page: the browser would download the picture twice
-// Warnings: a Drive flyer as og:image without og:image:width / height (data/flyer-sizes.json has no size for it
-// yet: scripts/fetch-calendar.mjs adds it at the next fetch); internal links to forwarding pages; a data file the
-// browser loads (/assets/data/*.json) over 1.5 MB.
+// Warnings (what calendar and CSV edits bring in, which must never stop a deploy): a forwarding page whose new page is
+// noindex (an event page becomes noindex two years after the event); a JSON-LD address that is http, not https (a
+// website typed in an Organizer: line or in data/districts.csv); a Drive flyer as og:image without og:image:width /
+// height (data/flyer-sizes.json has no size for it yet: `npm run fetch` adds it); internal links to forwarding pages;
+// a data file the browser loads (/assets/data/*.json) over 1.5 MB.
 
 const decode = (s) =>
   String(s ?? "")
@@ -128,6 +130,7 @@ export function checkSeo({ pages, base, sitemap = "", dataFiles = [] }) {
   const described = new Set();
   const references = []; // [page, id]
   const unsized = []; // pages whose og:image is a Drive flyer without its size
+  const plainHttp = new Map(); // a JSON-LD address that is http or malformed, not https -> the pages that give it
 
   for (const [rel, p] of pages) {
     const self = abs(rel);
@@ -171,7 +174,11 @@ export function checkSeo({ pages, base, sitemap = "", dataFiles = [] }) {
         to = new URL(p.refreshTo, self).href;
       } catch {}
       const t = pageAt(to);
-      if (t && (t.stub || t.noindex)) err(where, `forwards to ${to.split("#")[0]}, which is ${kind(t)} — forward to the page itself (no chains, never to a noindex page)`);
+      // a chain is a mistake in the rows; a noindex new page comes by itself (an event page two years after the event,
+      // a series another one replaced: src/_data/calendar.js), so it only warns
+      if (t && t.stub) err(where, `forwards to ${to.split("#")[0]}, which is a forwarding page — forward to the page itself (no chains)`);
+      else if (t && t.noindex)
+        warn(where, `forwards to ${to.split("#")[0]}, which is noindex (an event that has aged out of search engines, or a series another one replaced): point its row in data/redirects.csv at the calendar or a live page`);
     }
 
     // ---- structured data
@@ -196,7 +203,13 @@ export function checkSeo({ pages, base, sitemap = "", dataFiles = [] }) {
           }
           for (const k of keys) {
             const x = v[k];
-            if (URL_KEYS.has(k)) for (const u of [].concat(x)) if (typeof u === "string" && !HTTPS.test(u)) err(where, `JSON-LD ${at}.${k} "${u}" is not an absolute https address`);
+            // a relative address is a template mistake; an http one (or a malformed one) can come from the data
+            // (an Organizer: line's website, a district's website in data/districts.csv), so it only warns
+            if (URL_KEYS.has(k))
+              for (const u of [].concat(x))
+                if (typeof u !== "string" || HTTPS.test(u)) continue;
+                else if (!/^https?:\/\//i.test(u)) err(where, `JSON-LD ${at}.${k} "${u}" is not an absolute address`);
+                else (plainHttp.get(u) || plainHttp.set(u, []).get(u)).push(where);
             walk(x, `${at}.${k}`);
           }
           const type = [].concat(v["@type"] || []);
@@ -237,6 +250,15 @@ export function checkSeo({ pages, base, sitemap = "", dataFiles = [] }) {
   }
 
   for (const [where, id] of references) if (!described.has(id)) err(where, `JSON-LD refers to {"@id": "${id}"}, which no page of the site describes`);
+
+  for (const [u, at] of plainHttp) {
+    const on = [...new Set(at)];
+    warn(
+      "structured data",
+      `"${u}" is not an https address, yet ${on.length} page(s) give it in their JSON-LD (e.g. ${on.slice(0, 3).join(", ")}): ` +
+        "write the website with https:// (the Organizer: line in Google Calendar, data/organizers.csv, or the website in data/districts.csv)",
+    );
+  }
 
   if (unsized.length)
     warn(

@@ -245,12 +245,18 @@ export default function (eleventyConfig) {
     const place = { "@type": "Place", ...(loc.name ? { name: loc.name } : {}), address };
     const cancelled = (o && o.status === "cancelled") || s.status === "cancelled";
     const desc = String(description || "").trim();
+    const name = (L === "es" && ((o && o.title_es) || s.title_es)) || (o && o.title) || s.title;
+    if (!name) return null; // an entry with no title in Google Calendar: search engines need the event's name
+    const startDate = allDay ? ymd(start) : start;
+    const endDate = allDay ? ymd(o ? o.endDate || o.date : s.endDate) : end;
     const out = {
       "@context": "https://schema.org",
       "@type": "Event",
-      name: (L === "es" && ((o && o.title_es) || s.title_es)) || (o && o.title) || s.title,
-      startDate: allDay ? ymd(start) : start,
-      endDate: allDay ? ymd(o ? o.endDate || o.date : s.endDate) : end,
+      name,
+      startDate,
+      // none when the entry ends before it starts (a mistake in Google Calendar that the build only warns about,
+      // E_END_BEFORE_START): scripts/check-site.mjs would otherwise stop the deploy
+      ...(endDate && !(Date.parse(endDate) < Date.parse(startDate)) ? { endDate } : {}),
       eventAttendanceMode: `https://schema.org/${mode}`,
       eventStatus: `https://schema.org/${cancelled ? "EventCancelled" : s.status === "postponed" ? "EventPostponed" : "EventScheduled"}`,
       url: pageUrl,
