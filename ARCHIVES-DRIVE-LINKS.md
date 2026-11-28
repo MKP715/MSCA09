@@ -1,6 +1,6 @@
 # Area 09 Archives — Google Drive links
 
-Every Google Drive folder and file that the Area 09 Archives Committee's website, [msca09aa-archives.org](https://msca09aa-archives.org/), links to: **105 main folders** and **65 files linked directly**, grouped by the page of the Archives website where each link appears. The daily listing reads 9,240 files in 101 of the folders (the 4 folders marked *Not shown* are not read or counted); the Area's document library lists 2,832 files from these links.
+Every Google Drive folder and file that the Area 09 Archives Committee's website, [msca09aa-archives.org](https://msca09aa-archives.org/), links to: **105 main folders** and **65 files linked directly**, grouped by the page of the Archives website where each link appears. The daily listing reads 9,240 files in 101 of the folders (the 4 folders marked *Not shown* are not read or counted); the Area's document library lists 2,824 files from these links.
 
 The Archives Committee owns and keeps these folders. The Area website lists the files of the collections marked *In the library* on its document shelves, shows the others as collection cards on `/documents/archive/`, and leaves out the ones marked *Not shown* (the notes say why). *In the library: N of M* counts the files the library lists: it leaves out extra copies, files the Area's library already has, and files held because they print members' contact details or list people by name.
 
@@ -42,7 +42,7 @@ File counts come from the daily listing (`data/archives/files.json`); a folder t
 | Group histories – District 05 | [Open folder](https://drive.google.com/drive/folders/1SuoHDGJvwAqmt0wbvBKkUuJxBMxAohUN) | 59 | 0 | In the library: 49 of 59 files |
 | Group histories – District 06 | [Open folder](https://drive.google.com/drive/folders/1ckswiaokFgyf4HPYU78eJdM0LBbyMzPk) | 39 | 1 | In the library: 37 of 39 files |
 | Group histories – District 07 | [Open folder](https://drive.google.com/drive/folders/1bD8xXgt3OMRfH8jOzYkFxk6Tt9bx0vja) | 10 | 0 | In the library: 10 of 10 files |
-| Group histories – District 08 | [Open folder](https://drive.google.com/drive/folders/1rne9LXPKGb_k1UUOKePHF-Ng-_eXfwBC) | 22 | 0 | In the library: 22 of 22 files |
+| Group histories – District 08 | [Open folder](https://drive.google.com/drive/folders/1rne9LXPKGb_k1UUOKePHF-Ng-_eXfwBC) | 22 | 0 | In the library: 21 of 22 files |
 | Group histories – District 09 | [Open folder](https://drive.google.com/drive/folders/1lY8Xs0yplFKppA5hKMR4znuHOHq33TJN) | 7 | 0 | In the library: 6 of 7 files |
 | Group histories – District 10 | [Open folder](https://drive.google.com/drive/folders/1S2rZj8x0TT6vW1Jvar3DmTF9LxKHakpq) | 6 | 1 | In the library: 5 of 6 files |
 | Group histories – District 11 (1962–2023) | [Open folder](https://drive.google.com/drive/folders/1KcbmlRFNNcX_fbnDBaE6tBclFeKf8N8q) | 16 | 0 | In the library: 15 of 16 files |
@@ -99,7 +99,7 @@ File counts come from the daily listing (`data/archives/files.json`); a folder t
 | Area agendas, 1970–1979 | [Open folder](https://drive.google.com/drive/folders/1HFmc-6lzYILsRFyI77pC9fJhb-Rartqm) | 42 | 7 | In the library: 31 of 42 files |
 | Area agendas, 1980–1989 | [Open folder](https://drive.google.com/drive/folders/1wLN8qPQlay8CP2kAdRXJeClfCJ1AGR3N) | 201 | 10 | In the library: 94 of 201 files |
 | Area agendas, 1990–1999 | [Open folder](https://drive.google.com/drive/folders/1bgWD9tgABJRb-Uddiof7C1WKTxIT-DUW) | 183 | 10 | In the library: 116 of 183 files |
-| Area agendas, 2000–2009 | [Open folder](https://drive.google.com/drive/folders/1WW3X7L3ZCsbBbPPGRiVP9KvCYGxtqhKa) | 297 | 10 | In the library: 196 of 297 files |
+| Area agendas, 2000–2009 | [Open folder](https://drive.google.com/drive/folders/1WW3X7L3ZCsbBbPPGRiVP9KvCYGxtqhKa) | 297 | 10 | In the library: 194 of 297 files |
 | Area agendas, 2010–2019 | [Open folder](https://drive.google.com/drive/folders/15MLyUtjMU-maJ4VHFC6c9EG4pI5Iecb6) | 243 | 28 | In the library: 153 of 243 files |
 | Area agendas, 2020 to today | [Open folder](https://drive.google.com/drive/folders/1R3NpZasFOEd86LBq_uHp2TueYPR2uFOu) | 126 | 21 | In the library: 93 of 126 files |
 
@@ -116,7 +116,7 @@ File counts come from the daily listing (`data/archives/files.json`); a folder t
 | Area calendars, 1980–1989 | [Open folder](https://drive.google.com/drive/folders/1YDfG9FFy5LYv_HO6XQiNrGVGJiGXX52q) | 19 | 10 | In the library: 16 of 19 files |
 | Area calendars, 1990–1999 | [Open folder](https://drive.google.com/drive/folders/1qH_8AJmqzqqcO5gvZpo_8VJYADp9-4NA) | 101 | 10 | In the library: 76 of 101 files |
 | Area calendars, 2000–2009 | [Open folder](https://drive.google.com/drive/folders/1mR2mcL0d-TJE1pA6WDwhIsiuUfkeqNKB) | 97 | 10 | In the library: 70 of 97 files |
-| Area calendars, 2010–2019 | [Open folder](https://drive.google.com/drive/folders/1np6OdIdryKyrT5q5O5EzLgwzbIzHpXSN) | 35 | 10 | In the library: 25 of 35 files |
+| Area calendars, 2010–2019 | [Open folder](https://drive.google.com/drive/folders/1np6OdIdryKyrT5q5O5EzLgwzbIzHpXSN) | 35 | 10 | In the library: 24 of 35 files |
 | Area calendars, 2020 to today | [Open folder](https://drive.google.com/drive/folders/1IR14D-yVsgjNrHN7VhUP-opKRzoQ-WnK) | 16 | 7 | In the library: 14 of 16 files |
 
 ## Area 09 guidelines and bylaws
@@ -127,7 +127,7 @@ File counts come from the daily listing (`data/archives/files.json`); a folder t
 
 | Folder | Google Drive link | Files | Sub-folders | On the Area website |
 |---|---|---:|---:|---|
-| Area guidelines (every revision since 1988) | [Open folder](https://drive.google.com/drive/folders/1DDodZx5QcMZ8Ac6GbP3tEq1_wbhzXTrT) | 122 | 18 | In the library: 79 of 122 files |
+| Area guidelines (every revision since 1988) | [Open folder](https://drive.google.com/drive/folders/1DDodZx5QcMZ8Ac6GbP3tEq1_wbhzXTrT) | 122 | 18 | In the library: 77 of 122 files |
 | Area bylaws (every revision since 1988) | [Open folder](https://drive.google.com/drive/folders/1XsxQsMy73gyYB_Smh-sh9rzEN6ZfOCsW) | 49 | 11 | In the library: 38 of 49 files |
 | Accessibilities Committee guidelines (2000–2003) | [Open folder](https://drive.google.com/drive/folders/1xD2UjGky_s0A9f14JhZ5EWQxvPbf-yTX) | 10 | 0 | In the library: 8 of 10 files |
 | Communications Committee guidelines (2009–2023) | [Open folder](https://drive.google.com/drive/folders/1eI1QcA0d8Gne27jW8Ee0WjXKZe2fMfhv) | 7 | 3 | In the library: 3 of 7 files |
@@ -149,7 +149,7 @@ File counts come from the daily listing (`data/archives/files.json`); a folder t
 | Area sound guidelines (2012–2019) | [Open folder](https://drive.google.com/drive/folders/1nzIQTwXpVAjZd4UsuDmCaFONWD4OMwNe) | 11 | 3 | In the library: 5 of 11 files |
 | FORO planning guidelines (1993–2005) | [Open folder](https://drive.google.com/drive/folders/1jpT1FWtQCwzRnKvGChjwJEF1zz1gAfL6) | 10 | 0 | In the library: 6 of 10 files |
 | Guidelines for hosting an Area meeting (2011) | [Open folder](https://drive.google.com/drive/folders/1StWUdGMBzOfPlBFpTxE0f1bQA5SvC0Yh) | 1 | 0 | In the library: 1 of 1 files |
-| District guidelines | [Open folder](https://drive.google.com/drive/folders/15pydQYglmOJRJaNNK_8E4rRaRS9GecnJ) | 32 | 13 | In the library: 28 of 32 files |
+| District guidelines | [Open folder](https://drive.google.com/drive/folders/15pydQYglmOJRJaNNK_8E4rRaRS9GecnJ) | 32 | 13 | In the library: 26 of 32 files |
 
 ### Files linked directly
 
