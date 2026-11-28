@@ -349,7 +349,8 @@ file ("Refresh central-office events [skip ci]"). On the site they appear:
 - in the calendar on the Events page (`/calendar/`), with a dashed edge, the office's short name and a **Where from**
   filter (Area calendar / Central offices) with an **Office** list, and a **Central offices** quick view;
 - in a strip **From the central offices** under the calendar;
-- on their own page, **Events › Central office events** (`/calendar/central-offices/`), with each office's card.
+- on their own page, **Events › Central office events** (`/calendar/central-offices/`), with each office's card. The
+  Resources menu (`data/nav.csv`) and the office lists on `/resources/` and `/newcomers/` link to it.
 
 They never appear on the home page, Happenings, district or committee pages, or in the `.ics` files, and they get no
 event page of their own: every card links to the office's own page about the event, which is the original.
@@ -845,7 +846,8 @@ Conventions:
   words in `data-reveal-text="{{ 'key' | t(lang) }}"`: `app.js` writes them in when `data-reveal-after` or `data-empty`
   shows the notice. In an Alpine component, use `x-text="MSCA.tr('key')"` and list the key in the page's `jsText`
   (front matter). A notice keeps its words as text only where the build itself found it true (the `{% else %}` branch
-  when a list is empty at build time).
+  when a list is empty at build time). A list that `app.js` cuts to its first items (`data-limit`) sends the items past
+  the limit with `hidden`, so the page reads one "Next:" date and does not move when the script runs.
 - Sitemap dates (`scripts/sitemap-dates.mjs`, `npm run test:dates`): a page is dated by its title, description and
   `<main>` text with its link and picture addresses. A block that rolls forward by itself as days pass or only lists
   other pages (next dates, "Coming up", countdowns, counts of what is coming) carries `data-lastmod-skip`, which does
