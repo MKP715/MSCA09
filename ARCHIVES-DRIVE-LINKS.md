@@ -1,6 +1,6 @@
 # Area 09 Archives — Google Drive links
 
-Every Google Drive folder and file that the Area 09 Archives Committee's website, [msca09aa-archives.org](https://msca09aa-archives.org/), links to: **105 main folders** and **65 files linked directly**, grouped by the page of the Archives website where each link appears. The daily listing reads 9,240 files in 101 of the folders (the 4 folders marked *Not shown* are not read or counted); the Area's document library lists 2,824 files from these links.
+Every Google Drive folder and file that the Area 09 Archives Committee's website, [msca09aa-archives.org](https://msca09aa-archives.org/), links to: **105 main folders** and **65 files linked directly**, grouped by the page of the Archives website where each link appears. The daily listing reads 9,250 files in 101 of the folders (the 4 folders marked *Not shown* are not read or counted); the Area's document library lists 2,828 files from these links.
 
 The Archives Committee owns and keeps these folders. The Area website lists the files of the collections marked *In the library* on its document shelves, shows the others as collection cards on `/documents/archive/`, and leaves out the ones marked *Not shown* (the notes say why). *In the library: N of M* counts the files the library lists: it leaves out extra copies, files the Area's library already has, and files held because they print members' contact details or list people by name.
 
@@ -85,7 +85,7 @@ File counts come from the daily listing (`data/archives/files.json`); a folder t
 | Area minutes, 1990–1999 | [Open folder](https://drive.google.com/drive/folders/1C9ejc88vebXSEPepLO3s9MGWA5xQXJVd) | 201 | 11 | In the library: 157 of 201 files |
 | Area minutes, 2000–2009 | [Open folder](https://drive.google.com/drive/folders/1sKkif3rhGrfftHMXKDHd0z3LK01ZY3Ni) | 109 | 11 | In the library: 67 of 109 files |
 | Area minutes, 2010–2019 | [Open folder](https://drive.google.com/drive/folders/1hYt05eqM8cBHhDbCoHPyqMBur7Q1O112) | 365 | 76 | In the library: 126 of 365 files |
-| Area minutes, 2020–2029 | [Open folder](https://drive.google.com/drive/folders/1ICbPTELKZaEN0cssMzR-7rzQ0oBWzmMN) | 122 | 21 | In the library: 52 of 122 files |
+| Area minutes, 2020–2029 | [Open folder](https://drive.google.com/drive/folders/1ICbPTELKZaEN0cssMzR-7rzQ0oBWzmMN) | 124 | 21 | In the library: 52 of 124 files |
 
 ## Area 09 agendas
 
@@ -101,7 +101,7 @@ File counts come from the daily listing (`data/archives/files.json`); a folder t
 | Area agendas, 1990–1999 | [Open folder](https://drive.google.com/drive/folders/1bgWD9tgABJRb-Uddiof7C1WKTxIT-DUW) | 183 | 10 | In the library: 116 of 183 files |
 | Area agendas, 2000–2009 | [Open folder](https://drive.google.com/drive/folders/1WW3X7L3ZCsbBbPPGRiVP9KvCYGxtqhKa) | 297 | 10 | In the library: 194 of 297 files |
 | Area agendas, 2010–2019 | [Open folder](https://drive.google.com/drive/folders/15MLyUtjMU-maJ4VHFC6c9EG4pI5Iecb6) | 243 | 28 | In the library: 153 of 243 files |
-| Area agendas, 2020 to today | [Open folder](https://drive.google.com/drive/folders/1R3NpZasFOEd86LBq_uHp2TueYPR2uFOu) | 126 | 21 | In the library: 93 of 126 files |
+| Area agendas, 2020 to today | [Open folder](https://drive.google.com/drive/folders/1R3NpZasFOEd86LBq_uHp2TueYPR2uFOu) | 134 | 21 | In the library: 97 of 134 files |
 
 ## Area 09 calendars
 
