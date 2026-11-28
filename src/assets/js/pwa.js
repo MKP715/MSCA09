@@ -194,9 +194,10 @@
       .then((r) => {
         registration = r;
         // once a visit: the home pages are saved too, so the app opens offline whichever page it was installed from
+        // (not where the visitor asked the browser to save data: two pages they did not open, about 100 KB)
         const warm = () => {
           const c = navigator.serviceWorker.controller;
-          if (!c || get("msca-warm", "sessionStorage")) return;
+          if (!c || get("msca-warm", "sessionStorage") || (navigator.connection && navigator.connection.saveData)) return;
           c.postMessage({ type: "warm", urls: [BASE, BASE + "es/"] });
           set("msca-warm", "1", "sessionStorage");
         };

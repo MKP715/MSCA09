@@ -723,7 +723,9 @@ name or icon (menu → *Review app update*); iPhones, iPads and Mac Safari keep 
 app was added (removing and adding it again shows the new ones). Everything else in the app follows the website.
 
 **Offline.** Pages someone has opened (the last 80, for 30 days from their last download), the home pages with their
-styles and scripts (not all their banner photos) and everything the offline page needs are kept on the device. A page
+styles and scripts (not all their banner photos; not at all where the browser is set to save data) and everything the
+offline page needs are kept on the device — but for the iPhone home-screen icon and the fonts' rare extra letters
+(kept once a page uses them), as the files kept at install are downloaded again on a newcomer's first visit. A page
 never opened shows a short "You're offline" page listing the main pages that are saved, and opens by itself once the
 device is back online. Flyer pictures are always shown from Drive while online, so a flyer replaced or taken down on
 Drive is never shown from a saved copy; offline, the ones already seen are shown for 7 days after their last download.

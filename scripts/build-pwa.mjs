@@ -166,13 +166,16 @@ const pageFingerprint = (html) => sha1(html.replace(META, "").replace(VOLATILE, 
 // pwa.js saves its HTML; not its pictures, which are many and large). Each file carries an SRI hash, so a stale copy
 // from GitHub's servers is refused; the offline pages, which carry the build's fingerprint and date, are checked by
 // their own fingerprint instead (sw-template.js), so sw.js changes only when the offline set does.
+// Left out, as every file here is downloaded once more when the worker installs (a newcomer's first visit): the
+// iPhone home-screen icons (apple-touch-icon: the phone fetches its own, online, when the app is added) and the
+// fonts' extra letters (the latin-ext files, ā ō ł …: a page that uses them loads them, and the worker keeps them then).
 function precache(fingerprints) {
   const urls = new Map();
   for (const [rel, own] of [["offline/index.html", true], ["es/offline/index.html", true], ["index.html", false], ["es/index.html", false]]) {
     const html = read(rel).toString("utf8");
     if (own) urls.set(PREFIX + rel.replace(/index\.html$/, ""), { file: rel, revision: letters(fingerprints.get(rel)), page: true });
     for (const [tag] of html.matchAll(own ? /<(?:script|link|img|source)\b[^>]*>/gi : /<(?:script|link)\b[^>]*>/gi)) {
-      if (/^<link/i.test(tag) && !/\brel="(stylesheet|preload|icon|apple-touch-icon)"/i.test(tag)) continue;
+      if (/^<link/i.test(tag) && !/\brel="(stylesheet|preload|icon)"/i.test(tag)) continue;
       const found = [];
       for (const [, , v] of tag.matchAll(/\b(src|href)="([^"]+)"/gi)) found.push(v);
       for (const [, v] of tag.matchAll(/\bsrcset="([^"]+)"/gi)) for (const c of v.split(",")) found.push(c.trim().split(/\s+/)[0]);
@@ -188,12 +191,13 @@ function precache(fingerprints) {
       }
     }
   }
-  // and what those stylesheets load in turn (the fonts' other letters: "Kālia Rd", "Ōtsuka" …)
+  // and what those stylesheets load in turn, but for the fonts' extra letters ("Kālia Rd", "Ōtsuka": see above)
   for (const { file } of [...urls.values()]) {
     if (!file.endsWith(".css")) continue;
     for (const [, ref] of read(file).toString("utf8").matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
       if (/^(data:|https?:|\/\/|#)/.test(ref)) continue;
       const target = path.posix.normalize(path.posix.join(path.posix.dirname(file), ref.split("?")[0].split("#")[0]));
+      if (/-latin-ext\.woff2?$/.test(target)) continue;
       if (fs.existsSync(path.join(SITE, target))) urls.set(PREFIX + target, { file: target, revision: letters(sha1(read(target))) });
     }
   }
