@@ -27,6 +27,11 @@
 //   - a meeting recording (data/recordings.csv) without a Drive id, a real date, a committee of
 //     data/committees.csv or a meeting of data/recording-series.csv, or whose show is not yes / no;
 //     a meeting (data/recording-series.csv) listed twice, without a name or linking nowhere
+//   - what search engines and link previews read in the pages (scripts/lib/seo-checks.mjs, which lists each rule): a
+//     page without its link-preview tags (og:*, twitter:card); canonical addresses, language alternates (hreflang)
+//     and the sitemap that disagree; JSON-LD that does not parse, holds empty values or relative addresses, a
+//     BreadcrumbList that does not lead through indexable pages, an Event without its required properties, a
+//     reference to a node no page describes; an image preload that is not the page's picture
 // Prints warnings (does not stop) for links to the old WordPress site (or the old github.io address, also
 // percent-encoded inside another address), pages
 // without a title or heading, a <title> shared by several indexable pages, a meta description cut short
@@ -34,7 +39,9 @@
 // very large pages (over 1.5 MB: an indexable one nears Googlebot's 2 MB), full-name look-alikes elsewhere, Zoom IDs that
 // look like a member's own phone number, committee website, flyer or work-log rows
 // (data/committee-resources.csv) that are missing their address, description, pictures or PDF,
-// and recordings whose show is empty or whose length, part or track cannot be read.
+// recordings whose show is empty or whose length, part or track cannot be read, Drive flyers in link previews
+// without their size (data/flyer-sizes.json), links to forwarding pages, data files the browser loads
+// (/assets/data/*.json) over 1.5 MB, and a security.txt that is missing or expires within a month.
 //
 // Allowed contact details live in data/contact-allowlist.csv (value, kind, reason): role
 // mailboxes that happen to be on gmail/outlook (their name must say which role), public
@@ -52,6 +59,7 @@ import { nameHits } from "../src/_lib/names.js";
 import { normStatus, holdsSeat } from "../src/_lib/status.js";
 import { compileLinkFixes } from "../src/_lib/calendar.js";
 import { paypalUrl, venmoHandle, venmoRoleLike, zelleEmail, zelleQr, zelleQrData } from "../src/_lib/give.js";
+import { pageSeo, checkSeo, linksToStubs, checkSecurityTxt } from "./lib/seo-checks.mjs";
 
 const ROOT = process.cwd();
 const SITE = path.resolve(process.argv[2] || process.env.SITE_DIR || "_site");
@@ -472,11 +480,17 @@ let checkedLinks = 0;
 const titles = new Map(); // <title> of each indexable page -> its addresses
 const cutDescriptions = []; // [page, description] cut off by base.njk's truncate(300)
 const longDescriptions = []; // [page, description] over 200 characters: link previews cut it (og:description, truncate(200))
+const seoPages = new Map(); // page ("/districts/d05/") -> what search engines and link previews read (seo-checks.mjs)
+const pageLinks = new Map(); // page -> the pages of this site it links (for the links to forwarding pages)
+const pageKey = (built) => "/" + built.replace(/index\.html$/, "");
 for (const file of pages) {
   const rel = "/" + path.relative(SITE, file).replace(/\\/g, "/");
   if (rel.startsWith("/pagefind/")) continue;
   const html = fs.readFileSync(file, "utf8");
   const isStub = /<meta name="msca-legacy-redirect"/.test(html);
+  seoPages.set(pageKey(rel.slice(1)), pageSeo(html));
+  const linked = new Set();
+  pageLinks.set(pageKey(rel.slice(1)), linked);
   // visible text and attributes, without scripts' JSON (checked separately)
   const text = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ");
   for (const m of text.matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g)) {
@@ -542,8 +556,38 @@ for (const file of pages) {
     }
     if (!u.startsWith("/")) continue;
     checkedLinks++;
-    if (!exists(u)) err(rel, `broken link to ${u}`);
+    const built = toFile(u);
+    if (!built) err(rel, `broken link to ${u}`);
+    else if (built.endsWith(".html") && /^href/.test(m[0].trim())) linked.add(pageKey(built));
   }
+}
+
+// ------------------------------------------------------------- search engines and link previews
+// What each page's <head> and JSON-LD tell search engines and chat apps, the sitemap, and the data files the browser
+// loads: scripts/lib/seo-checks.mjs (it lists every rule).
+{
+  let base = "";
+  try {
+    base = (/^Sitemap:\s*(\S+?)sitemap\.xml\s*$/m.exec(fs.readFileSync(path.join(SITE, "robots.txt"), "utf8")) || [])[1] || "";
+  } catch {}
+  let sitemap = "";
+  try {
+    sitemap = fs.readFileSync(path.join(SITE, "sitemap.xml"), "utf8");
+  } catch {}
+  const dataDirSite = path.join(SITE, "assets", "data");
+  const dataFiles = walk(dataDirSite, [".json"]).map((f) => ["/" + path.relative(SITE, f).replace(/\\/g, "/"), fs.statSync(f).size]);
+  if (!base) warn("search engines", "robots.txt names no sitemap address: the canonical, hreflang and sitemap checks were skipped");
+  else {
+    const r = checkSeo({ pages: seoPages, base, sitemap, dataFiles });
+    for (const [w, m] of r.errors) err(w, m);
+    for (const [w, m] of r.warnings) warn(w, m);
+  }
+  for (const [w, m] of linksToStubs(pageLinks, seoPages)) warn(w, m);
+  let securityTxt = null;
+  try {
+    securityTxt = fs.readFileSync(path.join(SITE, ".well-known", "security.txt"), "utf8");
+  } catch {}
+  for (const [w, m] of checkSecurityTxt(securityTxt)) warn(w, m);
 }
 
 // Search results. Pages with the same title compete with each other, and search engines show only one of them;

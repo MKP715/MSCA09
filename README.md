@@ -813,7 +813,8 @@ npm run fetch        # download the calendar (and the Drive listing if GOOGLE_AP
                      # then add new link-preview flyers' sizes to data/flyer-sizes.json (commit it; never blocks)
 npm start            # http://localhost:8080 — rebuilds as you edit
 npm run build        # full build into _site/ (pages + CSS + search index; CSS/JS links get content hashes)
-npm run check        # anonymity, links, CSV and missing-text checks on _site/ (and page size: Googlebot reads 2 MB)
+npm run check        # anonymity, links, CSV and missing-text checks on _site/ (and page size: Googlebot reads 2 MB),
+                     # plus link-preview tags, canonical / hreflang / sitemap agreement and JSON-LD (scripts/lib/seo-checks.mjs)
 node scripts/check-site.mjs _site_preview   # the same checks on another output folder
 npm run test:site-search                    # the site search on _site/: key searches, and each hub page found by its name
 npm run check:calendar                      # calendar entries that need fixing in Google Calendar
