@@ -42,15 +42,16 @@
       </div>
     </div>
 
-    {#- One group of links: a heading on wider screens, an open-and-close row on phones. -#}
+    {#- One group of links: a heading on wider screens, an open-and-close row on phones. The label is written once (text
+        readers and crawlers that ignore CSS read it once): on phones the button lies over the whole row, named by it -#}
     {%- macro fgroup(id, label) %}
       <div x-data="{ open: false }" class="border-b border-white/10 sm:border-0">
-        <h2 class="text-xs font-bold tracking-[0.18em] text-white uppercase">
-          <button type="button" class="flex min-h-12 w-full items-center justify-between gap-3 text-left uppercase sm:hidden" @click="open = !open"
-                  aria-expanded="true" :aria-expanded="open.toString()" aria-controls="foot-{{ id }}">
-            {{ label }}<span class="text-ink-400 transition duration-200" :class="open && 'rotate-180'">{% icon "chevron-down", "size-4" %}</span>
+        <h2 class="relative flex items-center text-xs font-bold tracking-[0.18em] text-white uppercase max-sm:min-h-12">
+          <span id="foot-{{ id }}-label">{{ label }}</span>
+          <button type="button" class="absolute inset-0 flex items-center justify-end sm:hidden" @click="open = !open"
+                  aria-expanded="true" :aria-expanded="open.toString()" aria-controls="foot-{{ id }}" aria-labelledby="foot-{{ id }}-label">
+            <span class="text-ink-400 transition duration-200" :class="open && 'rotate-180'">{% icon "chevron-down", "size-4" %}</span>
           </button>
-          <span class="hidden sm:inline">{{ label }}</span>
         </h2>
         <ul id="foot-{{ id }}" :class="open ? '' : 'max-sm:hidden'" class="grid grid-cols-2 gap-x-4 pb-3 text-[15px] sm:mt-4 sm:block sm:space-y-2.5 sm:pb-0">
           {{- caller() }}
