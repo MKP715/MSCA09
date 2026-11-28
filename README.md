@@ -581,9 +581,9 @@ and an optional `note`.
    they show the new logo from the next build. The app's icons are drawn from `logo-en.png` and `logo-es.png`
    at every build too; see [The app](#the-app) for what people who installed it see.
 5. Update `data/gsc.csv` with the new Conference cycle.
-6. `/.well-known/security.txt` (and `/security.txt`: where to report a security problem with the site) expires at the
-   end of the panel's last year in `panel_years`, so step 1 renews it; it names `email_footer` as the contact, so make
-   sure the incoming servant reads that mailbox (`src/pages/security-txt.11ty.js`).
+6. `/security.txt` (where to report a security problem with the site) expires at the end of the panel's last year in
+   `panel_years`, so step 1 renews it; it names `email_footer` as the contact, so make sure the incoming servant reads
+   that mailbox (`src/pages/security-txt.11ty.js`; it also says what to change to serve it at `/.well-known/` too).
 
 The link-preview pictures (what chat apps show when someone shares a link: `src/assets/img/social-card.jpg`,
 and `social-card-es.jpg` with the Spanish logo and words for the Spanish pages) are redrawn on every deploy from

@@ -3,7 +3,7 @@
 //   pageSeo(html)                 -> the facts of one page's <head> (and its JSON-LD), read once in check-site's page loop
 //   checkSeo({ pages, base, sitemap, dataFiles }) -> { errors: [[where, message]], warnings: [[where, message]] }
 //   linksToStubs(links, pages)    -> warnings: pages of this site that link a forwarding page
-//   checkSecurityTxt(text, now)   -> warnings: /.well-known/security.txt missing, without Contact, or expiring
+//   checkSecurityTxt(text, now, where) -> warnings: security.txt missing, without Contact, or expiring
 //
 // pages: Map of the page's path in the site ("/districts/d05/", "/404.html") -> pageSeo(html); base: the site's own
 // address with a final "/" ("https://msca09aa.org/", from robots.txt); sitemap: the text of /sitemap.xml; dataFiles:
@@ -273,10 +273,9 @@ export function checkSeo({ pages, base, sitemap = "", dataFiles = [] }) {
   return { errors, warnings };
 }
 
-/** /.well-known/security.txt (src/pages/security-txt.11ty.js): warnings ([where, message]) when it is missing, has no
- *  Contact, or expires within 30 days of now (an expired file is invalid, RFC 9116). text: the file, or null. */
-export function checkSecurityTxt(text, now = Date.now()) {
-  const where = "/.well-known/security.txt";
+/** security.txt (src/pages/security-txt.11ty.js): warnings ([where, message]) when it is missing, has no Contact, or
+ *  expires within 30 days of now (an expired file is invalid, RFC 9116). text: the file, or null; where: its address. */
+export function checkSecurityTxt(text, now = Date.now(), where = "/security.txt") {
   if (text == null) return [[where, "is not built: email_footer in data/settings.csv must be an @msca09aa.org role mailbox, and panel_years must name the panel's years"]];
   const out = [];
   if (!/^Contact:\s*\S+/m.test(text)) out.push([where, "has no Contact line"]);

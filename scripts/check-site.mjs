@@ -62,6 +62,7 @@ import { normStatus, holdsSeat } from "../src/_lib/status.js";
 import { compileLinkFixes } from "../src/_lib/calendar.js";
 import { paypalUrl, venmoHandle, venmoRoleLike, zelleEmail, zelleQr, zelleQrData } from "../src/_lib/give.js";
 import { pageSeo, checkSeo, linksToStubs, checkSecurityTxt } from "./lib/seo-checks.mjs";
+import { PATHS as SECURITY_TXT } from "../src/pages/security-txt.11ty.js";
 
 const ROOT = process.cwd();
 const SITE = path.resolve(process.argv[2] || process.env.SITE_DIR || "_site");
@@ -585,11 +586,13 @@ for (const file of pages) {
     for (const [w, m] of r.warnings) warn(w, m);
   }
   for (const [w, m] of linksToStubs(pageLinks, seoPages)) warn(w, m);
-  let securityTxt = null;
-  try {
-    securityTxt = fs.readFileSync(path.join(SITE, ".well-known", "security.txt"), "utf8");
-  } catch {}
-  for (const [w, m] of checkSecurityTxt(securityTxt)) warn(w, m);
+  for (const at of SECURITY_TXT) {
+    let text = null;
+    try {
+      text = fs.readFileSync(path.join(SITE, ...at.split("/").filter(Boolean)), "utf8");
+    } catch {}
+    for (const [w, m] of checkSecurityTxt(text, Date.now(), at)) warn(w, m);
+  }
 }
 
 // Search results. Pages with the same title compete with each other, and search engines show only one of them;
