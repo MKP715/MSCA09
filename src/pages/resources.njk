@@ -79,7 +79,11 @@ scripts: ["/assets/js/content.js"]
                 </div>
                 {{ shareButton({ lang: L, title: "resources.offices_title" | t(L), hash: "offices", wrap: "ml-auto mt-1 lg:ml-0" }) }}
               </div>
-              <a href="{{ '/newcomers/' | lurl(L) }}#call" class="btn btn-white shrink-0">{% icon "heart-handshake", "size-4" %}{{ "resources.offices_newcomers" | t(L) }}</a>
+              {#- the offices' own events (banquets, picnics, conventions), gathered from their websites -#}
+              <div class="flex shrink-0 flex-wrap gap-2">
+                <a href="{{ '/newcomers/' | lurl(L) }}#call" class="btn btn-white shrink-0">{% icon "heart-handshake", "size-4" %}{{ "resources.offices_newcomers" | t(L) }}</a>
+                <a href="{{ '/calendar/central-offices/' | lurl(L) }}" class="btn btn-white shrink-0">{% icon "calendar-heart", "size-4" %}{{ "resources.offices_events" | t(L) }}</a>
+              </div>
             </div>
             <ul class="rail sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 2xl:grid-cols-3 3xl:grid-cols-4">
               {%- for f in offices.list or [] %}
