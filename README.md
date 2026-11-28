@@ -805,7 +805,8 @@ GitHub Actions builds the site.
 
 ```sh
 npm install
-npm run fetch        # download the calendar (and the Drive listing if GOOGLE_API_KEY and DRIVE_FOLDER_ID are set)
+npm run fetch        # download the calendar (and the Drive listing if GOOGLE_API_KEY and DRIVE_FOLDER_ID are set),
+                     # then add new link-preview flyers' sizes to data/flyer-sizes.json (commit it; never blocks)
 npm start            # http://localhost:8080 — rebuilds as you edit
 npm run build        # full build into _site/ (pages + CSS + search index; CSS/JS links get content hashes)
 npm run check        # anonymity, links, CSV and missing-text checks on _site/ (and page size: Googlebot reads 2 MB)
@@ -865,7 +866,9 @@ Conventions:
   suffix included, stays within 60 characters. A Delegate's Corner post is an `og:type` article with
   `article:published_time` / `article:modified_time` (the days of its BlogPosting data).
   `ogImageAlt` (or a text key in `og_image_alt_key`, as on the Forum pages) describes a page's `ogImage` (the default
-  picture uses `site.og_image_alt`).
+  picture uses `site.og_image_alt`). A page whose `ogImage` is a Drive flyer (event pages, the contributions page)
+  also gives its width and height, from `data/flyer-sizes.json`: `npm run fetch` reads each new flyer's size there
+  (a few KB per flyer, once) and never blocks the build; a flyer it could not read simply has no size yet.
 - Site search (Pagefind, `npm run build:search`): each page's `<main>` is indexed. A hub page (not an event or a post)
   also carries two meta fields in attributes of `<main>`, never as text on the page: `name` (its title, and on a
   district page the other ways to write its number, on the home page `site.alt_names`) and `keywords` (its
