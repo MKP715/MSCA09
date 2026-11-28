@@ -174,8 +174,8 @@
     <a href="{{ r | cmAaLink(L) }}" target="_blank" rel="noopener" class="group/aa font-semibold text-ink-900 hover:text-[var(--a-800)]">{% if cd %}<span class="cm-code mr-2 align-[1px]">{{ cd }}</span>{% endif %}<span class="group-hover/aa:underline">{{ r | loc("title", L) }}</span></a>
     <div class="mt-2 flex flex-wrap gap-2">
       {#- the words ("page", "PDF") are in the page's language; hreflang says which language each link opens in -#}
-      {%- if r.url or r.pdf %}<span class="cm-seg"><span class="cm-seg-lab">EN</span>{% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener" hreflang="en">{{ "committees.page" | t(L) }}{{ srName | safe }}</a>{% endif %}{% if r.pdf %}<a href="{{ r.pdf }}" target="_blank" rel="noopener" hreflang="en">{% icon "file-down", "size-3.5" %}PDF{{ srName | safe }}</a>{% endif %}</span>{% endif %}
-      {%- if r.url_es or r.pdf_es %}<span class="cm-seg"><span class="cm-seg-lab">ES</span>{% if r.url_es %}<a href="{{ r.url_es }}" target="_blank" rel="noopener" hreflang="es">{{ "committees.page" | t(L) }}{{ srName | safe }}</a>{% endif %}{% if r.pdf_es %}<a href="{{ r.pdf_es }}" target="_blank" rel="noopener" hreflang="es">{% icon "file-down", "size-3.5" %}PDF{{ srName | safe }}</a>{% endif %}</span>{% endif %}
+      {%- if r.url or r.pdf %}<span class="cm-seg"><span class="cm-seg-lab">EN</span> {% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener" hreflang="en">{{ "committees.page" | t(L) }}{{ srName | safe }}</a>{% endif %} {% if r.pdf %}<a href="{{ r.pdf }}" target="_blank" rel="noopener" hreflang="en">{% icon "file-down", "size-3.5" %}PDF{{ srName | safe }}</a>{% endif %}</span>{% endif %}
+      {% if r.url_es or r.pdf_es %}<span class="cm-seg"><span class="cm-seg-lab">ES</span> {% if r.url_es %}<a href="{{ r.url_es }}" target="_blank" rel="noopener" hreflang="es">{{ "committees.page" | t(L) }}{{ srName | safe }}</a>{% endif %} {% if r.pdf_es %}<a href="{{ r.pdf_es }}" target="_blank" rel="noopener" hreflang="es">{% icon "file-down", "size-3.5" %}PDF{{ srName | safe }}</a>{% endif %}</span>{% endif %}
     </div>
   </div>
 </li>
@@ -189,7 +189,7 @@
   <span class="font-semibold leading-snug text-ink-900 group-hover:text-[var(--a-800)]">{{ s | loc("title", L) or s.title }}</span>
   <span class="flex items-start gap-1.5 text-sm text-ink-600"><span class="mt-0.5 shrink-0 text-[var(--a-600)]">{% icon "repeat", "size-4" %}</span>{{ s | loc("pattern", L) }}</span>
   {%- if s.location and (s.location.city or s.location.name) %}<span class="flex items-start gap-1.5 text-sm text-ink-500"><span class="mt-0.5 shrink-0">{% icon "map-pin", "size-4" %}</span>{{ s.location.city or s.location.name }}</span>{% endif %}
-  <span class="mt-auto flex flex-wrap gap-1.5 pt-1">{{ formatBadge({ format: s.format, lang: L }) }}{{ langBadge({ language: s.language, lang: L }) if s.language and s.language != "English" }}</span>
+  <span class="mt-auto flex flex-wrap gap-1.5 pt-1">{{ formatBadge({ format: s.format, lang: L }) }} {{ langBadge({ language: s.language, lang: L }) if s.language and s.language != "English" }}</span>
 </a>
 {% endmacro %}
 

@@ -595,7 +595,7 @@ eleventyComputed:
             {%- for g in groups %}
             <button type="button" id="dy-tab-{{ loop.index }}" aria-controls="dy-panel-{{ loop.index }}" class="dx-filter"
                     :aria-pressed="(y === {{ g.year | json }}).toString()" aria-pressed="{{ 'true' if loop.first else 'false' }}" @click="y = {{ g.year | json }}">
-              {{ ("districts.docs.undated" | t(L)) if g.year == "—" else g.year }}<span data-pagefind-ignore class="rounded-full bg-ink-100 px-1.5 py-0.5 text-[11px] font-bold text-ink-600">{{ g.items | length }}</span>
+              {{ ("districts.docs.undated" | t(L)) if g.year == "—" else g.year }} <span data-pagefind-ignore class="rounded-full bg-ink-100 px-1.5 py-0.5 text-[11px] font-bold text-ink-600">{{ g.items | length }}</span>
             </button>
             {%- endfor %}
           </div>
@@ -605,7 +605,7 @@ eleventyComputed:
             <h3 id="docs-{{ 'undated' if g.year == '—' else g.year }}" class="sr-only" data-pagefind-weight="1">{{ "districts.docs.title" | t(L) }} · {{ ("districts.docs.undated" | t(L)) if g.year == "—" else g.year }}</h3>
             {%- for doc in g.items %}
             {%- set cat = (documents.categories or []) | find("key", doc.category) %}
-            {{ docLink({ title: (doc | loc("title", L)), url: doc.url, date: doc.date, language: doc.language, lang: L, meta: (cat | loc("label", L)) if cat else "" }) }}
+            {{ docLink({ title: (doc | loc("title", L)), url: doc.url, date: doc.date, language: doc.language, lang: L, titleLang: ("en" if (L.code == "es" and not doc.title_es and doc.title and doc.language != "Spanish") else ""), meta: (cat | loc("label", L)) if cat else "" }) }}
             {%- endfor %}
           </div>
           {%- endfor %}

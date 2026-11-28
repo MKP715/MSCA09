@@ -240,18 +240,18 @@
   <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-coral-50 text-coral-600 transition group-hover:bg-coral-600 group-hover:text-white">{% icon "file-text", "size-5" %}</span>
   <span class="min-w-0 flex-1">
     {#- break-words: a title that is a file name ("District4mtgsbysubdistrictmatrix") is one long word -#}
-    <span class="block font-semibold break-words text-ink-900 group-hover:text-iris-700">{{ o.title }}</span>
+    <span class="block font-semibold break-words text-ink-900 group-hover:text-iris-700"{% if o.titleLang %} lang="{{ o.titleLang }}"{% endif %}>{{ o.title }}</span>
     <span class="mt-0.5 flex flex-wrap gap-x-3 text-sm text-ink-500">
       {%- if o.date %}<span>{{ o.date | dt("auto", o.lang) }}</span>{% endif %}
-      {%- if o.language %}
+      {% if o.language %}
       {#- the language in the page's own language (language.* text keys); anything unrecognised is shown as written -#}
       {%- set g = o.language | lower %}
       {%- set isEs = ("span" in g) or ("esp" in g) %}
       {%- set isEn = ("eng" in g) or ("ingl" in g) %}
       {%- set lk = "language.bilingual" if (("bil" in g) or (isEs and isEn)) else ("language.spanish" if isEs else ("language.english" if isEn else "")) %}
       <span>{{ (lk | t(o.lang)) if lk else o.language }}</span>{% endif %}
-      {%- if o.format %}<span>{{ o.format }}</span>{% endif %}
-      {%- if o.meta %}<span>{{ o.meta }}</span>{% endif %}
+      {% if o.format %}<span>{{ o.format }}</span>{% endif %}
+      {% if o.meta %}<span>{{ o.meta }}</span>{% endif %}
     </span>
   </span>
   {% icon "external-link", "size-4 shrink-0 text-ink-300 group-hover:text-ink-600" %}

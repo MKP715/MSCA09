@@ -34,8 +34,8 @@ layout: page.njk
     <article class="min-w-0 xl:col-span-8 2xl:col-span-8" aria-labelledby="post-meta">
       <div id="post-meta" class="mb-8 flex flex-wrap items-center gap-2.5" style="{{ pc | accent }}">
         <span class="chip chip-accent">{% icon "calendar", "size-3.5" %}<time datetime="{{ day }}">{{ ymd | dt("full", L) }}</time></span>
-        {%- if panel %}<span class="chip chip-accent">{{ "service.posts.panel_n" | t(L, { n: panel }) }}</span>{% endif %}
-        {%- if me %}<span class="chip chip-soft">{{ ("service.posts.kind_" + me.kind) | t(L) }}</span><span class="chip chip-soft">{% icon "clock", "size-3.5" %}{{ "service.posts.minutes" | t(L, { n: me.minutes }) }}</span>{% endif %}
+        {% if panel %}<span class="chip chip-accent">{{ "service.posts.panel_n" | t(L, { n: panel }) }}</span>{% endif %}
+        {% if me %}<span class="chip chip-soft">{{ ("service.posts.kind_" + me.kind) | t(L) }}</span> <span class="chip chip-soft">{% icon "clock", "size-3.5" %}{{ "service.posts.minutes" | t(L, { n: me.minutes }) }}</span>{% endif %}
         <span class="chip chip-soft svc-byline">{% icon "pen-line", "size-3.5 shrink-0" %}<span>{{ author_es if L.code == "es" else author_en }}</span></span>
       </div>
       {%- if L.code == "es" %}

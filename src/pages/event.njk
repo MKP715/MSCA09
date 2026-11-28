@@ -103,7 +103,7 @@ eleventyComputed:
           </p>
           <p class="flex items-center gap-2.5">
             <span class="grid size-10 place-items-center rounded-2xl bg-white/80 shadow-soft" style="color: var(--a-600)">{% icon "clock", "size-5" %}</span>
-            <span>{{ s | calLoc("timeLabel", L) }}{% if not s.allDay %} <span class="text-base text-ink-500">· {{ "time.pacific" | t(L) }}</span>{% endif %}{% if s | calLoc("registration", L) %}<span class="block text-base text-ink-600">{{ s | calLoc("registration", L) }}</span>{% endif %}</span>
+            <span>{{ s | calLoc("timeLabel", L) }}{% if not s.allDay %} <span class="text-base text-ink-500">· {{ "time.pacific" | t(L) }}</span>{% endif %}{% if s | calLoc("registration", L) %} <span class="block text-base text-ink-600">{{ s | calLoc("registration", L) }}</span>{% endif %}</span>
           </p>
           {%- if s.location and s.location.city %}
           <p class="flex items-center gap-2.5">
@@ -414,7 +414,7 @@ eleventyComputed:
 
       <section class="sub-card" style="{{ 'iris' | accent }}">
         <span class="icon-tile size-10">{% icon "bell", "size-5" %}</span>
-        <p class="min-w-0 text-sm text-ink-700"><span class="block font-semibold text-ink-900">{{ "calendar.event.subscribe_hint" | t(L) }}</span><a href="{{ '/calendar/' | lurl(L) }}#subscribe" class="font-semibold text-ocean-700 hover:underline">{{ "calendar.subscribe.short" | t(L) }}</a></p>
+        <p class="min-w-0 text-sm text-ink-700"><span class="block font-semibold text-ink-900">{{ "calendar.event.subscribe_hint" | t(L) }}</span> <a href="{{ '/calendar/' | lurl(L) }}#subscribe" class="font-semibold text-ocean-700 hover:underline">{{ "calendar.subscribe.short" | t(L) }}</a></p>
       </section>
 
       <a href="{{ '/calendar/' | lurl(L) }}" class="btn btn-ghost w-full justify-center">{% icon "arrow-left", "size-4" %}{{ "calendar.event.back" | t(L) }}</a>

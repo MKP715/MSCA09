@@ -208,7 +208,7 @@
     <div class="ev-flyer__body">
     {%- endif %}
       <div class="flex min-h-7 flex-wrap items-center justify-end gap-1.5">
-        <span data-rel hidden class="rel-badge"></span>{{ _status(occ, L) }}
+        <span data-rel hidden class="rel-badge"></span> {{ _status(occ, L) }}
       </div>
       <div class="flex flex-wrap items-center gap-1.5">
         <span class="ev-type">{% icon occ.icon or "calendar", "size-3.5" %}{{ occ | calTypeLabel(L) }}</span>
@@ -220,7 +220,7 @@
       {%- endif %}
       <p class="ev-meta">{% icon pIcon, "size-4 shrink-0" %}<span class="line-clamp-1">{{ _place(occ, L) }}</span></p>
       {%- if o.details %}
-      <p class="mt-auto flex flex-wrap gap-1.5 pt-3">{{ formatBadge({ format: occ.format, lang: L }) }}{% if occ.language and occ.language != "English" %}{{ langBadge({ language: occ.language, lang: L }) }}{% endif %}</p>
+      <p class="mt-auto flex flex-wrap gap-1.5 pt-3">{{ formatBadge({ format: occ.format, lang: L }) }} {% if occ.language and occ.language != "English" %}{{ langBadge({ language: occ.language, lang: L }) }}{% endif %}</p>
       {%- endif %}
     {%- if zoom %}
     </a>
@@ -238,7 +238,7 @@
       </span>
       <span class="ev-row__meta">{{ _when(occ, L) }}</span>
       <span class="ev-row__place">{{ _place(occ, L) }}</span>
-      <span class="mt-1 flex flex-wrap items-center gap-1.5"><span class="ev-type ev-type--sm">{{ occ | calTypeLabel(L) }}</span><span data-rel hidden class="rel-badge"></span>{{ _status(occ, L) }}</span>
+      <span class="mt-1 flex flex-wrap items-center gap-1.5"><span class="ev-type ev-type--sm">{{ occ | calTypeLabel(L) }}</span> <span data-rel hidden class="rel-badge"></span> {{ _status(occ, L) }}</span>
     </span>
     {% icon "chevron-right", "size-4 shrink-0 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-(--a-600)" %}
   </a>
@@ -249,7 +249,7 @@
       <div class="min-w-0 flex-1">
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="ev-type">{% icon occ.icon or "calendar", "size-3.5" %}{{ occ | calTypeLabel(L) }}</span>
-          <span data-rel hidden class="rel-badge"></span>{{ _status(occ, L) }}
+          <span data-rel hidden class="rel-badge"></span> {{ _status(occ, L) }}
         </div>
         <h3 class="ev-title mt-2"{{ tl | safe }}>{{ title }}</h3>
         <p class="ev-meta">{% icon "clock", "size-4 shrink-0" %}<span>{{ _when(occ, L) }}</span></p>
@@ -262,7 +262,7 @@
       <img src="{{ cover | driveImg(240) }}" alt="" aria-hidden="true" class="ev-card__thumb" loading="lazy" decoding="async" onerror="this.remove()">
       {%- endif %}
     </div>
-    <div class="mt-4 flex flex-wrap gap-1.5">{{ formatBadge({ format: occ.format, lang: L }) }}{% if occ.language and occ.language != "English" %}{{ langBadge({ language: occ.language, lang: L }) }}{% endif %}</div>
+    <div class="mt-4 flex flex-wrap gap-1.5">{{ formatBadge({ format: occ.format, lang: L }) }} {% if occ.language and occ.language != "English" %}{{ langBadge({ language: occ.language, lang: L }) }}{% endif %}</div>
   </a>
 {%- endif %}
 </{{ tag }}>
@@ -351,7 +351,7 @@
       <p class="mt-2 line-clamp-4 text-sm leading-relaxed text-ink-600"{% if tlang and tlang != (L.code or L) %} lang="{{ tlang }}"{% endif %}>{{ ev.summary }}</p>
       {%- endif %}
       {%- if wall %}
-      <p class="mt-auto flex flex-wrap gap-1.5 pt-3">{{ formatBadge({ format: ev.format, lang: L }) }}{% if ev.language and ev.language != "English" %}{{ langBadge({ language: ev.language, lang: L }) }}{% endif %}</p>
+      <p class="mt-auto flex flex-wrap gap-1.5 pt-3">{{ formatBadge({ format: ev.format, lang: L }) }} {% if ev.language and ev.language != "English" %}{{ langBadge({ language: ev.language, lang: L }) }}{% endif %}</p>
       <div class="mt-3 flex flex-wrap gap-2">
         <a href="{{ ev.src }}" target="_blank" rel="noopener" class="btn btn-white btn-sm">{% icon "external-link", "size-4 text-copper-600" %}{{ "calendar.offices.on_site" | t(L, { office: offShort }) }}</a>
         {%- if ev.pdf %}
@@ -477,7 +477,7 @@
   {%- if o.heading %}<h3 class="meeting-info__heading">{{ o.heading }}</h3>{% endif %}
   <div class="flex flex-wrap items-center gap-1.5">
     <span class="ev-type">{% icon s.icon or "calendar", "size-3.5" %}{{ s | calTypeLabel(L) }}</span>
-    {{ formatBadge({ format: s.format, lang: L }) }}{{ langBadge({ language: s.language, lang: L }) }}
+    {{ formatBadge({ format: s.format, lang: L }) }} {{ langBadge({ language: s.language, lang: L }) }}
     {%- if s.status == "cancelled" %}<span class="chip chip-accent" style="{{ 'red' | accent }}">{{ "calendar.cancelled" | t(L) }}</span>{% endif %}
   </div>
 

@@ -260,7 +260,7 @@ scripts: ["/assets/js/committees.js"]
       </div>
       {%- for dg in dBodies | cmDistrictGroups %}
       <div class="mb-10 last:mb-0" data-cm-section>
-        <h3 class="mb-4 flex items-center gap-2 font-display text-lg font-bold text-ink-900">{% icon "languages", "size-5 text-[var(--a-600)]" %}{{ ("people.districts_es" if dg.key == "es" else "people.districts_en") | t(L) }}<span class="chip chip-soft" data-cm-count="{n}" data-cm-unit="section">{{ dg.items.length }}</span></h3>
+        <h3 class="mb-4 flex items-center gap-2 font-display text-lg font-bold text-ink-900">{% icon "languages", "size-5 text-[var(--a-600)]" %}{{ ("people.districts_es" if dg.key == "es" else "people.districts_en") | t(L) }} <span class="chip chip-soft" data-cm-count="{n}" data-cm-unit="section">{{ dg.items.length }}</span></h3>
         <div class="rail scroll-px-4 items-stretch sm:mx-0 sm:grid sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 sm:grid-cols-2 {{ 'xl:grid-cols-3 3xl:grid-cols-6' if dg.key == 'es' else 'xl:grid-cols-4' }}">
         {%- for b in dg.items %}
           {%- set isSp = (b.items[0].language | cmLangKey) == "es" %}
