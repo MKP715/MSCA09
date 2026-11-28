@@ -308,7 +308,13 @@
         <img src="{{ ev.flyer.url }}"{% if ev.flyer.srcset %} srcset="{{ ev.flyer.srcset }}" sizes="{{ sz }}"{% endif %} alt="{{ 'calendar.flyer_alt' | t(L, { title: title }) }}" class="ev-flyer__img"
              loading="{{ 'eager' if o.prio else 'lazy' }}"{% if o.prio == 'high' %} fetchpriority="high"{% endif %} decoding="async" referrerpolicy="no-referrer"
              onerror="this.removeAttribute('srcset');this.onerror=function(){this.onerror=null;this.style.visibility='hidden'};this.src='{{ ev.flyer.full }}'">
-        <img src="{{ ev.flyer.url }}" alt="" aria-hidden="true" class="ev-flyer__blur" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+        {#- the blurred backdrop: the office's smallest copy of the flyer (WordPress: about 150–300 px; the srcset is sorted
+            smallest first), a haze that looks the same and weighs a few KB. A flyer with no smaller copy gets no backdrop (the
+            card's accent gradient shows): the original can weigh several MB and would load a second time, or be blurred whole -#}
+        {%- set blurSrc = ((ev.flyer.srcset.split(", ")[0]).split(" ")[0]) if ev.flyer.srcset else "" %}
+        {%- if blurSrc %}
+        <img src="{{ blurSrc }}" alt="" aria-hidden="true" class="ev-flyer__blur" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+        {%- endif %}
         {%- if zoom %}<span class="ev-flyer__zoom" aria-hidden="true">{% icon "zoom-in", "size-5" %}</span>{% endif %}
       {%- if zoom %}
       </a>
