@@ -14,6 +14,7 @@ bare: true
 scripts: ["/assets/js/service.js"]
 ---
 {%- from "macros/ui.njk" import sectionHead, emailLink with context -%}
+{%- from "macros/content.njk" import faqList with context -%}
 {%- from "macros/service.njk" import kindChip, districtLinks, nextMeeting, meetingTimeline, docRows, motionRows, svcStat with context -%}
 {%- set L = lang -%}
 {%- set years = site.panel_years | svcYears -%}
@@ -274,4 +275,16 @@ scripts: ["/assets/js/service.js"]
       {%- endfor %}
     </div>
   </section>
+
+  {#- ============================================================ questions (data/faq.csv, page = service) -#}
+  {#- visible questions and answers only (no FAQPage markup); each answer links the page with the details -#}
+  {%- set svcFaq = (faq.byPage.service if (faq and faq.byPage) else []) or [] -%}
+  {%- if svcFaq.length %}
+  <section id="faq" aria-labelledby="faq-title" class="scroll-mt-28">
+    {{ sectionHead({ eyebrow: "service.faq.eyebrow" | t(L), title: "service.faq.title" | t(L), lead: "service.faq.lead" | t(L), id: "faq-title", accent: "iris" }) }}
+    <div class="max-w-4xl">
+      {{ faqList({ items: svcFaq, lang: L, id: "service-faq" }) }}
+    </div>
+  </section>
+  {%- endif %}
 </div>

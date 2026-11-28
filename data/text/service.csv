@@ -361,6 +361,9 @@ service.docs.motions,Agendas & motions,Agendas y mociones,"Column on /service/: 
 service.docs.motions_none,No motions are on the floor right now.,Por ahora no hay mociones en discusión.,
 service.docs.reports,Reports,Informes,
 service.docs.reports_send,Send yours to the Secretary,Envía el tuyo al Secretario(a),Link under the Reports column on /service/ (opens /service/reports/)
+service.faq.eyebrow,Questions,Preguntas,"Last section of /service/: the questions with page = service in data/faq.csv"
+service.faq.title,Questions about general service,Preguntas sobre los servicios generales,
+service.faq.lead,"Short answers for GSRs, DCMs and other trusted servants, each with the page that has the details.","Respuestas breves para RSG, MCD y otros servidores de confianza, cada una con la página que tiene los detalles.",
 service.reports.title,Send your report to the Secretary,Envía tu informe al Secretario(a),"Page title of /service/reports/, where officers, committee chairs, DCMCs and anyone else who reports at an Area meeting send their reports for the minutes"
 service.reports.description,"Area 09 officers, committee chairs and DCMCs: upload your monthly report for the Secretary and the minutes (by the 1st of the month), or e-mail it to the Area Secretary.","Si eres oficial, coordinador(a) de comité o CMCD del Área 09, sube tu informe mensual para el Secretario(a) y las actas (antes del día 1 del mes) o envíalo por correo.",
 service.reports.eyebrow,Area business · Secretary,Asuntos del Área · Secretario(a),
