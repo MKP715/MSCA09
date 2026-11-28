@@ -1,0 +1,45 @@
+{#- The link-preview card of a forwarding page (pages/legacy-redirects.njk: the old WordPress addresses;
+    pages/district-redirects.njk: old district numbers). Chat apps (WhatsApp, Slack, X …) build their card from the
+    forwarding page itself and do not follow the refresh, so it carries the new page's card (pageForUrl in
+    eleventy.config.js): its title, description and picture (with the picture's size when known), or the site's
+    description and picture in the page's language when it has none; og:locale:alternate when the new page links its
+    copy in the other language (altIndexable, _data/eleventyComputed.js). scripts/check-site.mjs stops the deploy
+    when a forwarding page has no og:title or og:image.
+    Set before including it: rhLang (the page's language, { code }), rhTo (the new page's address on this site,
+    without the path prefix; a #section is left out of og:url) and rhTitle (the card's title when that page has none). -#}
+{%- set rhTgt = rhTo | pageForUrl(collections.all) -%}
+{%- set rhPath = rhTo.split('#')[0] -%}
+{%- set rhPage = collections.all | find("url", rhPath) -%}
+{%- set rhDesc = (rhTgt.description or ("site.description" | t(rhLang))) | strip -%}
+{%- set rhAlt = (rhTgt.ogImageAlt if rhTgt.ogImage else ("site.og_image_alt" | t(rhLang))) | strip %}
+  <meta name="description" content="{{ rhDesc | truncate(300) }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ 'site.name' | t(rhLang) }}">
+  <meta property="og:title" content="{{ (rhTgt.title | strip) or rhTitle }}">
+  <meta property="og:description" content="{{ rhDesc | truncate(200) }}">
+  <meta property="og:url" content="{{ rhPath | absUrl(site.url + '/') }}">
+  <meta property="og:locale" content="{{ 'es_US' if rhLang.code == 'es' else 'en_US' }}">
+  {%- if rhPage and rhPage.data.altIndexable %}
+  <meta property="og:locale:alternate" content="{{ 'en_US' if rhLang.code == 'es' else 'es_US' }}">
+  {%- endif %}
+  <meta property="og:image" content="{{ (rhTgt.ogImage or ('/assets/img/social-card-es.jpg' if rhLang.code == 'es' else '/assets/img/social-card.jpg')) | absUrl(site.url + '/') }}">
+  {%- if not rhTgt.ogImage %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  {%- else %}
+  {%- if rhTgt.ogImageWidth and rhTgt.ogImageHeight %}
+  <meta property="og:image:width" content="{{ rhTgt.ogImageWidth }}">
+  <meta property="og:image:height" content="{{ rhTgt.ogImageHeight }}">
+  {%- endif %}
+  {%- if rhTgt.ogImageType %}
+  <meta property="og:image:type" content="{{ rhTgt.ogImageType }}">
+  {%- endif %}
+  {%- endif %}
+  {%- if rhAlt %}
+  <meta property="og:image:alt" content="{{ rhAlt }}">
+  {%- endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  {%- if rhAlt %}
+  <meta name="twitter:image:alt" content="{{ rhAlt }}">
+  {%- endif -%}
