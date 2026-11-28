@@ -45,11 +45,11 @@
             <a href="{{ o.tel }}" class="hm-call-card group" style="{{ ('coral' if o.spanish else 'ocean') | accent }}">
               <span class="hm-call-ico">{% icon "phone", "size-5" %}</span>
               <span class="min-w-0 flex-1">
-                <span class="block text-[15px] leading-snug font-semibold text-ink-900">{{ o | loc("name", L) }}</span>
+                <span class="block text-[15px] leading-snug font-semibold text-ink-900"{% if o.spanish and L.code != "es" %} lang="es"{% endif %}>{{ o | loc("name", L) }}</span>
                 <span class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-500">
                   {%- if dists %}<span>{{ "home.new.districts" | t(L, { list: dists }) }}</span>{% endif %}
-                  {%- if o.spanish %}<span class="chip chip-accent px-2 py-0.5">{{ "language.spanish" | t(L) }}</span>{% endif %}
-                  {%- if o.always %}<span class="chip chip-soft px-2 py-0.5">{% icon "clock", "size-3" %}24 h</span>{% endif %}
+                  {% if o.spanish %}<span class="chip chip-accent px-2 py-0.5">{{ "language.spanish" | t(L) }}</span>{% endif %}
+                  {% if o.always %}<span class="chip chip-soft px-2 py-0.5">{% icon "clock", "size-3" %}24 h</span>{% endif %}
                 </span>
                 <span class="mt-1.5 block font-display text-lg font-bold tracking-tight text-(--a-700) group-hover:text-(--a-800)">{{ o.phone }}</span>
               </span>
@@ -66,6 +66,11 @@
         {%- endif %}
         {%- else %}
         <a href="{{ '/resources/' | lurl(L) }}#offices" class="btn btn-ocean mt-5">{% icon "phone", "size-4" %}{{ "home.new.all_offices" | t(L) }}</a>
+        {%- endif %}
+        {#- the newest "verified" day of the offices listed (data/central-offices.csv): when someone last checked the numbers -#}
+        {%- set checkedOn = offices | pluck("verified") | compact | sort | last %}
+        {%- if offices.length and checkedOn and (checkedOn | dt("full", L)) %}
+        <p class="mt-4 text-xs text-ink-500">{{ "home.new.offices_checked" | t(L) }} <time datetime="{{ checkedOn }}">{{ checkedOn | dt("full", L) }}</time></p>
         {%- endif %}
         <p class="mt-5 flex items-start gap-2 rounded-2xl bg-ocean-50 px-4 py-3 text-sm text-ink-700">{% icon "globe", "size-4 mt-0.5 shrink-0 text-ocean-600" %}<span>{{ "home.new.online" | t(L) }} <a href="https://aa-intergroup.org/{{ 'es/' if L.code == 'es' }}" target="_blank" rel="noopener" class="font-semibold whitespace-nowrap text-ocean-700 hover:underline">aa-intergroup.org</a></span></p>
       </div>

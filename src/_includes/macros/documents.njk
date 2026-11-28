@@ -37,11 +37,16 @@
 -#}
 {%- from "macros/ui.njk" import shareButton -%}
 
+{#- lang="…" on a title shown in the other language: a Spanish page shows the English title of a document that has no
+    Spanish one (unless the document itself is in Spanish: its English-column title is then often a file name), an English
+    page the Spanish title of one with no English title -#}
+{% macro docTitleLang(d, L) %}{% if (L.code or L) == "es" and not d.title_es and d.title and d.language != "Spanish" %} lang="en"{% elif (L.code or L) != "es" and not d.title and d.title_es %} lang="es"{% endif %}{% endmacro %}
+
 {#- Small coloured language / format badges. -#}
 {% macro docBadges(doc, lang) %}
 {%- set lk = doc.language | docLang -%}
-{%- if lk %}<span class="doc-badge doc-badge-{{ lk }}" title="{{ doc.language | docLangName(lang) }}"><span aria-hidden="true">{{ doc.language | docLangShort }}</span><span class="sr-only">{{ doc.language | docLangName(lang) }}</span></span>{% endif -%}
-{%- if doc.fmt %}<span class="doc-badge doc-badge-fmt">{{ doc.fmt | docFormat(lang) }}</span>{% endif -%}
+{%- if lk %}<span class="doc-badge doc-badge-{{ lk }}" title="{{ doc.language | docLangName(lang) }}"><span aria-hidden="true">{{ doc.language | docLangShort }}</span> <span class="sr-only">{{ doc.language | docLangName(lang) }}</span></span>{% endif -%}
+{%- if doc.fmt %} <span class="doc-badge doc-badge-fmt">{{ doc.fmt | docFormat(lang) }}</span>{% endif -%}
 {% endmacro %}
 
 {% macro docRow(o) %}
@@ -51,15 +56,15 @@
 <a href="{{ d.url }}" target="_blank" rel="noopener" class="doc-row group {{ 'doc-row-compact' if o.compact }}" style="{{ d.color | accent }}">
   <span class="doc-ico">{% icon d.icon or "file-text", "size-5" %}</span>
   <span class="min-w-0 flex-1">
-    <span class="doc-title">{{ d | docTitle(L) }}</span>
+    <span class="doc-title"{{ docTitleLang(d, L) }}>{{ d | docTitle(L) }}</span>
     <span class="doc-meta">
       {%- if o.showCategory %}<span class="font-semibold text-(--a-700)">{{ d | loc("cat", L) }}</span>{% endif -%}
-      {%- if when %}<span>{{ when }}</span>{% endif -%}
-      {%- if d.meeting_type and not o.compact %}<span>{{ d.meeting_type | docMeeting(L) }}</span>{% endif -%}
-      {%- if d.district_label and not o.compact and o.showDistrict !== false %}<span>{{ "documents.district_n" | t(L, { n: d.district_label }) }}</span>{% endif -%}
-      {%- if d.size_kb and not o.compact %}<span>{{ d.size_kb | docSize(L) }}</span>{% endif -%}
-      {%- if d.archives %}<span class="doc-arch">{{ "documents.from_archives" | t(L) }}</span>{% endif -%}
-      <span class="doc-badges">{{ docBadges(d, L) }}</span>
+      {%- if when %} <span>{{ when }}</span>{% endif -%}
+      {%- if d.meeting_type and not o.compact %} <span>{{ d.meeting_type | docMeeting(L) }}</span>{% endif -%}
+      {%- if d.district_label and not o.compact and o.showDistrict !== false %} <span>{{ "documents.district_n" | t(L, { n: d.district_label }) }}</span>{% endif -%}
+      {%- if d.size_kb and not o.compact %} <span>{{ d.size_kb | docSize(L) }}</span>{% endif -%}
+      {%- if d.archives %} <span class="doc-arch">{{ "documents.from_archives" | t(L) }}</span>{% endif -%}
+      {{ " " }}<span class="doc-badges">{{ docBadges(d, L) }}</span>
     </span>
   </span>
   {%- if not o.compact %}{% icon "external-link", "doc-go size-4 shrink-0" %}{% endif %}
@@ -77,13 +82,13 @@
     <span class="doc-badges">{{ docBadges(d, L) }}</span>
   </span>
   <span class="doc-card-cat">{{ d | loc("cat", L) }}{% if d.meeting_type %} · {{ d.meeting_type | docMeeting(L) }}{% endif %}</span>
-  <span class="doc-card-title">{{ d | docTitle(L) }}</span>
+  <span class="doc-card-title"{{ docTitleLang(d, L) }}>{{ d | docTitle(L) }}</span>
   <span class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-2 text-[13px] text-ink-500">
     {%- if when %}<span class="inline-flex items-center gap-1">{% icon "calendar", "size-3.5 opacity-70" %}{{ when }}</span>{% endif -%}
-    {%- if d.size_kb %}<span>{{ d.size_kb | docSize(L) }}</span>{% endif -%}
-    {%- if d.district_label %}<span class="chip chip-soft">{% icon "map-pin", "size-3" %}{{ "documents.district_n" | t(L, { n: d.district_label }) }}</span>{% endif -%}
-    {%- set cm = d | loc("committee", L) %}{% if cm %}<span class="chip chip-soft">{% icon "users", "size-3" %}{{ cm }}</span>{% endif -%}
-    {%- if d.archives %}<span class="doc-arch">{{ "documents.from_archives" | t(L) }}</span>{% endif -%}
+    {%- if d.size_kb %} <span>{{ d.size_kb | docSize(L) }}</span>{% endif -%}
+    {%- if d.district_label %} <span class="chip chip-soft">{% icon "map-pin", "size-3" %}{{ "documents.district_n" | t(L, { n: d.district_label }) }}</span>{% endif -%}
+    {%- set cm = d | loc("committee", L) %}{% if cm %} <span class="chip chip-soft">{% icon "users", "size-3" %}{{ cm }}</span>{% endif -%}
+    {%- if d.archives %} <span class="doc-arch">{{ "documents.from_archives" | t(L) }}</span>{% endif -%}
     <span class="ml-auto text-ink-300 transition group-hover:text-(--a-600)">{% icon "arrow-up-right", "size-4" %}</span>
   </span>
   <span class="sr-only">{{ "documents.new_tab" | t(L) }}</span>
@@ -159,14 +164,14 @@
 <div class="doc-row doc-row-pair group/pair {{ 'doc-row-compact' if o.compact }}{{ ' doc-row-share' if o.share }}" {% if not o.inherit %}style="{{ d.color | accent }}"{% endif %}>
   <span class="doc-ico">{% if o.sprite %}<svg class="lucide size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#doc-ico-{{ d.icon or 'file-text' }}"></use></svg>{% else %}{% icon d.icon or "file-text", "size-5" %}{% endif %}</span>
   <span class="min-w-0 flex-1">
-    <a href="{{ d.url }}" target="_blank" rel="noopener" class="doc-title doc-pair-link">{{ d | docTitle(L) }}<span class="sr-only"> — {{ d.language | docLangName(L) }} {{ "documents.new_tab" | t(L) }}</span></a>
+    <a href="{{ d.url }}" target="_blank" rel="noopener" class="doc-title doc-pair-link"><span{{ docTitleLang(d, L) }}>{{ d | docTitle(L) }}</span><span class="sr-only"> — {{ d.language | docLangName(L) }} {{ "documents.new_tab" | t(L) }}</span></a>
     <span class="doc-meta">
       {%- if o.showCategory %}<span class="font-semibold text-(--a-700)">{{ d | loc("cat", L) }}</span>{% endif -%}
-      {%- if when %}<span>{{ when }}</span>{% endif -%}
-      {%- if d.meeting_type and not o.compact %}<span>{{ d.meeting_type | docMeeting(L) }}</span>{% endif -%}
-      {%- if d.district_label and not o.compact %}<span>{{ "documents.district_n" | t(L, { n: d.district_label }) }}</span>{% endif -%}
-      {%- set cm = d | loc("committee", L) %}{% if cm and not o.compact %}<span>{{ cm }}</span>{% endif -%}
-      {%- if d.archives %}<span class="doc-arch">{{ "documents.from_archives" | t(L) }}</span>{% endif -%}
+      {%- if when %} <span>{{ when }}</span>{% endif -%}
+      {%- if d.meeting_type and not o.compact %} <span>{{ d.meeting_type | docMeeting(L) }}</span>{% endif -%}
+      {%- if d.district_label and not o.compact %} <span>{{ "documents.district_n" | t(L, { n: d.district_label }) }}</span>{% endif -%}
+      {%- set cm = d | loc("committee", L) %}{% if cm and not o.compact %} <span>{{ cm }}</span>{% endif -%}
+      {%- if d.archives %} <span class="doc-arch">{{ "documents.from_archives" | t(L) }}</span>{% endif -%}
     </span>
   </span>
   {%- if o.share %}{{ shareButton({ lang: L, title: d | docTitle(L), url: d.url }) }}{% endif %}
@@ -174,7 +179,7 @@
     {%- for v in e.versions %}
     {%- set lk = v.language | docLang %}
     <a href="{{ v.url }}" target="_blank" rel="noopener" class="doc-ver" title="{{ v.language | docLangName(L) }}{% if v.fmt %} · {{ v.fmt | docFormat(L) }}{% endif %}{% if v.size_kb %} · {{ v.size_kb | docSize(L) }}{% endif %}">
-      {%- if lk %}<span class="doc-badge doc-badge-{{ lk }}" aria-hidden="true">{{ v.language | docLangShort }}</span>{% endif -%}
+      {%- if lk %}<span class="doc-badge doc-badge-{{ lk }}" aria-hidden="true">{{ v.language | docLangShort }}</span> {% endif -%}
       <span class="doc-ver-fmt" aria-hidden="true">{{ (v.fmt | docFormat(L)) or "↗" }}</span>
       <span class="sr-only">{{ v.language | docLangName(L) or (d | docTitle(L)) }}{% if v.fmt %}, {{ v.fmt | docFormat(L) }}{% endif %}{% if v.size_kb %}, {{ v.size_kb | docSize(L) }}{% endif %} {{ "documents.new_tab" | t(L) }}</span>
     </a>

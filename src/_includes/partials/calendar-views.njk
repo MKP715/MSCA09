@@ -40,7 +40,7 @@
     {%- set ssr = calendar.upcoming | limit(24) %}
     <ul class="ev-list" role="list" data-limit="16">
       {%- for occ in ssr %}
-      {{ eventCard({ occ: occ, lang: L, variant: "compact", tag: "li" }) }}
+      {{ eventCard({ occ: occ, lang: L, variant: "compact", tag: "li", hidden: loop.index > 16 }) }}
       {%- endfor %}
     </ul>
   </div>
@@ -146,7 +146,8 @@
         </div>
       </template>
     </div>
-    <h3 class="mini-title" x-text="mini.label"></h3>
+    {#- the chosen day (the browser knows which): the heading exists only once the script has written it -#}
+    <template x-if="mini.label"><h3 class="mini-title" x-text="mini.label"></h3></template>
     <ul class="ag-list" role="list" x-show="mini.items.length">
       <template x-for="o in mini.items" :key="o.k">
         {{ agendaRow(L) }}

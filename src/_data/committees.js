@@ -143,6 +143,7 @@ export default function () {
       notice: notice && isLiveUntil(notice.end) ? notice : null,
       status: (r.status || "active").toLowerCase(),
       notes: r.notes || "",
+      shelf: r.shelf || "",
       // people
       servants,
       chairs,

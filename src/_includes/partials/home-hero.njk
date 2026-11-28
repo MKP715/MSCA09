@@ -117,7 +117,8 @@
   </div>
 </section>
 
-{#- phones and tablets: the next Area meeting sits just under the banner -#}
-<div class="home-next-mobile wrap relative z-10 -mt-4 xl:hidden" data-lastmod-skip>
+{#- phones and tablets: the next Area meeting sits just under the banner. The same card as the one beside the hero
+    text above (a different place and look), so the site search indexes only that one (data-pagefind-ignore) -#}
+<div class="home-next-mobile wrap relative z-10 -mt-4 xl:hidden" data-lastmod-skip data-pagefind-ignore>
   {%- if nm %}{{ nextMeetingCard({ occ: nm, lang: L, variant: "light" }) }}{% else %}{{ nextMeetingFallback({ lang: L, variant: "light" }) }}{% endif %}
 </div>

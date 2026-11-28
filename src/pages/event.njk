@@ -36,6 +36,11 @@ eleventyComputed:
 {%- set ttl = s | calTitle(L) -%}
 {#- a Spanish page whose entry has no Spanish title shows the English one: marked lang="en" -#}
 {%- set ttlEn = L.code == "es" and not s.title_es and s.language != "Spanish" -%}
+{#- a repeating entry named like a district or committee page ("District 2", "GSR School") says what it is in its main
+    heading ("District 2 business meeting", "Service school: GSR School"), so the two pages do not share their H1; its
+    <title> already carries the pattern (titleSuffix, src/_data/calendar.js). The breadcrumbs keep the short name -#}
+{%- set hubNamed = s.recurring and not ttlEn and (((districts.list if districts else []) | find("name_" + L.code, ttl)) or ((committees.list if committees else []) | find("name_" + L.code, ttl))) -%}
+{%- set h1 = ((("calendar.h1.district" | t(L, { title: ttl })) if s.type == "District" else ("calendar.h1.hub" | t(L, { title: ttl, type: s | calTypeLabel(L) })))) if hubNamed else ttl -%}
 {#- the flyer labelled in the page's language ("IMG: Flyer (Spanish) https://…") leads: cover, then gallery -#}
 {%- set flyers = (s | calLoc("flyers", L)) or s.flyers or [] -%}
 {%- set flyer = flyers[0] if flyers.length else null -%}
@@ -50,6 +55,13 @@ eleventyComputed:
 {%- set ncUntil = (ncLastOcc.end if ncLastOcc else "") if s.recurring else s.end -%}
 {#- the breadcrumb trail between Home and this page: shown in the hero and given to search engines (breadcrumbLd) -#}
 {%- set crumbs = [{ label_key: "nav.calendar", url: "/calendar/" }, { label_key: "calendar.events.crumb", url: "/events/" }] -%}
+{#- a one-time Area meeting (the types /service/area-meetings/ lists): its kind (asa, asc, preconf …, svcKind), for its
+    agenda and minutes and the link to that page; "" for every other entry -#}
+{%- set amKind = (s | svcKind(s)) if (not s.recurring and s.type in ["Area", "Area Committee", "Assembly", "Foro", "Servathon", "Area Event"]) else "" -%}
+{%- set amYear = (s.startDate or "").slice(0, 4) -%}
+{%- set amEarlier = amYear and (amYear | int) < ((site.panel_years | svcYears)[0] or 0) -%}
+{#- held in a year of the current panel: else the box names Panel {panel} as the current panel, not as this meeting's -#}
+{%- set amInPanel = amYear and ((amYear | int) in (site.panel_years | svcYears)) -%}
 
 {#- ======================================================== hero -#}
 <section class="ev-hero relative isolate overflow-hidden" style="{{ s.color | accent }}">
@@ -81,7 +93,7 @@ eleventyComputed:
           {% if s.status == "cancelled" %}<span class="chip chip-accent" style="{{ 'red' | accent }}">{% icon "ban", "size-3.5" %}{{ "calendar.cancelled" | t(L) }}</span>{% endif %}
           {% if s.status == "postponed" %}<span class="chip chip-accent" style="{{ 'amber' | accent }}">{% icon "hourglass", "size-3.5" %}{{ "calendar.postponed" | t(L) }}</span>{% endif %}
         </div>
-        <h1 class="mt-5 font-display text-4xl font-extrabold tracking-tight text-balance break-words text-ink-950 sm:text-5xl 2xl:text-6xl" data-pagefind-weight="10"{% if ttlEn %} lang="en"{% endif %}>{{ ttl }}</h1>
+        <h1 class="mt-5 font-display text-4xl font-extrabold tracking-tight text-balance break-words text-ink-950 sm:text-5xl 2xl:text-6xl" data-pagefind-weight="10"{% if ttlEn %} lang="en"{% endif %}>{{ h1 }}</h1>
         {%- if L.code == "es" and s.title_es and s.title_es != s.title %}
         <p class="mt-2 text-sm text-ink-500" lang="en">{{ s.title }}</p>
         {%- endif %}
@@ -93,7 +105,7 @@ eleventyComputed:
           </p>
           <p class="flex items-center gap-2.5">
             <span class="grid size-10 place-items-center rounded-2xl bg-white/80 shadow-soft" style="color: var(--a-600)">{% icon "clock", "size-5" %}</span>
-            <span>{{ s | calLoc("timeLabel", L) }}{% if not s.allDay %} <span class="text-base text-ink-500">· {{ "time.pacific" | t(L) }}</span>{% endif %}{% if s | calLoc("registration", L) %}<span class="block text-base text-ink-600">{{ s | calLoc("registration", L) }}</span>{% endif %}</span>
+            <span>{{ s | calLoc("timeLabel", L) }}{% if not s.allDay %} <span class="text-base text-ink-500">· {{ "time.pacific" | t(L) }}</span>{% endif %}{% if s | calLoc("registration", L) %} <span class="block text-base text-ink-600">{{ s | calLoc("registration", L) }}</span>{% endif %}</span>
           </p>
           {%- if s.location and s.location.city %}
           <p class="flex items-center gap-2.5">
@@ -219,7 +231,9 @@ eleventyComputed:
       {%- if s.about_html %}
       <section class="reveal">
         <h2 class="mb-4 font-display text-2xl font-bold text-ink-950">{{ ("calendar.event.what_happened" if isPastOneOff else "calendar.event.about") | t(L) }}</h2>
-        <div class="about-text card p-6 sm:p-8" {% if L.code == "es" %}lang="{{ 'es' if s.language == 'Spanish' else 'en' }}"{% endif %}>{{ s.about_html | ownLinks(L) | safe }}</div>
+        {#- lang="en" on a Spanish page unless the meeting is Spanish or bilingual. Nothing on an English page: s.language
+            is the language the meeting is held in, and many Spanish meetings are announced in English -#}
+        <div class="about-text card p-6 sm:p-8"{% if L.code == "es" and s.language != "Spanish" and s.language != "Bilingual" %} lang="en"{% endif %}>{{ s.about_html | ownLinks(L) | safe }}</div>
         {%- if L.code == "es" and s.language != "Spanish" %}<p class="mt-2 text-sm text-ink-500">{{ "calendar.event.as_written" | t(L) }}</p>{% endif %}
       </section>
       {%- endif %}
@@ -247,6 +261,39 @@ eleventyComputed:
           {%- endfor %}
         </ul>
       </section>
+      {%- endif %}
+
+      {#- an Area meeting (Assembly, ASC, Pre-Conference …): its agenda and minutes from the document library, the same
+          files /service/area-meetings/ lists for it (svcAgendaFor / svcMinutesFor, src/_lib/plugins/service.js). Left
+          out while the library has none: no "not posted yet" sentence (it would be false once they are posted) -#}
+      {#- only for the kinds whose papers are filed by meeting type (Assemblies, ASCs): for any other kind (Servathon,
+          orientation, Foro …) svcAgendaFor would take any agenda of that month, e.g. the next day's Assembly's -#}
+      {%- if amKind %}
+      {%- set amPaperKinds = ["asa", "election", "shareback", "asc", "budget", "preconf"] %}
+      {%- set amAgenda = (documents | svcAgendaFor(s.startDate, amKind)) if amKind in amPaperKinds else [] %}
+      {%- set amMins = (documents | svcMinutesFor(s.startDate, amKind)) if amKind in amPaperKinds else [] %}
+      {%- if amAgenda.length or amMins.length %}
+      <section id="minutes" class="reveal scroll-mt-28" aria-labelledby="minutes-title">
+        <h2 id="minutes-title" class="mb-4 font-display text-2xl font-bold text-ink-950">{{ "calendar.event.am_papers" | t(L) }}</h2>
+        <ul class="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3" role="list">
+          {%- for d in (amAgenda | limit(2)).concat(amMins | limit(2)) %}
+          {%- set isMin = d in amMins %}
+          {%- set amIcon = "notebook-pen" if isMin else "list-ordered" %}
+          {%- set dLang = ("language.spanish" if d.language == "Spanish" else ("language.bilingual" if "ilingual" in (d.language or "") else "language.english")) | t(L) %}
+          <li>
+            <a href="{{ d.url }}" target="_blank" rel="noopener" class="doc-tile group">
+              <span class="doc-tile__icon">{% icon amIcon, "size-6" %}</span>
+              <span class="min-w-0 flex-1">
+                <span class="block font-semibold text-ink-900 group-hover:text-iris-700">{{ ("service.am.col_minutes" if isMin else "service.next.agenda") | t(L) }} · {{ dLang }}{% if isMin and (d | isDraftDoc) %} · {{ "service.am.minutes_draft" | t(L) }}{% endif %}</span>
+                <span class="mt-0.5 block text-sm text-ink-500"{% if L.code == "es" and not d.title_es and d.title and d.language != "Spanish" %} lang="en"{% elif L.code != "es" and not d.title and d.title_es %} lang="es"{% endif %}>{{ d | docTitle(L) }}</span>
+              </span>
+              {% icon "external-link", "size-4 shrink-0 text-ink-300 group-hover:text-ink-600" %}<span class="sr-only"> {{ "share.new_tab" | t(L) }}</span>
+            </a>
+          </li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
       {%- endif %}
 
       {%- if s.flyers and s.flyers.length > 1 %}
@@ -363,9 +410,18 @@ eleventyComputed:
       </section>
       {%- endif %}
 
+      {#- an Area meeting: up to the page of every Area meeting of the panel (its agendas, flyers and minutes); a meeting of
+          an earlier panel also to that year on the minutes shelf -#}
+      {%- if amKind %}
+      <section class="sub-card" style="{{ 'ocean' | accent }}">
+        <span class="icon-tile size-10">{% icon "calendar-range", "size-5" %}</span>
+        <p class="min-w-0 text-sm text-ink-700"><span class="block font-semibold text-ink-900">{{ ("calendar.event.am_hint" if amInPanel else "calendar.event.am_hint_other") | t(L) }}</span> <a href="{{ '/service/area-meetings/' | lurl(L) }}" class="font-semibold text-ocean-700 hover:underline">{{ "service.am.title" | t(L) }}</a>{% if amEarlier %} · <a href="{{ '/documents/minutes/' | lurl(L) }}#y{{ amYear }}" class="font-semibold text-ocean-700 hover:underline">{{ "calendar.event.am_minutes_year" | t(L, { year: amYear }) }}</a>{% endif %}</p>
+      </section>
+      {%- endif %}
+
       <section class="sub-card" style="{{ 'iris' | accent }}">
         <span class="icon-tile size-10">{% icon "bell", "size-5" %}</span>
-        <p class="min-w-0 text-sm text-ink-700"><span class="block font-semibold text-ink-900">{{ "calendar.event.subscribe_hint" | t(L) }}</span><a href="{{ '/calendar/' | lurl(L) }}#subscribe" class="font-semibold text-ocean-700 hover:underline">{{ "calendar.subscribe.short" | t(L) }}</a></p>
+        <p class="min-w-0 text-sm text-ink-700"><span class="block font-semibold text-ink-900">{{ "calendar.event.subscribe_hint" | t(L) }}</span> <a href="{{ '/calendar/' | lurl(L) }}#subscribe" class="font-semibold text-ocean-700 hover:underline">{{ "calendar.subscribe.short" | t(L) }}</a></p>
       </section>
 
       <a href="{{ '/calendar/' | lurl(L) }}" class="btn btn-ghost w-full justify-center">{% icon "arrow-left", "size-4" %}{{ "calendar.event.back" | t(L) }}</a>

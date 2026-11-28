@@ -169,6 +169,7 @@ districts.meeting.lead_es,"The GSRs of the district's Spanish-speaking groups me
 districts.meeting.good_to_know,Good to know:,Para tener en cuenta:,
 districts.meeting.gsr,For new GSRs:,Para RSG nuevos:,
 districts.meeting.upcoming,Next dates,Próximas fechas,
+districts.meeting.other,Other meetings of the district,Otras reuniones del distrito,"Under the business meeting on a district page: the district's other regular meetings on the Area calendar (an executive committee …), each linking to its own page"
 districts.meeting.flyer,Meeting flyer,Volante de la reunión,Over the meeting's flyer on a district page (from the calendar entry's IMG: line)
 districts.meeting.event_page,All meeting dates and details,Todas las fechas y detalles de la reunión,"Link under the business meeting on a district page, to the meeting's own page on the Area calendar (/events/district-8/)"
 districts.meeting.no_dates,No upcoming dates are listed. Please check with the district.,No hay fechas próximas publicadas. Consulta con el distrito.,

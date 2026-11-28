@@ -11,9 +11,9 @@
   <ul data-limit="1" data-empty="#area-next-empty" role="list" data-lastmod-skip>
     {%- for o in C.nextAreaMeetings %}
     {%- set host = C.districts | find("slug", o.district) %}
-    <li data-hide-after="{{ o.end }}" data-when="{{ o.start }}" data-until="{{ o.end }}">
+    <li{% if not loop.first %} hidden{% endif %} data-hide-after="{{ o.end }}" data-when="{{ o.start }}" data-until="{{ o.end }}">
       <a href="{{ o.url | lurl(L) }}" class="group mt-3 block">
-        <h3 class="font-display text-2xl leading-tight font-extrabold text-balance text-white group-hover:underline">{{ o | calTitle(L) }}</h3>
+        <h3 class="font-display text-2xl leading-tight font-extrabold text-balance text-white group-hover:underline"{% if L.code == "es" and not o.title_es and o.language != "Spanish" %} lang="en"{% endif %}>{{ o | calTitle(L) }}</h3>
       </a>
       <p class="mt-2 flex items-center gap-2 text-white/90">{% icon "calendar-days", "size-4 shrink-0" %}<span class="inline-block first-letter:uppercase">{{ o.start | dt("long", L) }}</span></p>
       <p class="mt-1 flex items-center gap-2 text-white/90">{% icon "clock", "size-4 shrink-0" %}<span>{{ o | calLoc("timeLabel", L) }} · {{ "time.pacific" | t(L) }}</span></p>
@@ -32,7 +32,7 @@
         <template x-if="past"><p class="col-span-4 rounded-2xl bg-white/15 py-3 font-display text-lg font-bold" x-text="MSCA.tr('time.in_progress')"></p></template>
       </div>
       <div class="mt-5 flex flex-wrap gap-2">
-        <a href="{{ o.url | lurl(L) }}" class="btn btn-white btn-sm">{% icon "info", "size-4" %}{{ "calendar.rail.details" | t(L) }}</a>
+        <a href="{{ o.url | lurl(L) }}" class="btn btn-white btn-sm">{% icon "info", "size-4" %}{{ "calendar.rail.details" | t(L) }}<span class="sr-only"> – {{ o | calTitle(L) }}</span></a>
         {%- set s = C.bySlug[o.slug] %}
         {%- if s %}<a href="{{ s | calGoogle(o, L) }}" target="_blank" rel="noopener" class="btn btn-glass btn-sm">{% icon "calendar-plus", "size-4" %}{{ "calendar.add.short" | t(L) }}</a>{% endif %}
       </div>
@@ -68,7 +68,7 @@
     <span class="min-w-0 flex-1 truncate font-mono text-xs text-ink-500">{{ C.icsUrl }}</span>
     <button type="button" @click="copy()" class="btn btn-white btn-sm shrink-0" aria-label="{{ 'ui.copy_x' | t(L, { what: 'calendar.subscribe.address' | t(L) }) }}">
       <span x-show="!copied" class="inline-flex items-center gap-1.5">{% icon "copy", "size-3.5" %}{{ "calendar.subscribe.copy" | t(L) }}</span>
-      <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-1.5 text-sage-700">{% icon "check", "size-3.5" %}{{ "ui.copied" | t(L) }}</span>
+      <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-1.5 text-sage-700">{% icon "check", "size-3.5" %}<span x-text="MSCA.tr('ui.copied')"></span></span>
     </button>
   </div>
 </section>

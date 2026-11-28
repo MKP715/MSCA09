@@ -333,6 +333,10 @@ calendar.event.about,About this event,Acerca de este evento,
 calendar.event.what_happened,From the announcement,Del anuncio,Past events
 calendar.event.as_written,Shown as written in the Area calendar.,Se muestra tal como aparece en el calendario del Área.,Under English-only text on Spanish pages
 calendar.event.documents,Documents & links,Documentos y enlaces,
+calendar.event.am_papers,Agenda & minutes,Agenda y actas,"Heading on an Area meeting's page (Assembly, ASC …) over its agenda and minutes from the document library; left out while there are none"
+calendar.event.am_hint,"Every Area meeting of Panel {panel}, with agendas, flyers and minutes","Cada reunión del Área del Panel {panel}, con agendas, volantes y actas","Box on an Area meeting's page, above the link to /service/area-meetings/"
+calendar.event.am_hint_other,"Area meetings of the current panel (Panel {panel}), with agendas, flyers and minutes","Las reuniones del Área del panel actual (Panel {panel}), con agendas, volantes y actas","Same box, on a meeting held outside the current panel's years (am_hint would read as if the meeting belonged to the current panel)"
+calendar.event.am_minutes_year,Minutes of {year},Actas de {year},"Same box, on a meeting of an earlier panel: link to that year on /documents/minutes/"
 calendar.event.pdf,PDF document,Documento PDF,
 calendar.event.drive,Google Drive,Google Drive,
 calendar.event.next_dates,Next dates,Próximas fechas,
@@ -384,6 +388,8 @@ calendar.meta.type.event,A.A. event,evento de A.A.,"Event page description: what
 calendar.meta.type.other,A.A. event,evento de A.A.,"Event page description: what an entry of calendar type ""Other"" is, after its title in brackets (""District 5 (…): …""). Empty = the type's label"
 calendar.meta_title.untranslated,{title},{type}: {title},"Search-result title of a Spanish event page whose entry has no Spanish title: the type's label first, so the title says something in Spanish (""Taller: 12 Concepts Workshop – …"")"
 calendar.title_suffix.district,"business meeting, {rule}","reunión de negocios, {rule}","After the title of a district's repeating meeting named like the district page (""District 5 – business meeting, Every 2nd Monday""), so the two pages do not share a search-result title"
+calendar.h1.district,{title} business meeting,Reunión de negocios del {title},"Main heading of a district's repeating meeting named like the district page (""District 5 business meeting""), so the two pages do not share their heading; the breadcrumbs keep the name"
+calendar.h1.hub,{type}: {title},{type}: {title},"Main heading of another repeating entry named like a committee page (""Service school: GSR School""), for the same reason"
 calendar.place_varies,place varies,el lugar cambia,Area meeting: a different district hosts each month
 calendar.title_es.msca09-area-meeting,MSCA09 Area Meeting,Reunión del Área MSCA09,Spanish title for a calendar entry without Title-ES (key = calendar.title_es.<page slug>)
 calendar.title_es.service-study,Service Study,Estudio de servicio,Spanish title for a calendar entry without Title-ES (key = calendar.title_es.<page slug>)

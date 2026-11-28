@@ -93,7 +93,7 @@
               {%- elif it.dates.length %}
               <ul class="mt-2" data-limit="1" role="list" data-lastmod-skip>
                 {%- for n in it.dates %}
-                <li class="mi-next" data-hide-after="{{ n.end or n.start }}" data-when="{{ n.start }}" data-until="{{ n.end or n.start }}">
+                <li class="mi-next"{% if not loop.first %} hidden{% endif %} data-hide-after="{{ n.end or n.start }}" data-when="{{ n.start }}" data-until="{{ n.end or n.start }}">
                   <span class="inline-flex items-center gap-1.5 whitespace-nowrap">{% icon "arrow-right", "size-3.5 shrink-0" %}{{ "calendar.info.next" | t(L) }}:</span>
                   <strong class="text-ink-900">{{ n.start | dt("date", L) }}</strong>
                   <span data-rel hidden class="rel-badge"></span>

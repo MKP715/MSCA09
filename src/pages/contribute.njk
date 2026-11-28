@@ -176,7 +176,7 @@ eleventyComputed:
               </address>
               <button type="button" @click="copy()" class="btn btn-white btn-sm mt-4 min-h-11" aria-label="{{ 'contribute.copy_address' | t(L) }}">
                 <span x-show="!copied" class="inline-flex items-center gap-1.5" aria-hidden="true">{% icon "copy", "size-3.5" %}{{ "contribute.copy_address" | t(L) }}</span>
-                <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-1.5 text-sage-700" aria-hidden="true">{% icon "check", "size-3.5" %}{{ "ui.copied" | t(L) }}</span>
+                <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-1.5 text-sage-700" aria-hidden="true">{% icon "check", "size-3.5" %}<span x-text="MSCA.tr('ui.copied')"></span></span>
               </button>
               <span class="sr-only" role="status" x-text="copied ? {{ ('ui.copied' | t(L)) | json }} : ''"></span>
             </div>

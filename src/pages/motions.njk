@@ -127,7 +127,7 @@ scripts: ["/assets/js/service.js"]
     <p class="sr-only" aria-live="polite" data-one="{{ 'service.motions.found_one' | t(L) }}" data-many="{{ 'service.motions.found' | t(L) }}"
        x-text="total === 1 ? $el.dataset.one : $el.dataset.many.replace('{n}', total)">{{ ("service.motions.found_one" if n0 == 1 else "service.motions.found") | t(L, { n: n0 }) }}</p>
     <div x-cloak x-show="total === 0" class="card mt-4 flex flex-col items-center gap-3 p-10 text-center">
-      <p class="font-semibold text-ink-800">{{ "ui.no_results" | t(L) }}</p>
+      <p class="font-semibold text-ink-800" x-text="MSCA.tr('ui.no_results')"></p>
       <button type="button" class="btn btn-ghost btn-sm" @click="reset()">{{ "ui.clear" | t(L) }}</button>
     </div>
     <p class="mt-5 flex items-start gap-2 text-sm text-ink-500">{% icon "info", "mt-0.5 size-4 shrink-0" %}<span>{{ "service.motions.board_note" | t(L) }}</span></p>

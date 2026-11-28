@@ -182,7 +182,7 @@ scripts: ["/assets/js/committees.js"]
       </details>
     </div>
     <div x-cloak x-show="shown === 0" class="mt-6 card flex flex-col items-center gap-3 p-8 text-center" style="{{ 'sage' | accent }}">
-      <p class="font-display text-lg font-bold text-ink-900">{{ "ui.no_results" | t(L) }}</p>
+      <p class="font-display text-lg font-bold text-ink-900" x-text="MSCA.tr('ui.no_results')"></p>
       <button type="button" class="btn btn-ghost" @click="reset()">{{ "ui.clear" | t(L) }}</button>
     </div>
     <p class="mt-8 flex items-start gap-2 text-sm text-ink-600">{% icon "shield-check", "size-4 mt-0.5 shrink-0 text-sage-600" %}<span>{{ "contact.anon_note" | t(L) }} <a href="{{ '/about/panel/' | lurl(L) }}" class="font-semibold text-ocean-700 hover:underline">{{ "contact.see_panel" | t(L) }}</a></span></p>

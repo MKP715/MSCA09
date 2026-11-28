@@ -110,7 +110,7 @@
   </div>
   <button type="button" @click="copy()" class="btn btn-white btn-sm shrink-0" aria-label="{{ copyLabel }}">
     <span x-show="!copied" class="inline-flex items-center gap-1.5">{% icon "copy", "size-3.5" %}{{ "ui.copy" | t(L) }}</span>
-    <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-1.5 text-sage-700">{% icon "check", "size-3.5" %}{{ "ui.copied" | t(L) }}</span>
+    <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-1.5 text-sage-700">{% icon "check", "size-3.5" %}<span x-text="MSCA.tr('ui.copied')"></span></span>
   </button>
   <span class="sr-only" role="status" x-text="copied ? {{ copiedLabel | json }} : ''"></span>
 </div>
@@ -142,6 +142,8 @@
 {%- set v = o.variant or "default" -%}
 {%- set tag = o.tag or "article" -%}
 {%- set title = occ | calTitle(L) -%}
+{#- a Spanish card of an entry with no Spanish title shows the English one: marked lang="en" (as on event.njk) -#}
+{%- set tl = ' lang="en"' if ((L.code or L) == "es" and not occ.title_es and occ.language != "Spanish") else "" -%}
 {#- Spanish cards show the flyer labelled Spanish (IMG: Flyer (Spanish) …) when there is one -#}
 {%- set cover = occ | calLoc("flyer", L) -%}
 {%- set cancelled = occ.status == "cancelled" -%}
@@ -155,7 +157,7 @@
 {%- for d in (o.dates or []) %}{% set _ = dl.push([d.start, d.end, d.start | dt("mon", L) | replace(".", ""), d.start | dt("day", L), d.start | dt("wkd", L) | replace(".", ""), ("" + _whenText(d, L)) | trim]) %}{% endfor -%}
 {#- seriesKey / seriesNext (dxEvents): a repeating event sent with its following date, which stays hidden
     until the first has passed (data-series in app.js) -#}
-<{{ tag }} class="ev ev--{{ v }}{{ ' is-cancelled' if cancelled }}" style="{{ occ.color | accent }}" data-hide-after="{{ o.hideAfter or occ.end }}" data-when="{{ occ.start }}" data-until="{{ occ.end }}" data-lastmod-skip{% if occ.seriesKey %} data-series="{{ occ.seriesKey }}"{% endif %}{% if occ.seriesNext %} hidden{% endif %}{% if zoom %} data-gallery{% endif %}{% if dl.length %} data-dates="{{ dl | json }}"{% endif %}{% for dk, dv in (o.data or {}) %} data-{{ dk }}="{{ dv }}"{% endfor %}>
+<{{ tag }} class="ev ev--{{ v }}{{ ' is-cancelled' if cancelled }}" style="{{ occ.color | accent }}" data-hide-after="{{ o.hideAfter or occ.end }}" data-when="{{ occ.start }}" data-until="{{ occ.end }}" data-lastmod-skip{% if occ.seriesKey %} data-series="{{ occ.seriesKey }}"{% endif %}{% if occ.seriesNext or o.hidden %} hidden{% endif %}{% if zoom %} data-gallery{% endif %}{% if dl.length %} data-dates="{{ dl | json }}"{% endif %}{% for dk, dv in (o.data or {}) %} data-{{ dk }}="{{ dv }}"{% endfor %}>
 {%- if v == "flyer" %}
   {%- if zoom %}
   <div class="ev-flyer ev-flyer--zoom group">
@@ -192,7 +194,7 @@
           <img src="/assets/img/logo/logo-{{ L.code or L }}-160.webp" alt="" class="ev-poster__logo" loading="lazy" decoding="async" width="160" height="160">
           <span class="ev-poster__icon">{% icon occ.icon or "calendar", "size-40" %}</span>
           <span class="ev-poster__type">{% icon occ.icon or "calendar", "size-3.5" %}{{ occ | calTypeLabel(L) }}</span>
-          <span class="ev-poster__title">{{ title }}</span>
+          <span class="ev-poster__title"{{ tl | safe }}>{{ title }}</span>
           <span class="ev-poster__when"><span class="capitalize">{{ occ.start | dt("wkd", L) | replace(".", "") }}</span> {{ occ.start | dt("short", L) | replace(".", "") }}{% if occ.city %} · {{ occ.city }}{% endif %}</span>
         </div>
         {%- endif %}
@@ -206,19 +208,19 @@
     <div class="ev-flyer__body">
     {%- endif %}
       <div class="flex min-h-7 flex-wrap items-center justify-end gap-1.5">
-        <span data-rel hidden class="rel-badge"></span>{{ _status(occ, L) }}
+        <span data-rel hidden class="rel-badge"></span> {{ _status(occ, L) }}
       </div>
       <div class="flex flex-wrap items-center gap-1.5">
         <span class="ev-type">{% icon occ.icon or "calendar", "size-3.5" %}{{ occ | calTypeLabel(L) }}</span>
       </div>
-      <{{ hx }} class="ev-title">{{ title }}</{{ hx }}>
+      <{{ hx }} class="ev-title"{{ tl | safe }}>{{ title }}</{{ hx }}>
       <p class="ev-meta">{% icon "clock", "size-4 shrink-0" %}<span{% if dl.length %} data-date-when{% endif %}>{{ _when(occ, L) }}</span></p>
       {%- if o.details and (occ | calLoc("pattern", L)) %}
       <p class="ev-meta">{% icon "repeat", "size-4 shrink-0" %}<span>{{ occ | calLoc("pattern", L) }}</span></p>
       {%- endif %}
       <p class="ev-meta">{% icon pIcon, "size-4 shrink-0" %}<span class="line-clamp-1">{{ _place(occ, L) }}</span></p>
       {%- if o.details %}
-      <p class="mt-auto flex flex-wrap gap-1.5 pt-3">{{ formatBadge({ format: occ.format, lang: L }) }}{% if occ.language and occ.language != "English" %}{{ langBadge({ language: occ.language, lang: L }) }}{% endif %}</p>
+      <p class="mt-auto flex flex-wrap gap-1.5 pt-3">{{ formatBadge({ format: occ.format, lang: L }) }} {% if occ.language and occ.language != "English" %}{{ langBadge({ language: occ.language, lang: L }) }}{% endif %}</p>
       {%- endif %}
     {%- if zoom %}
     </a>
@@ -232,11 +234,11 @@
     {{ dateBadge({ iso: occ.start, lang: L, color: occ.color, size: "sm" }) }}
     <span class="min-w-0 flex-1">
       <span class="flex items-center gap-2">
-        <span class="ev-row__title">{{ title }}</span>
+        <span class="ev-row__title"{{ tl | safe }}>{{ title }}</span>
       </span>
       <span class="ev-row__meta">{{ _when(occ, L) }}</span>
       <span class="ev-row__place">{{ _place(occ, L) }}</span>
-      <span class="mt-1 flex flex-wrap items-center gap-1.5"><span class="ev-type ev-type--sm">{{ occ | calTypeLabel(L) }}</span><span data-rel hidden class="rel-badge"></span>{{ _status(occ, L) }}</span>
+      <span class="mt-1 flex flex-wrap items-center gap-1.5"><span class="ev-type ev-type--sm">{{ occ | calTypeLabel(L) }}</span> <span data-rel hidden class="rel-badge"></span> {{ _status(occ, L) }}</span>
     </span>
     {% icon "chevron-right", "size-4 shrink-0 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-(--a-600)" %}
   </a>
@@ -247,9 +249,9 @@
       <div class="min-w-0 flex-1">
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="ev-type">{% icon occ.icon or "calendar", "size-3.5" %}{{ occ | calTypeLabel(L) }}</span>
-          <span data-rel hidden class="rel-badge"></span>{{ _status(occ, L) }}
+          <span data-rel hidden class="rel-badge"></span> {{ _status(occ, L) }}
         </div>
-        <h3 class="ev-title mt-2">{{ title }}</h3>
+        <h3 class="ev-title mt-2"{{ tl | safe }}>{{ title }}</h3>
         <p class="ev-meta">{% icon "clock", "size-4 shrink-0" %}<span>{{ _when(occ, L) }}</span></p>
         {%- if occ.recurring and (occ | calLoc("pattern", L)) %}
         <p class="ev-meta">{% icon "repeat", "size-4 shrink-0" %}<span>{{ occ | calLoc("pattern", L) }}</span></p>
@@ -260,7 +262,7 @@
       <img src="{{ cover | driveImg(240) }}" alt="" aria-hidden="true" class="ev-card__thumb" loading="lazy" decoding="async" onerror="this.remove()">
       {%- endif %}
     </div>
-    <div class="mt-4 flex flex-wrap gap-1.5">{{ formatBadge({ format: occ.format, lang: L }) }}{% if occ.language and occ.language != "English" %}{{ langBadge({ language: occ.language, lang: L }) }}{% endif %}</div>
+    <div class="mt-4 flex flex-wrap gap-1.5">{{ formatBadge({ format: occ.format, lang: L }) }} {% if occ.language and occ.language != "English" %}{{ langBadge({ language: occ.language, lang: L }) }}{% endif %}</div>
   </a>
 {%- endif %}
 </{{ tag }}>
@@ -306,7 +308,13 @@
         <img src="{{ ev.flyer.url }}"{% if ev.flyer.srcset %} srcset="{{ ev.flyer.srcset }}" sizes="{{ sz }}"{% endif %} alt="{{ 'calendar.flyer_alt' | t(L, { title: title }) }}" class="ev-flyer__img"
              loading="{{ 'eager' if o.prio else 'lazy' }}"{% if o.prio == 'high' %} fetchpriority="high"{% endif %} decoding="async" referrerpolicy="no-referrer"
              onerror="this.removeAttribute('srcset');this.onerror=function(){this.onerror=null;this.style.visibility='hidden'};this.src='{{ ev.flyer.full }}'">
-        <img src="{{ ev.flyer.url }}" alt="" aria-hidden="true" class="ev-flyer__blur" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+        {#- the blurred backdrop: the office's smallest copy of the flyer (WordPress: about 150–300 px; the srcset is sorted
+            smallest first), a haze that looks the same and weighs a few KB. A flyer with no smaller copy gets no backdrop (the
+            card's accent gradient shows): the original can weigh several MB and would load a second time, or be blurred whole -#}
+        {%- set blurSrc = ((ev.flyer.srcset.split(", ")[0]).split(" ")[0]) if ev.flyer.srcset else "" %}
+        {%- if blurSrc %}
+        <img src="{{ blurSrc }}" alt="" aria-hidden="true" class="ev-flyer__blur" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+        {%- endif %}
         {%- if zoom %}<span class="ev-flyer__zoom" aria-hidden="true">{% icon "zoom-in", "size-5" %}</span>{% endif %}
       {%- if zoom %}
       </a>
@@ -349,7 +357,7 @@
       <p class="mt-2 line-clamp-4 text-sm leading-relaxed text-ink-600"{% if tlang and tlang != (L.code or L) %} lang="{{ tlang }}"{% endif %}>{{ ev.summary }}</p>
       {%- endif %}
       {%- if wall %}
-      <p class="mt-auto flex flex-wrap gap-1.5 pt-3">{{ formatBadge({ format: ev.format, lang: L }) }}{% if ev.language and ev.language != "English" %}{{ langBadge({ language: ev.language, lang: L }) }}{% endif %}</p>
+      <p class="mt-auto flex flex-wrap gap-1.5 pt-3">{{ formatBadge({ format: ev.format, lang: L }) }} {% if ev.language and ev.language != "English" %}{{ langBadge({ language: ev.language, lang: L }) }}{% endif %}</p>
       <div class="mt-3 flex flex-wrap gap-2">
         <a href="{{ ev.src }}" target="_blank" rel="noopener" class="btn btn-white btn-sm">{% icon "external-link", "size-4 text-copper-600" %}{{ "calendar.offices.on_site" | t(L, { office: offShort }) }}</a>
         {%- if ev.pdf %}
@@ -376,8 +384,10 @@
 {%- set listId = o.id or ("upcoming" | calUid) -%}
 {%- set classes = o.class or ("ev-grid ev-grid--flyer" if v == "flyer" else ("ev-list" if v == "compact" else "ev-grid")) -%}
 <ul id="{{ listId }}" role="list" class="{{ classes }}" data-limit="{{ lim }}" data-empty="#{{ listId }}-empty"{% if not items.length %} hidden{% endif %}>
+  {%- set shownN = [] %}
   {%- for occ in items %}
-  {{ eventCard({ occ: occ, lang: L, variant: v, tag: "li", sizes: o.sizes, prio: (('high' if loop.first else 'eager') if (loop.index0 < (o.eager or 0) and not occ.seriesNext) else '') }) }}
+  {%- if not occ.seriesNext %}{% set _ = shownN.push(1) %}{% endif %}
+  {{ eventCard({ occ: occ, lang: L, variant: v, tag: "li", sizes: o.sizes, prio: (('high' if loop.first else 'eager') if (loop.index0 < (o.eager or 0) and not occ.seriesNext) else ''), hidden: (shownN.length > lim) }) }}
   {%- endfor %}
 </ul>
 {#- the "nothing is scheduled" notice: as text only when the build found nothing. Otherwise it is sent hidden with its
@@ -475,7 +485,7 @@
   {%- if o.heading %}<h3 class="meeting-info__heading">{{ o.heading }}</h3>{% endif %}
   <div class="flex flex-wrap items-center gap-1.5">
     <span class="ev-type">{% icon s.icon or "calendar", "size-3.5" %}{{ s | calTypeLabel(L) }}</span>
-    {{ formatBadge({ format: s.format, lang: L }) }}{{ langBadge({ language: s.language, lang: L }) }}
+    {{ formatBadge({ format: s.format, lang: L }) }} {{ langBadge({ language: s.language, lang: L }) }}
     {%- if s.status == "cancelled" %}<span class="chip chip-accent" style="{{ 'red' | accent }}">{{ "calendar.cancelled" | t(L) }}</span>{% endif %}
   </div>
 
@@ -499,7 +509,7 @@
         {%- if s.recurring and nexts.length %}
         <ul class="mt-2" data-limit="1" role="list" data-lastmod-skip>
           {%- for n in nexts %}
-          <li class="mi-next" data-hide-after="{{ n.end }}" data-when="{{ n.start }}" data-until="{{ n.end }}">
+          <li class="mi-next"{% if not loop.first %} hidden{% endif %} data-hide-after="{{ n.end }}" data-when="{{ n.start }}" data-until="{{ n.end }}">
             <span class="inline-flex items-center gap-1.5 whitespace-nowrap">{% icon "arrow-right", "size-3.5 shrink-0" %}{{ "calendar.info.next" | t(L) }}:</span>
             <strong class="text-ink-900">{{ n.start | dt("date", L) }}</strong>
             <span data-rel hidden class="rel-badge"></span>

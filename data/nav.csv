@@ -25,4 +25,5 @@ sort,key,parent,label_en,label_es,url,icon,color,desc_en,desc_es,cta
 61,newcomers,resources,New to A.A.?,¿Nuevo en A.A.?,/newcomers/,heart-handshake,coral,Is A.A. for you? How to find a meeting today,¿Es A.A. para ti? Cómo encontrar una reunión hoy,
 62,resources-hub,resources,A.A. resources,Recursos de A.A.,/resources/,book-open,copper,"Literature, Grapevine, La Viña and aa.org","Literatura, Grapevine, La Viña y aa.org",
 63,offices,resources,Central offices & hotlines,Oficinas centrales y líneas de ayuda,/resources/#offices,phone,sea,Local offices that answer the phone 24 hours,Oficinas locales que contestan el teléfono las 24 horas,
+63.5,office-events,resources,Central office events,Eventos de las oficinas centrales,/calendar/central-offices/,calendar-heart,copper,"Banquets, picnics, conventions and workshops of the local offices","Banquetes, convivios, convenciones y talleres de las oficinas locales",
 70,contribute,,Contribute,Contribuir,/contribute/,heart,coral,,,yes

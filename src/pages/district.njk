@@ -198,7 +198,7 @@ eleventyComputed:
           {%- if dates | length %}
           <ol class="grid grid-cols-1 gap-2.5 max-sm:[&_li:nth-child(n+3)]:hidden sm:grid-cols-2 2xl:grid-cols-4" data-limit="4" data-empty="#dx-nodates" data-lastmod-skip>
             {%- for x in dates | limit(8) %}
-            <li class="flex items-center gap-3.5 rounded-2xl bg-white p-2.5 pr-3 ring-1 ring-ink-900/5 2xl:flex-col 2xl:items-start 2xl:gap-2.5 2xl:p-3" data-hide-after="{{ x.end or x.start }}" data-when="{{ x.start }}" data-until="{{ x.end or x.start }}">
+            <li class="flex items-center gap-3.5 rounded-2xl bg-white p-2.5 pr-3 ring-1 ring-ink-900/5 2xl:flex-col 2xl:items-start 2xl:gap-2.5 2xl:p-3"{% if loop.index > 4 %} hidden{% endif %} data-hide-after="{{ x.end or x.start }}" data-when="{{ x.start }}" data-until="{{ x.end or x.start }}">
               <span class="grid w-14 shrink-0 place-items-center rounded-xl py-1.5 text-white" style="background: linear-gradient(140deg, var(--a-700), var(--a-900));">
                 <span class="text-[11px] font-bold uppercase">{{ x.start | dt("mon", L) }}</span>
                 <span class="font-display text-2xl leading-none font-extrabold">{{ x.start | dt("day", L) }}</span>
@@ -219,6 +219,32 @@ eleventyComputed:
           {%- endif %}
           <p class="mt-3 text-xs text-ink-500">{{ ("districts.meeting.source_mixed" if (series and "time" in series.dxFixed) else ("districts.meeting.source_cal" if series else "districts.meeting.source_csv")) | t(L) }}</p>
         </div>
+        {#- the district's other regular meetings on the Area calendar (an executive committee, a committee of the
+            district): each links to its own page. Not the GSR School (its own section below). data-lastmod-skip: an
+            entry leaves the list by itself once it has ended -#}
+        {%- set dxCal = calendar.byDistrict[d.slug] if (calendar and calendar.byDistrict) else null %}
+        {%- set gsrUids = gsrInfo.items | pluck("series") | compact | pluck("uid") %}
+        {%- set otherMeetings = [] %}
+        {%- for om in (dxCal.series if dxCal else []) %}{% if om.recurring and not om.ended and (d.slug in (om.ownDistricts or [])) and not (series and om.uid == series.uid) and not (om.uid in gsrUids) %}{% set _ = otherMeetings.push(om) %}{% endif %}{% endfor %}
+        {%- if otherMeetings.length %}
+        <div class="mt-7" data-lastmod-skip>
+          <h3 class="mb-3 text-xs font-bold tracking-[0.14em] text-ink-500 uppercase">{{ "districts.meeting.other" | t(L) }}</h3>
+          <ul class="grid grid-cols-1 gap-2.5 sm:grid-cols-2" role="list">
+            {%- for om in otherMeetings %}
+            <li>
+              <a href="{{ om.url | lurl(L) }}" class="group flex h-full items-start gap-3 rounded-2xl bg-white p-3 ring-1 ring-ink-900/5 transition hover:ring-(--a-300)">
+                <span class="icon-tile-soft size-9 shrink-0">{% icon om.icon or "repeat", "size-4" %}</span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-semibold text-ink-900 group-hover:text-(--a-800)"{% if L.code == "es" and not om.title_es and om.language != "Spanish" %} lang="en"{% endif %}>{{ om | calTitle(L) }}</span>
+                  <span class="block text-sm text-ink-500">{{ om | calLoc("rule", L) }} · {{ om | calLoc("timeLabel", L) }}</span>
+                </span>
+                {% icon "arrow-right", "size-4 mt-1 shrink-0 text-ink-300 group-hover:text-(--a-600)" %}
+              </a>
+            </li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endif %}
       </section>
     </div>
 
@@ -252,7 +278,7 @@ eleventyComputed:
             <p class="text-xs font-bold tracking-[0.16em] text-white uppercase">{{ "districts.aside.next" | t(L) }}</p>
             <ol data-limit="1">
               {%- for x in dates | limit(6) %}
-              <li data-hide-after="{{ x.end or x.start }}" data-when="{{ x.start }}" data-until="{{ x.end or x.start }}">
+              <li{% if not loop.first %} hidden{% endif %} data-hide-after="{{ x.end or x.start }}" data-when="{{ x.start }}" data-until="{{ x.end or x.start }}">
                 <div class="mt-2 font-display text-2xl leading-tight font-extrabold">{{ x.start | dt("long", L) }}</div>
                 <p class="mt-1 text-white">{{ x.start | dt("time", L) }}{% if x.end and x.end != x.start %} – {{ x.end | dt("time", L) }}{% endif %} <span data-rel hidden class="ml-1 rounded-full bg-black/20 px-2 py-0.5 text-xs font-bold"></span></p>
               </li>
@@ -439,7 +465,7 @@ eleventyComputed:
             <div class="dx-link-card" style="{{ ('coral' if (o.language or '') | lower == 'spanish' else 'sea') | accent }}">
               <span class="icon-tile-soft">{% icon "building-2", "size-5" %}</span>
               <span class="min-w-0 flex-1">
-                <span class="block font-display text-lg leading-snug font-bold text-ink-950">{{ o | loc("name", L) }}</span>
+                <span class="block font-display text-lg leading-snug font-bold text-ink-950"{% if (o.language or "") | lower == "spanish" and L.code != "es" %} lang="es"{% endif %}>{{ o | loc("name", L) }}</span>
                 {%- if o.phone %}<a href="{{ o.phone | telHref }}" class="mt-1.5 inline-flex items-center gap-1.5 text-[15px] font-bold text-(--a-800) hover:underline">{% icon "phone", "size-4" %}{{ o.phone }}</a>{% set pl = o | loc("phone_label", L) %}{% if pl %} <span class="text-sm text-ink-500">· {{ pl }}</span>{% endif %}{% endif %}
                 {% if o.url %}<a href="{{ o.url }}" target="_blank" rel="noopener" class="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ocean-700 hover:underline">{% icon "globe", "size-4" %}{{ o.url | hostname }}</a>{% endif %}
               </span>
@@ -569,7 +595,7 @@ eleventyComputed:
             {%- for g in groups %}
             <button type="button" id="dy-tab-{{ loop.index }}" aria-controls="dy-panel-{{ loop.index }}" class="dx-filter"
                     :aria-pressed="(y === {{ g.year | json }}).toString()" aria-pressed="{{ 'true' if loop.first else 'false' }}" @click="y = {{ g.year | json }}">
-              {{ ("districts.docs.undated" | t(L)) if g.year == "—" else g.year }}<span data-pagefind-ignore class="rounded-full bg-ink-100 px-1.5 py-0.5 text-[11px] font-bold text-ink-600">{{ g.items | length }}</span>
+              {{ ("districts.docs.undated" | t(L)) if g.year == "—" else g.year }} <span data-pagefind-ignore class="rounded-full bg-ink-100 px-1.5 py-0.5 text-[11px] font-bold text-ink-600">{{ g.items | length }}</span>
             </button>
             {%- endfor %}
           </div>
@@ -579,7 +605,7 @@ eleventyComputed:
             <h3 id="docs-{{ 'undated' if g.year == '—' else g.year }}" class="sr-only" data-pagefind-weight="1">{{ "districts.docs.title" | t(L) }} · {{ ("districts.docs.undated" | t(L)) if g.year == "—" else g.year }}</h3>
             {%- for doc in g.items %}
             {%- set cat = (documents.categories or []) | find("key", doc.category) %}
-            {{ docLink({ title: (doc | loc("title", L)), url: doc.url, date: doc.date, language: doc.language, lang: L, meta: (cat | loc("label", L)) if cat else "" }) }}
+            {{ docLink({ title: (doc | loc("title", L)), url: doc.url, date: doc.date, language: doc.language, lang: L, titleLang: ("en" if (L.code == "es" and not doc.title_es and doc.title and doc.language != "Spanish") else ""), meta: (cat | loc("label", L)) if cat else "" }) }}
             {%- endfor %}
           </div>
           {%- endfor %}

@@ -45,7 +45,7 @@
 {%- elif part == "week" -%}
 <ul class="space-y-1" role="list" data-limit="7" data-empty="#home-week-empty">
   {%- for occ in week %}
-  <li data-hide-after="{{ occ.end }}">{{ fbRow(occ, L) }}</li>
+  <li{% if loop.index > 7 %} hidden{% endif %} data-hide-after="{{ occ.end }}">{{ fbRow(occ, L) }}</li>
   {%- endfor %}
 </ul>
 {#- as text only when the build found nothing this week; otherwise app.js writes the words in (data-reveal-text) if the
