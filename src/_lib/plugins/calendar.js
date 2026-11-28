@@ -105,7 +105,8 @@ export default function (eleventyConfig) {
   // name is given only when the Location starts with a venue (never the city).
   // The organizer is the organization(s) the entry's Organizer: lines name (data/organizers.csv: official name in the
   // page's language and official website); without such a line, the Area for the types that only the Area holds
-  // (AREA_HOSTED), else the one district that hosts it (the page's "Hosted by"). Never a person, and no performer:
+  // (AREA_HOSTED), followed by the districts the page shows as hosting it ("Hosted by District 10"), else the one
+  // district that hosts it (the page's "Hosted by"). Never a person, and no performer:
   // the speakers are A.A. members, and a host is not a performer. No stand-in image or place name either: Google wants
   // the event's own picture and the venue's real name, or nothing.
   // The price (offers) is given only when the Cost: line states one plainly (offersOf), with the registration or ticket
@@ -133,12 +134,12 @@ export default function (eleventyConfig) {
   });
   // calendar types (data/event-types.csv keys) whose events the Area itself holds
   const AREA_HOSTED = ["Area", "Area Committee", "Assembly", "Servathon", "Area Event"];
-  // The Area itself (an organizer whose website is this site's home page): the Organization with the same @id as on every
-  // page (layouts/base.njk). Another organization: its name in the page's language (name_es only when it has a Spanish
-  // name of its own) and its own website.
+  // The Area itself (an organizer whose website is this site's home page): the node with the same @id, type (NGO) and
+  // English name as on every page (layouts/base.njk), whatever the page's language. Another organization: its name in
+  // the page's language (name_es only when it has a Spanish name of its own) and its own website.
   const csvSite = String(readCsv("settings.csv").find((r) => r.key === "site_url")?.value || "https://msca09aa.org").replace(/\/$/, "");
   const homeUrls = new Set([base, csvSite]);
-  const areaOrg = (L) => ({ "@type": "Organization", "@id": `${base}/#organization`, name: t("site.name", L), url: `${base}/` });
+  const areaOrg = () => ({ "@type": "NGO", "@id": `${base}/#organization`, name: t("site.name", "en"), url: `${base}/` });
   const orgLd = (o, L) =>
     o.url && homeUrls.has(o.url.replace(/\/$/, "")) ? areaOrg(L)
       : { "@type": "Organization", name: (L === "es" && o.name_es) || o.name_en, ...(o.url ? { url: o.url } : {}) };
@@ -158,11 +159,12 @@ export default function (eleventyConfig) {
   // @id of the Organization on that district page (dxOrgLd, src/_lib/plugins/districts.js), so search engines know
   // they are the same district. None for the Area's business (types of the "area" group, e.g. the Foro: a district
   // hosts it for the Area) or a shared event.
+  // The Area's own meetings that districts host (an ASC or Assembly "Hosted by District 10"): the Area first, then each
+  // active host district in the same shape (hostedAreaOrganizers), as the page names them.
   const districtRows = new Map(readCsv("districts.csv").map((r) => [r.slug, r]));
-  const districtOrganizer = (s, L) => {
-    if (s.group === "area") return null;
-    const slugs = [...new Set([...(s.ownDistricts || []), ...(s.hosts || [])])];
-    const row = slugs.length === 1 ? districtRows.get(slugs[0]) : null;
+  const districtSlugs = (s) => [...new Set([...(s.ownDistricts || []), ...(s.hosts || [])])];
+  const districtOrg = (slug, L) => {
+    const row = districtRows.get(slug);
     if (!row || (row.status || "active").toLowerCase() !== "active") return null;
     return {
       "@type": "Organization",
@@ -171,6 +173,15 @@ export default function (eleventyConfig) {
       url: `${base}${L === "es" ? "/es" : ""}/districts/${row.slug}/`,
       parentOrganization: { "@id": `${base}/#organization` },
     };
+  };
+  const districtOrganizer = (s, L) => {
+    if (s.group === "area") return null;
+    const slugs = districtSlugs(s);
+    return slugs.length === 1 ? districtOrg(slugs[0], L) : null;
+  };
+  const hostedAreaOrganizers = (s, L) => {
+    const hosts = districtSlugs(s).map((d) => districtOrg(d, L)).filter(Boolean);
+    return hosts.length ? [areaOrg(L), ...hosts] : areaOrg(L);
   };
   // The price, only when the Cost: line states one plainly: "Free" / "Gratis" → 0, or a single "$NN" at the start
   // ("$70", "$25 per person") → NN, in US dollars. "Registration $70; Saturday banquet $65; …" → 70: the registration
@@ -234,22 +245,29 @@ export default function (eleventyConfig) {
     const place = { "@type": "Place", ...(loc.name ? { name: loc.name } : {}), address };
     const cancelled = (o && o.status === "cancelled") || s.status === "cancelled";
     const desc = String(description || "").trim();
+    const name = (L === "es" && ((o && o.title_es) || s.title_es)) || (o && o.title) || s.title;
+    if (!name) return null; // an entry with no title in Google Calendar: search engines need the event's name
+    const startDate = allDay ? ymd(start) : start;
+    const endDate = allDay ? ymd(o ? o.endDate || o.date : s.endDate) : end;
     const out = {
       "@context": "https://schema.org",
       "@type": "Event",
-      name: (L === "es" && ((o && o.title_es) || s.title_es)) || (o && o.title) || s.title,
-      startDate: allDay ? ymd(start) : start,
-      endDate: allDay ? ymd(o ? o.endDate || o.date : s.endDate) : end,
+      name,
+      startDate,
+      // none when the entry ends before it starts (a mistake in Google Calendar that the build only warns about,
+      // E_END_BEFORE_START): scripts/check-site.mjs would otherwise stop the deploy
+      ...(endDate && !(Date.parse(endDate) < Date.parse(startDate)) ? { endDate } : {}),
       eventAttendanceMode: `https://schema.org/${mode}`,
       eventStatus: `https://schema.org/${cancelled ? "EventCancelled" : s.status === "postponed" ? "EventPostponed" : "EventScheduled"}`,
       url: pageUrl,
       inLanguage: s.language === "Spanish" ? "es" : s.language === "Bilingual" ? ["en", "es"] : "en",
       location: place,
     };
-    // the organizations the entry's Organizer: lines name; else the Area for its own types; else the one host district
+    // the organizations the entry's Organizer: lines name; else the Area for its own types (with the districts that
+    // host it); else the one host district
     const named = (s.organizers || []).map((x) => orgLd(x, L));
     if (named.length) out.organizer = named.length === 1 ? named[0] : named;
-    else if (AREA_HOSTED.includes(s.type)) out.organizer = areaOrg(L);
+    else if (AREA_HOSTED.includes(s.type)) out.organizer = hostedAreaOrganizers(s, L);
     else {
       const host = districtOrganizer(s, L);
       if (host) out.organizer = host;

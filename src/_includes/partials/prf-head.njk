@@ -20,7 +20,8 @@
 {%- endif %}
 {%- endif %}
 {%- set organizer = (S.organizers or "Area 09") | calOrganizers(lang) %}
-{%- if not organizer %}{% set organizer = { "@type": "Organization", "@id": site.url + "/#organization", "name": "site.name" | t(lang), "url": site.url + "/" } %}{% endif %}
+{#- the Area as on every page (layouts/base.njk): the same @id, type and English name in both languages -#}
+{%- if not organizer %}{% set organizer = { "@type": "NGO", "@id": site.url + "/#organization", "name": "site.name" | t("en"), "url": site.url + "/" } %}{% endif %}
   <script type="application/ld+json">{{ {
     "@context": "https://schema.org",
     "@type": "Event",

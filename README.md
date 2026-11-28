@@ -581,6 +581,9 @@ and an optional `note`.
    they show the new logo from the next build. The app's icons are drawn from `logo-en.png` and `logo-es.png`
    at every build too; see [The app](#the-app) for what people who installed it see.
 5. Update `data/gsc.csv` with the new Conference cycle.
+6. `/security.txt` (where to report a security problem with the site) expires at the end of the panel's last year in
+   `panel_years`, so step 1 renews it; it names `email_footer` as the contact, so make sure the incoming servant reads
+   that mailbox (`src/pages/security-txt.11ty.js`; it also says what to change to serve it at `/.well-known/` too).
 
 The link-preview pictures (what chat apps show when someone shares a link: `src/assets/img/social-card.jpg`,
 and `social-card-es.jpg` with the Spanish logo and words for the Spanish pages) are redrawn on every deploy from
@@ -689,7 +692,8 @@ The website can be installed like an app on any phone, tablet or computer: it th
 Start menu or Dock in its own window, and the pages already opened work without internet. There is nothing to
 publish in an app store, and nothing to do when something changes: the app *is* the website.
 
-**Installing.** The app is called **MSCA09** (`app.name` and `app.short_name` in `data/text/common.csv`). Chrome, Edge and
+**Installing.** The app is called **MSCA09** under its icon (`app.short_name` in `data/text/common.csv`), and
+**MSCA09 – A.A. Area 09** (Spanish: **MSCA09 – Área 09 de A.A.**) in install windows and app lists (`app.name`). Chrome, Edge and
 Samsung Internet offer it themselves (an install button in the address bar, or in the menu). From the second page a
 visitor opens, a small card at the bottom of the screen invites them to install it ("Not now" hides it on that device
 for 30 days; never on the newcomers page, the form pages or where the app cannot be installed or already is). Every
@@ -805,10 +809,12 @@ GitHub Actions builds the site.
 
 ```sh
 npm install
-npm run fetch        # download the calendar (and the Drive listing if GOOGLE_API_KEY and DRIVE_FOLDER_ID are set)
+npm run fetch        # download the calendar (and the Drive listing if GOOGLE_API_KEY and DRIVE_FOLDER_ID are set),
+                     # then add new link-preview flyers' sizes to data/flyer-sizes.json (commit it; never blocks)
 npm start            # http://localhost:8080 — rebuilds as you edit
 npm run build        # full build into _site/ (pages + CSS + search index; CSS/JS links get content hashes)
-npm run check        # anonymity, links, CSV and missing-text checks on _site/ (and page size: Googlebot reads 2 MB)
+npm run check        # anonymity, links, CSV and missing-text checks on _site/ (and page size: Googlebot reads 2 MB),
+                     # plus link-preview tags, canonical / hreflang / sitemap agreement and JSON-LD (scripts/lib/seo-checks.mjs)
 node scripts/check-site.mjs _site_preview   # the same checks on another output folder
 npm run test:site-search                    # the site search on _site/: key searches, and each hub page found by its name
 npm run check:calendar                      # calendar entries that need fixing in Google Calendar
@@ -855,23 +861,33 @@ Conventions:
   (`data-msca-volatile`) and the day in its footnote (`calendar.footnote`, marked `data-lastmod-skip`).
 - Search engines: a page with `noindex: true` gets no canonical or hreflang links and stays out of the
   sitemap; `altNoindex: true` drops the hreflang alternates when the other-language copy is noindex (the
-  English Delegate's Corner posts get it automatically). `searchExclude: true` keeps a page out of the site search only.
+  English Delegate's Corner posts get it automatically). The alternates (hreflang, `og:locale:alternate`) are also
+  left out by themselves when the other-language copy does not exist or is noindex (`altIndexable`, the sitemap's
+  own test), and `npm run check` stops the deploy when the pages, the canonical addresses and the sitemap disagree.
+  `searchExclude: true` keeps a page out of the site search only.
 - Titles: `meta_title_key` (or a computed `metaTitle`) gives a page a longer title for `<title>` and `og:title` only;
   the heading, breadcrumbs, share buttons and site search keep `title`. `title_suffix_key` replaces `site.title_suffix`
   after it (the Forum pages use `prf.title_suffix`), and the suffix is added only while the whole title, ` · ` and
   suffix included, stays within 60 characters. A Delegate's Corner post is an `og:type` article with
   `article:published_time` / `article:modified_time` (the days of its BlogPosting data).
   `ogImageAlt` (or a text key in `og_image_alt_key`, as on the Forum pages) describes a page's `ogImage` (the default
-  picture uses `site.og_image_alt`).
+  picture uses `site.og_image_alt`). A page whose `ogImage` is a Drive flyer (event pages, the contributions page)
+  also gives its width and height, from `data/flyer-sizes.json`: `npm run fetch` reads each new flyer's size there
+  (a few KB per flyer, once) and never blocks the build; a flyer it could not read simply has no size yet. A flyer
+  replaced in Drive under the same file id ("Manage versions") keeps its old size: delete its row to have it read again.
 - Site search (Pagefind, `npm run build:search`): each page's `<main>` is indexed. A hub page (not an event or a post)
   also carries two meta fields in attributes of `<main>`, never as text on the page: `name` (its title, and on a
   district page the other ways to write its number, on the home page `site.alt_names`) and `keywords` (its
   `search.kw.*` row). `RANKING.metaWeights` in
   `src/assets/js/app.js` weights them so the hub comes before the event pages and posts that mention it, and the
-  search box never shows them. After changing either, run `npm run test:site-search`.
+  search box never shows them. After changing either, run `npm run test:site-search`. Browsers can add the site
+  search to their search engines from `/opensearch.xml` (`/es/opensearch.xml`, linked from every page; words in
+  `search.opensearch_*`): it opens the search box from `/?q=…`.
 - The Organization data on every page (base.njk) also says when the Area was formed (`founding_year` in
   `data/settings.csv`), that it is a member of Alcoholics Anonymous (`site.aa_name`, aa.org and its Wikidata entry)
-  and that it serves in English and Spanish.
+  and that it serves in English and Spanish. It is the same node on every page, also where an Event names the Area as
+  its organizer: type NGO, the English `site.name` as its name, and the Spanish name and `site.alt_names` (both
+  languages) as alternate names; the pages' visible text stays in their own language.
 - Breadcrumbs: a page's trail (`crumbs` for `layouts/page.njk`; the event, district, committee and Forum pages set
   their own `crumbs` list and draw it from that) is also given to search engines as a BreadcrumbList by `breadcrumbLd`
   in `macros/ui.njk`: Home plus the page at least, so a page right under Home ("Home › Districts") gets one too; the
@@ -881,7 +897,8 @@ Conventions:
 - District pages also describe the district as an Organization (`dxOrgLd` in `src/_lib/plugins/districts.js`): its
   name in both languages, page, role e-mail, own website and founding year from `data/districts.csv`, as part of the
   Area. Its `@id` (`/districts/<slug>/#organization`, the same in both languages) is also on the Event organizer the
-  calendar writes for a district's event, so search engines join the two. No address, map position or area served.
+  calendar writes for a district's event, and after the Area on an Area meeting the district hosts (an ASC or
+  Assembly "Hosted by District 10"), so search engines join the two. No address, map position or area served.
 
 ### The guide for AI assistants (`/llms.txt`)
 

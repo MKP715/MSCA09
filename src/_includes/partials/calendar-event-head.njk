@@ -2,6 +2,20 @@
     date, when it has a place with a street or city (calJsonLd in _lib/plugins/calendar.js: none for repeating,
     online-only or place-to-be-announced entries); held flyers never appear (data/flyer-holds.csv). -#}
 {%- if entry and entry.item -%}
+{#- The hero flyer (the page's largest picture, src/pages/event.njk: the flyer in the page's language first) is asked for
+    while the <head> is read, not after the header's markup: a connection to Drive's picture server, and two responsive
+    preloads that are the hero <picture> exactly (phones: its <source>, 480/800; wider screens: its <img>,
+    480/800/1200; the same sizes), so the browser picks the same file for both and never downloads it twice.
+    scripts/check-site.mjs stops the deploy if a preload ever differs from the picture: change both together. No href,
+    so a browser that cannot read imagesrcset skips the preload rather than fetching a file it may not use. -#}
+{%- set heroFlyers = (entry.item | calLoc("flyers", lang)) or entry.item.flyers or [] -%}
+{%- if heroFlyers.length %}
+{%- set hf = heroFlyers[0].id %}
+{%- set heroSizes = "(min-width: 1536px) 28rem, (min-width: 1280px) 25rem, (min-width: 1024px) 22rem, min(90vw, 24rem)" %}
+  <link rel="preconnect" href="https://lh3.googleusercontent.com">
+  <link rel="preload" as="image" media="(max-width: 767px)" imagesrcset="{{ hf | driveImg(480) }} 480w, {{ hf | driveImg(800) }} 800w" imagesizes="{{ heroSizes }}" fetchpriority="high">
+  <link rel="preload" as="image" media="not all and (max-width: 767px)" imagesrcset="{{ hf | driveImg(480) }} 480w, {{ hf | driveImg(800) }} 800w, {{ hf | driveImg(1200) }} 1200w" imagesizes="{{ heroSizes }}" fetchpriority="high">
+{%- endif %}
 {%- set ld = entry.item | calJsonLd(lang, entry.item | calMetaDescription(lang)) -%}
 {%- if ld.length %}
   <script type="application/ld+json">{{ (ld[0] if ld.length == 1 else ld) | json | safe }}</script>
