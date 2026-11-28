@@ -4,7 +4,8 @@
   README "The app" explains the whole thing.
 
   What it does, by kind of request (anything not listed goes to the network untouched):
-    pages            network first, always revalidated, so a visitor online sees the newest page at every click; a copy
+    pages            network first, always revalidated, so a visitor online sees the newest page at every click (the
+                     request starts before the worker is up: navigation preload); a copy
                      of each page opened is kept (80 pages, 30 days from its last download) and shown offline; on a
                      very slow connection a copy downloaded within the hour stands in after 4 s; a page never opened
                      shows /offline/ (/es/offline/). Saving a copy never decides what the visitor sees
@@ -38,6 +39,12 @@ const { core, routing, strategies, precaching, expiration } = workbox;
 core.setCacheNameDetails({ prefix: "msca", suffix: "v1", precache: "precache", runtime: "runtime" });
 self.addEventListener("install", () => self.skipWaiting());
 core.clientsClaim();
+// navigation preload: a page's request starts at once, while this worker is still starting up (50–500 ms on phones),
+// and page() below takes its answer. Browsers without it ask for the page from page() as before.
+self.addEventListener("activate", (event) => {
+  const preload = self.registration.navigationPreload;
+  if (preload) event.waitUntil(preload.enable().catch(() => {}));
+});
 
 const PAGES = "msca-pages-v1";
 const ASSETS = "msca-assets-v1";
@@ -139,10 +146,16 @@ async function page({ event, request, url }) {
     kept = (await cache.match(key)) || (!url.pathname.endsWith("/") && (await cache.match(key + "/"))) || null;
   } catch {} // storage out of order: the network alone
   // always asked of the server (no-cache: a 304 when unchanged); redirects stay with the browser (manual). The page goes
-  // to the browser as soon as it starts arriving; the copy is saved alongside and never holds it up or fails it
-  const network = fetch(
-    new Request(request, { cache: "no-cache", referrer: request.referrer, referrerPolicy: request.referrerPolicy }),
-  ).then((response) => {
+  // to the browser as soon as it starts arriving; the copy is saved alongside and never holds it up or fails it.
+  // Navigation preload (activate, below): the browser has already asked for the page while this worker was starting
+  // up, and that answer is used — unless the browser took it from its own cache (GitHub lets it keep a page for 10
+  // minutes): such an answer is the copy saved here last time, with the same Date, and the page is asked again as above
+  const asked = () => fetch(new Request(request, { cache: "no-cache", referrer: request.referrer, referrerPolicy: request.referrerPolicy }));
+  const preloaded = Promise.resolve(event && event.preloadResponse).catch(() => undefined);
+  const network = preloaded.then((pre) => {
+    const date = pre && pre.headers.get("date");
+    return pre && !(kept && date && date === kept.headers.get("date")) ? pre : asked();
+  }).then((response) => {
     if (cache && response.status === 200 && response.type === "basic" && /text\/html/i.test(response.headers.get("content-type") || "")) {
       const copy = response.clone();
       event.waitUntil(
