@@ -114,7 +114,9 @@ export function iconSprite(content, outputPath) {
   const body = /<body\b[^>]*>/i.exec(content);
   if (!String(outputPath || "").endsWith(".html") || !body) return standalone();
   const ids = new Set();
-  for (const m of content.matchAll(USE_REF)) if (iconCache.get(m[1])) ids.add(m[1]);
+  const unknown = new Set(); // only a reference written by hand: iconUse always names a drawing it has read
+  for (const m of content.matchAll(USE_REF)) (iconCache.get(m[1]) ? ids : unknown).add(m[1]);
+  if (unknown.size) console.warn(`[icon] ${outputPath}: no drawing for ${[...unknown].map((id) => `#${SPRITE}${id}`).join(", ")}`);
   if (!ids.size) return content;
   const symbols = [...ids].sort().map((id) => `<symbol id="${SPRITE}${id}" viewBox="0 0 24 24">${iconCache.get(id).inner}</symbol>`);
   const at = body.index + body[0].length;
