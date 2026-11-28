@@ -232,7 +232,7 @@ jsText: ["districts.finder.none"]
         {{ districtCard({ d: d, lang: L, series: calendar | dxSeries(d), index: loop.index0 }) }}
         {%- endfor %}
       </div>
-      <p x-cloak x-show="count === 0" class="mt-8 rounded-3xl bg-ink-50 p-8 text-center text-ink-600">{{ "ui.no_results" | t(L) }}</p>
+      <p x-cloak x-show="count === 0" class="mt-8 rounded-3xl bg-ink-50 p-8 text-center text-ink-600" x-text="MSCA.tr('ui.no_results')"></p>
     </div>
 
     {#- phones and tablets: the map (loads when it is first shown) -#}

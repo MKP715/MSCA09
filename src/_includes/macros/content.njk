@@ -256,7 +256,7 @@
   {#- named after the thing it copies ("Copy Zelle e-mail"), so two Copy buttons are told apart; app.js announces "Copied!" -#}
   <button type="button" @click="copy()" class="btn btn-white btn-sm min-h-11 shrink-0" aria-label="{{ 'ui.copy_x' | t(o.lang, { what: o.label }) }}">
     <span x-show="!copied" class="inline-flex items-center gap-1.5" aria-hidden="true">{% icon "copy", "size-3.5" %}{{ "ui.copy" | t(o.lang) }}</span>
-    <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-1.5 text-sage-700" aria-hidden="true">{% icon "check", "size-3.5" %}{{ "ui.copied" | t(o.lang) }}</span>
+    <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-1.5 text-sage-700" aria-hidden="true">{% icon "check", "size-3.5" %}<span x-text="MSCA.tr('ui.copied')"></span></span>
   </button>
 </div>
 {%- endif %}

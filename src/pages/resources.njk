@@ -102,7 +102,7 @@ scripts: ["/assets/js/content.js"]
         {%- endfor %}
 
         <div x-cloak x-show="count === 0" class="rounded-3xl bg-white p-10 text-center shadow-soft ring-1 ring-ink-900/5">
-          <p class="font-display text-lg font-bold text-ink-900">{{ "ui.no_results" | t(L) }}</p>
+          <p class="font-display text-lg font-bold text-ink-900" x-text="MSCA.tr('ui.no_results')"></p>
           <button type="button" class="btn btn-ghost mt-4" @click="q = ''">{{ "ui.clear" | t(L) }}</button>
         </div>
       </div>

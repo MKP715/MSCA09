@@ -68,7 +68,7 @@
     <span class="min-w-0 flex-1 truncate font-mono text-xs text-ink-500">{{ C.icsUrl }}</span>
     <button type="button" @click="copy()" class="btn btn-white btn-sm shrink-0" aria-label="{{ 'ui.copy_x' | t(L, { what: 'calendar.subscribe.address' | t(L) }) }}">
       <span x-show="!copied" class="inline-flex items-center gap-1.5">{% icon "copy", "size-3.5" %}{{ "calendar.subscribe.copy" | t(L) }}</span>
-      <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-1.5 text-sage-700">{% icon "check", "size-3.5" %}{{ "ui.copied" | t(L) }}</span>
+      <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-1.5 text-sage-700">{% icon "check", "size-3.5" %}<span x-text="MSCA.tr('ui.copied')"></span></span>
     </button>
   </div>
 </section>

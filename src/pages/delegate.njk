@@ -227,7 +227,7 @@ scripts: ["/assets/js/service.js"]
         </div>
         <div x-cloak x-show="count === 0" class="card mt-4 flex flex-col items-center gap-3 p-10 text-center">
           <span class="icon-tile-soft size-12" style="{{ 'iris' | accent }}">{% icon "search-x", "size-6" %}</span>
-          <p class="font-semibold text-ink-800">{{ "ui.no_results" | t(L) }}</p>
+          <p class="font-semibold text-ink-800" x-text="MSCA.tr('ui.no_results')"></p>
           <button type="button" class="btn btn-ghost btn-sm" @click="clear()">{{ "ui.clear" | t(L) }}</button>
         </div>
       </div>

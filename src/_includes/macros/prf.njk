@@ -135,7 +135,7 @@
     <p class="prf-form__how">{% icon "shield-check", "size-4 shrink-0 mt-0.5 text-sage-700" %}<span>{{ "prf.form.how" | t(L, { email: P.set.email }) }}</span></p>
     <div class="flex flex-wrap gap-2">
       <button type="submit" class="btn btn-ocean">{% icon "send", "size-4" %}{{ "prf.form.send" | t(L) }}</button>
-      <button type="button" class="btn btn-white" @click="copy($el)">{% icon "copy", "size-4" %}<span x-show="!copied">{{ "prf.form.copy" | t(L) }}</span><span x-cloak x-show="copied" class="copy-done">{{ "ui.copied" | t(L) }}</span></button>
+      <button type="button" class="btn btn-white" @click="copy($el)">{% icon "copy", "size-4" %}<span x-show="!copied">{{ "prf.form.copy" | t(L) }}</span><span x-cloak x-show="copied" class="copy-done"><span x-text="MSCA.tr('ui.copied')"></span></span></button>
     </div>
     <p x-cloak x-show="sent" class="prf-form__sent pop-in" role="status">{% icon "mail-check", "size-4 shrink-0 mt-0.5" %}<span>{{ "prf.form.sent" | t(L, { email: P.set.email }) }}</span></p>
     <p x-cloak x-show="missing.length" class="prf-field__err" role="alert">{{ "prf.form.missing" | t(L) }}</p>

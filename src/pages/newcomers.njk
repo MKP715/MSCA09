@@ -9,6 +9,8 @@ accent: coral
 # someone may be looking for help here: no invitation to install the app (pwa.js)
 noAppBanner: true
 scripts: ["/assets/js/content.js"]
+# the city finder's and the office filter's notices: written in by the script when they are true, never sent as text
+jsText: ["newcomers.city_near", "newcomers.city_all", "newcomers.no_offices"]
 ---
 {%- from "macros/content.njk" import officeCard, faqList, resourceCard, quoteCard, pageNav, langTag with context -%}
 {%- from "macros/ui.njk" import shareButton, breadcrumbLd -%}
@@ -137,8 +139,8 @@ scripts: ["/assets/js/content.js"]
                   </p>
                 </template>
                 {#- the city's own districts have no phone office (in the chosen language): say whose offices are shown -#}
-                <p x-show="cityFallback === 'near'" class="mt-1">{{ "newcomers.city_near" | t(L) }}</p>
-                <p x-show="cityFallback === 'all'" class="mt-1">{{ "newcomers.city_all" | t(L) }}</p>
+                <p x-show="cityFallback === 'near'" class="mt-1" x-text="MSCA.tr('newcomers.city_near')"></p>
+                <p x-show="cityFallback === 'all'" class="mt-1" x-text="MSCA.tr('newcomers.city_all')"></p>
                 <template x-if="cityMatch && cityMatch.none">
                   <div>
                     <p x-show="!cityMatch.zip">{{ "newcomers.city_none" | t(L) }}</p>
@@ -206,7 +208,7 @@ scripts: ["/assets/js/content.js"]
           </summary>
         </details>
         {%- endif %}
-        <p x-cloak x-show="shown === 0" class="rounded-3xl bg-white p-6 text-center text-ink-600 shadow-soft">{{ "newcomers.no_offices" | t(L) }}</p>
+        <p x-cloak x-show="shown === 0" class="rounded-3xl bg-white p-6 text-center text-ink-600 shadow-soft" x-text="MSCA.tr('newcomers.no_offices')"></p>
         <p class="mt-6 flex items-start gap-2 text-sm leading-relaxed text-ink-500 xl:hidden">{% icon "info", "mt-0.5 size-4 shrink-0" %}{{ "newcomers.call_gap" | t(L) }}</p>
         {#- the offices' own events (banquets, picnics, conventions), gathered from their websites -#}
         <p class="mt-4"><a href="{{ '/calendar/central-offices/' | lurl(L) }}" class="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-coral-700 hover:underline">{% icon "calendar-heart", "size-4 shrink-0" %}{{ "newcomers.office_events" | t(L) }}{% icon "arrow-right", "size-4 shrink-0" %}</a></p>

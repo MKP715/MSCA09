@@ -79,14 +79,14 @@
                   <span class="min-w-0"><span class="block text-xs text-ink-500">{{ "calendar.meeting_id" | t(L) }}</span><span class="font-mono font-semibold text-ink-900" x-text="ss.online.id"></span></span>
                   <button type="button" class="btn btn-white btn-sm" @click="copy(ss.online.id, 'id')" aria-label="{{ 'calendar.copy_id' | t(L) }}">
                     <span x-show="copied !== 'id'" class="inline-flex items-center gap-1.5">{% icon "copy", "size-3.5" %}{{ "ui.copy" | t(L) }}</span>
-                    <span x-show="copied === 'id'" class="copy-done inline-flex items-center gap-1.5 text-sage-700">{% icon "check", "size-3.5" %}{{ "ui.copied" | t(L) }}</span>
+                    <span x-show="copied === 'id'" class="copy-done inline-flex items-center gap-1.5 text-sage-700">{% icon "check", "size-3.5" %}<span x-text="MSCA.tr('ui.copied')"></span></span>
                   </button>
                 </div>
                 <div class="flex items-center justify-between gap-3" x-show="ss.online.pc">
                   <span class="min-w-0"><span class="block text-xs text-ink-500">{{ "calendar.passcode" | t(L) }}</span><span class="font-mono font-semibold text-ink-900" x-text="ss.online.pc"></span></span>
                   <button type="button" class="btn btn-white btn-sm" @click="copy(ss.online.pc, 'pc')" aria-label="{{ 'calendar.copy_passcode' | t(L) }}">
                     <span x-show="copied !== 'pc'" class="inline-flex items-center gap-1.5">{% icon "copy", "size-3.5" %}{{ "ui.copy" | t(L) }}</span>
-                    <span x-show="copied === 'pc'" class="copy-done inline-flex items-center gap-1.5 text-sage-700">{% icon "check", "size-3.5" %}{{ "ui.copied" | t(L) }}</span>
+                    <span x-show="copied === 'pc'" class="copy-done inline-flex items-center gap-1.5 text-sage-700">{% icon "check", "size-3.5" %}<span x-text="MSCA.tr('ui.copied')"></span></span>
                   </button>
                 </div>
               </div>

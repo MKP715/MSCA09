@@ -339,7 +339,7 @@ scripts: ["/assets/js/committees.js"]
 
     <div x-cloak x-show="shown === 0" class="card flex flex-col items-center gap-3 p-10 text-center" style="{{ 'lilac' | accent }}">
       <span class="icon-tile-soft size-14">{% icon "search-x", "size-7" %}</span>
-      <p class="font-display text-lg font-bold text-ink-900">{{ "ui.no_results" | t(L) }}</p>
+      <p class="font-display text-lg font-bold text-ink-900" x-text="MSCA.tr('ui.no_results')"></p>
       <button type="button" class="btn btn-ghost" @click="reset()">{{ "ui.clear" | t(L) }}</button>
     </div>
   </div>

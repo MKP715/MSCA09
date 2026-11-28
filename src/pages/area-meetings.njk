@@ -232,7 +232,7 @@ scripts: ["/assets/js/service.js"]
     {#- the chips leave nothing: say so, with a way back (announced to screen readers) -#}
     <div aria-live="polite">
       <div x-cloak x-show="none()" class="card flex flex-col items-center gap-3 p-10 text-center">
-        <p class="font-semibold text-ink-800">{{ "ui.no_results" | t(L) }}</p>
+        <p class="font-semibold text-ink-800" x-text="MSCA.tr('ui.no_results')"></p>
         <button type="button" class="btn btn-ghost btn-sm" @click="group = 'all'; when = 'all'; $nextTick(() => $root.querySelector('[role=group] button').focus())">{{ "ui.clear" | t(L) }}</button>
       </div>
     </div>

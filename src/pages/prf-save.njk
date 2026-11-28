@@ -103,7 +103,7 @@ scripts: ["/assets/js/prf.js"]
           <pre class="prf-announce">{{ msg }}</pre>
           <button type="button" class="btn btn-white btn-sm mt-3" @click="copy()">
             <span x-show="!copied" class="inline-flex items-center gap-1.5">{% icon "copy", "size-4" %}{{ "prf.save.copy" | t(L) }}</span>
-            <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-1.5 text-sage-700">{% icon "check", "size-4" %}{{ "ui.copied" | t(L) }}</span>
+            <span x-cloak x-show="copied" class="copy-done inline-flex items-center gap-1.5 text-sage-700">{% icon "check", "size-4" %}<span x-text="MSCA.tr('ui.copied')"></span></span>
           </button>
         </div>
         {%- endfor %}
