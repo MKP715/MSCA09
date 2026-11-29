@@ -21,7 +21,7 @@ The site is live at **[msca09aa.org](https://msca09aa.org/)** (switched over fro
 | Technology Chair | 7 | 2.4 Test every role mailbox · the new app on a real iPhone and Android phone (section 19) |
 | Webmaster | 14 | 2.9 Owner's private clean-up checklist |
 | Committee chairs | 33 | Archives: confirm the collections now on the site · YPAA: Marissa S. or M.? |
-| Districts (DCMCs / MCDs) | 40 | **District 17: your website sends visitors to other sites** · Your six district seats — five officers and the GSR School Chair (table) · Districts 10 & 15: Dec 13 ASC room and flyer |
+| Districts (DCMCs / MCDs) | 40 | **District 17: your website sends visitors to other sites** · Your six district seats — five officers and the GSR School Chair (table) · Districts 10 & 15: Dec 13 ASC room |
 | Calendar keeper | 1 + the items left in sections 4, 12 and 18 | Apr 11, 2027 Pre-Conference clashes with the 77th Conference (section 12) |
 | Everyone with an old-site login | 1 | 2.2 Stop editing the old site |
 
@@ -337,7 +337,7 @@ Your item is **2.7** (Zoom meeting). Note: your Nov 21 Heritage Day overlaps the
 #### District 10 — DCMC
 
 - [ ] **[Before switch-over] Supply** venue name, address and ZIP of the Fullerton meeting, and confirm it is hybrid — the page shows only "Fullerton". *Where:* `/districts/d10/`.
-- [ ] **[Soon] Supply** with District 15 (co-hosts) the room and flyer (role contacts only) for the **Dec 13, 2026 ASC**. The venue is done (Nov 25: Hunt Branch Library, 201 S. Basque Ave, Fullerton — section 28) and the calendar shows it as hybrid with the Area Zoom; say if the Zoom plan is different. *Where:* `/service/area-meetings/`, the calendar.
+- [ ] **[Soon] Supply** with District 15 (co-hosts) the room (role contacts only) for the **Dec 13, 2026 ASC**. The venue is done (Nov 25: Hunt Branch Library, 201 S. Basque Ave, Fullerton — section 28) and so are the flyers (Nov 29: English and Spanish, with the Area Zoom — section 29). *Where:* `/service/area-meetings/`, the calendar.
 
 #### District 12 — DCMC
 
@@ -397,7 +397,7 @@ Most of this section was done on October 13, 2026 (see section 12). **Done** row
 | Date / entry | Done | Still |
 |---|---|---|
 | Oct 11 ASC, Oct 10 Heritage Day | See 1.3 | — |
-| Dec 13, 2026 ASC 2 | Oct 13: Hybrid with the Area Zoom; 9:00 AM–3:00 PM with `Registration: 8:00 AM`; `Título: Comité de Servicio de Área (CSA 2)`; Nov 25: **Location** → Hunt Branch Library, 201 S. Basque Ave, Fullerton, CA 92833 (section 28) | The room (as a Note/Nota) and the flyer, when Districts 10 & 15 send them |
+| Dec 13, 2026 ASC 2 | Oct 13: Hybrid with the Area Zoom; 9:00 AM–3:00 PM with `Registration: 8:00 AM`; `Título: Comité de Servicio de Área (CSA 2)`; Nov 25: **Location** → Hunt Branch Library, 201 S. Basque Ave, Fullerton, CA 92833 (section 28); Nov 29: `IMG: Flyer (English)` + `IMG: Flyer (Spanish)` (section 29) | The room (as a Note/Nota), when Districts 10 & 15 send it |
 | "MSCA09 Area Meeting" 2027 series | Oct 13: replaced by one entry per 2027 meeting (section 10) | **Apr 11, 2027 Pre-Conference** is the opening day of the 77th Conference in New York (Apr 11–17), so the Delegate cannot attend — see section 12 |
 | Past 2026 Area meetings | Oct 13: Aug 9 → Hybrid + Zoom; Aug 9, Sep 13, May 17 → 9:00 start + `Registration: 8:00 AM`; Mar 8 → Long Beach City College; Apr 12 → "Area 09 Pre-Conference" / `Título: Pre-Conferencia del Área 09`; accented `Título:` lines | Jan 11 → venue name before the street address (District 2 host confirms) |
 | Jun 8 and Dec 14, 2025 | Oct 13: both are online ASCs (`MSCA09\|Area Committee\|Virtual`); Dec 14 title no longer holds the times | — |
@@ -1168,8 +1168,16 @@ The Area Google Calendar was checked against every district, intergroup and cent
   Changed in the Google Calendar, no notifications sent.
 
 **Still to do**
-- [ ] **Districts 10 & 15 DCMCs:** send the room and the flyer (role contacts only), and say if the Zoom plan differs
-  from the Area Zoom.
+- [ ] **Districts 10 & 15 DCMCs:** send the room (role contacts only). The flyer came on November 29 and confirms the
+  Area Zoom (section 29).
+
+## 29. Done on November 29, 2026 — December 13 ASC flyers
+
+- **Area Service Committee (ASC 2), Sunday, December 13, 2026:** the English and Spanish flyers are now on the event
+  page (both, with the English one first on English pages and the Spanish one first on Spanish pages), on the Event flyers page
+  (`/calendar/flyers/`) and in link previews. They match the calendar: Hunt Branch Library, 201 S. Basque Ave,
+  Fullerton, 9:00 AM–3:00 PM, registration 8:00 AM, hybrid with the Area Zoom (896 6166 6203, passcode Panel76).
+  Changed in the Google Calendar, no notifications sent. Still open: the room (section 28).
 
 ## How to send information to the webmaster
 
