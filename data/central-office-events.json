@@ -1,234 +1,6 @@
 {
  "events": [
   {
-   "address": "5325 Pacific Coast Hwy",
-   "allDay": false,
-   "also": [],
-   "cats": [
-    "aniversario"
-   ],
-   "city": "Long Beach",
-   "cost": "",
-   "end": "2026-11-28T21:00:00-08:00",
-   "endDate": "",
-   "flags": [],
-   "flyers": [
-    {
-     "h": 1071,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "1ecaa10b0312ce5cc0c091eb5dd748333469b0b5bd3f07aa253dbbc0a6545917",
-     "sizes": [
-      [
-       189,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-1-189x300.jpg"
-      ],
-      [
-       645,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-1-645x1024.jpg"
-      ]
-     ],
-     "url": "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-1.jpg",
-     "w": 675
-    },
-    {
-     "h": 1061,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "62aefd9d6a35b728bb8777261b545bccc6969333a60bab39f43a37ec3732606c",
-     "sizes": [
-      [
-       186,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-2-186x300.jpg"
-      ],
-      [
-       634,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-2-634x1024.jpg"
-      ]
-     ],
-     "url": "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-2.jpg",
-     "w": 657
-    },
-    {
-     "h": 1066,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "7d1b47c9eb91cb99dc68a186793f94b7c4188deba1bde4a51b3f7d28d10931cd",
-     "sizes": [
-      [
-       187,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-3-187x300.jpg"
-      ],
-      [
-       639,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-3-639x1024.jpg"
-      ]
-     ],
-     "url": "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-3.jpg",
-     "w": 665
-    },
-    {
-     "h": 1071,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "e63d354f48705bb1216cbc246f279a4061105aec481ca1b45ff8318cb3dbeb1b",
-     "sizes": [
-      [
-       188,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-4-188x300.jpg"
-      ],
-      [
-       641,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-4-641x1024.jpg"
-      ]
-     ],
-     "url": "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-4.jpg",
-     "w": 670
-    }
-   ],
-   "format": "In person",
-   "id": "co-sur-bahia-3373",
-   "lang": "Spanish",
-   "office": "sur-bahia",
-   "src": "https://aasurdelabahia.org/event/aniversario-21-grupo-catarsis/",
-   "srcHash": "03c026029491a9f22760119b1ce7d56b2b3f64b7",
-   "start": "2026-11-28T13:00:00-08:00",
-   "summary": "",
-   "title": "Aniversario #21 grupo Catarsis",
-   "title_es": "",
-   "type": "Social",
-   "venue": "Hotel Current",
-   "zip": "90804"
-  },
-  {
-   "address": "",
-   "allDay": false,
-   "also": [],
-   "cats": [
-    "special-meeting-or-event"
-   ],
-   "city": "",
-   "cost": "",
-   "end": "2026-11-28T18:00:00-08:00",
-   "endDate": "",
-   "flags": [],
-   "flyers": [
-    {
-     "h": 1844,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "7cb68204e1529b4b432261699b8a9dac20abcaac845f1d9006f5ecf16b52bfb9",
-     "sizes": [
-      [
-       200,
-       "https://www.oc-aa.org/wp-content/uploads/2026/11/2026-11-28-msca09-service-committees-1-200x300.jpg"
-      ],
-      [
-       682,
-       "https://www.oc-aa.org/wp-content/uploads/2026/11/2026-11-28-msca09-service-committees-1-682x1024.jpg"
-      ],
-      [
-       768,
-       "https://www.oc-aa.org/wp-content/uploads/2026/11/2026-11-28-msca09-service-committees-1-768x1152.jpg"
-      ],
-      [
-       1024,
-       "https://www.oc-aa.org/wp-content/uploads/2026/11/2026-11-28-msca09-service-committees-1-1024x1536.jpg"
-      ]
-     ],
-     "url": "https://www.oc-aa.org/wp-content/uploads/2026/11/2026-11-28-msca09-service-committees-1.jpg",
-     "w": 1229
-    }
-   ],
-   "format": "In person",
-   "id": "co-oc-central-70407",
-   "lang": "English",
-   "office": "oc-central",
-   "src": "https://www.oc-aa.org/event/area-09-service-committees-zoom/",
-   "srcHash": "6c8f0e6426e48bbccc7dd340abd8fbfe2f8511c5",
-   "start": "2026-11-28T16:00:00-08:00",
-   "summary": "",
-   "title": "Area 09 Service Committees Zoom",
-   "title_es": "",
-   "type": "Event",
-   "venue": "Via Zoom",
-   "zip": ""
-  },
-  {
-   "address": "13000 San Antonio Dr.",
-   "allDay": false,
-   "also": [],
-   "cats": [],
-   "city": "Norwalk",
-   "cost": "",
-   "end": "2026-11-28T21:00:00-08:00",
-   "endDate": "",
-   "flags": [],
-   "flyers": [
-    {
-     "h": 1650,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "7ef349320c01b04026c92aa95b85fb28e4c8a3545ad5c53d3eed26bf28dd9133",
-     "sizes": [
-      [
-       232,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Despertar-Espiritual-11-232x300.jpg"
-      ],
-      [
-       768,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Despertar-Espiritual-11-768x994.jpg"
-      ],
-      [
-       791,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Despertar-Espiritual-11-791x1024.jpg"
-      ],
-      [
-       1187,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Despertar-Espiritual-11-1187x1536.jpg"
-      ]
-     ],
-     "url": "https://aasurdelabahia.org/wp-content/uploads/2026/11/Despertar-Espiritual-11.jpg",
-     "w": 1275
-    },
-    {
-     "h": 1054,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "c80ba7a529300e64ba519c9cddc6b02eb3a3ac6887d69f1347d3357562e8ea08",
-     "sizes": [
-      [
-       276,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Despertar-Espiritual-2-276x300.jpg"
-      ],
-      [
-       768,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Despertar-Espiritual-2-768x834.jpg"
-      ],
-      [
-       943,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Despertar-Espiritual-2-943x1024.jpg"
-      ]
-     ],
-     "url": "https://aasurdelabahia.org/wp-content/uploads/2026/11/Despertar-Espiritual-2.jpg",
-     "w": 971
-    }
-   ],
-   "format": "In person",
-   "id": "co-sur-bahia-3323",
-   "lang": "Spanish",
-   "office": "sur-bahia",
-   "src": "https://aasurdelabahia.org/event/juntas-de-unidad-grupo-despertar-espiritual-10/",
-   "srcHash": "0e5e73b008d50eb52e06aa3c9a6aa9a63db1094d",
-   "start": "2026-11-28T19:00:00-08:00",
-   "summary": "",
-   "title": "Juntas de Unidad Grupo Despertar Espiritual",
-   "title_es": "",
-   "type": "Event",
-   "venue": "Despertar Espiritual",
-   "zip": "90650"
-  },
-  {
    "address": "4311 Olanda St.",
    "allDay": false,
    "also": [],
@@ -1538,7 +1310,7 @@
    "sources": {},
    "status": "empty",
    "unparsed": 0,
-   "watchModified": "2026-11-25T11:00:10"
+   "watchModified": "2026-11-27T11:54:28"
   },
   "nocco": {
    "adapter": "aanoc",
@@ -1589,12 +1361,11 @@
   },
   "oc-central": {
    "adapter": "tribe",
-   "count": 5,
+   "count": 4,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
     "https://www.oc-aa.org/wp-content/uploads/2026/09/ACYPAA54_Flyer.png": "4aa1477cba04cc9fddcbf1367f9eb8c00c8c8310764ebc0b930afb5b49d40a2c 1429 2000 image/png",
-    "https://www.oc-aa.org/wp-content/uploads/2026/11/2026-11-28-msca09-service-committees-1.jpg": "7cb68204e1529b4b432261699b8a9dac20abcaac845f1d9006f5ecf16b52bfb9 1229 1844 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/11/International-Holiday-Potluck-District-7-2026.jpg": "b72326899add35679c798cb7abc189cf7c9badbfc794682df7dd3a8d96d176fa 320 480 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/11/OCAA-Convention-2027.jpg": "bfbd0aefef481195f6b20869ea1aa81b3ad74418a2b42b5b93b71a14d0568121 1600 2067 image/jpeg"
    },
@@ -1602,7 +1373,6 @@
    "pageModified": "",
    "sources": {
     "co-oc-central-70285": "2027-04-18 0aaacb4561f5e25961b2babc2708b6ab2d07fa47",
-    "co-oc-central-70407": "2026-11-28 6c8f0e6426e48bbccc7dd340abd8fbfe2f8511c5",
     "co-oc-central-70410": "2026-12-14 ac490178c5979494ce19739cbab3547b65619b40",
     "co-oc-central-70413": "2027-03-28 a6997d69a53c1956daafef67fc4172d9c8a39bd2"
    },
@@ -1664,7 +1434,7 @@
   },
   "sur-bahia": {
    "adapter": "tribe",
-   "count": 6,
+   "count": 4,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
@@ -1672,12 +1442,6 @@
     "https://aasurdelabahia.org/wp-content/uploads/2026/11/Camino-de-Luz-3.jpg": "c8401c0377ba17ab42f61cd672082b34ea49dda9833093d3d7f0bfa17b029833 706 1071 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/11/Camino-de-Luz-4.jpg": "d98fbcf41379260e953f56d5f4c5e8dd5ff2d59d8fb081ea776c9034e948d58c 701 1100 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/11/Caminode-Luz-2.jpg": "1b4d9348944cd522d376f010dfebf8416b5b0c5853c2eb7712a23f2c4f646e51 703 1095 image/jpeg",
-    "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-1.jpg": "1ecaa10b0312ce5cc0c091eb5dd748333469b0b5bd3f07aa253dbbc0a6545917 675 1071 image/jpeg",
-    "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-2.jpg": "62aefd9d6a35b728bb8777261b545bccc6969333a60bab39f43a37ec3732606c 657 1061 image/jpeg",
-    "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-3.jpg": "7d1b47c9eb91cb99dc68a186793f94b7c4188deba1bde4a51b3f7d28d10931cd 665 1066 image/jpeg",
-    "https://aasurdelabahia.org/wp-content/uploads/2026/11/Catarsis-4.jpg": "e63d354f48705bb1216cbc246f279a4061105aec481ca1b45ff8318cb3dbeb1b 670 1071 image/jpeg",
-    "https://aasurdelabahia.org/wp-content/uploads/2026/11/Despertar-Espiritual-11.jpg": "7ef349320c01b04026c92aa95b85fb28e4c8a3545ad5c53d3eed26bf28dd9133 1275 1650 image/jpeg",
-    "https://aasurdelabahia.org/wp-content/uploads/2026/11/Despertar-Espiritual-2.jpg": "c80ba7a529300e64ba519c9cddc6b02eb3a3ac6887d69f1347d3357562e8ea08 971 1054 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/11/El-Ultimo-Milagro-1.jpg": "2ef224d576dc396717526698aa30f0b1b284873571a3e4c1ec79c1f7ec759b77 507 798 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/11/El-Ultimo-Milagro-2.jpg": "425c1d14e8635779555c5b8e921b2d8e73cb053090eaa1f895e64842f34aebe1 513 791 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/11/El-Ultimo-Milagro-3.jpg": "889c5c95c7ab658f4596d2f862d7929e51ebf5dcfd70d6a6c1c495a7de3c9927 507 805 image/jpeg",
@@ -1690,10 +1454,8 @@
    "lastChange": "2026-11-28",
    "pageModified": "",
    "sources": {
-    "co-sur-bahia-3323": "2026-11-28 0e5e73b008d50eb52e06aa3c9a6aa9a63db1094d",
     "co-sur-bahia-3359": "2026-12-06 e4d9ad863810cab21973058b3885e1032835036a",
     "co-sur-bahia-3365": "2026-12-12 b69d1f7d8f71b41d95768a20572be1bbd903f076",
-    "co-sur-bahia-3373": "2026-11-28 03c026029491a9f22760119b1ce7d56b2b3f64b7",
     "co-sur-bahia-3379": "2026-11-29 b150737e7db3013ba71a8d68a16ce8a374339dca"
    },
    "status": "ok",
