@@ -1,102 +1,6 @@
 {
  "events": [
   {
-   "address": "4311 Olanda St.",
-   "allDay": false,
-   "also": [],
-   "cats": [
-    "aniversario"
-   ],
-   "city": "Lynwood",
-   "cost": "",
-   "end": "2026-11-29T22:00:00-08:00",
-   "endDate": "",
-   "flags": [],
-   "flyers": [
-    {
-     "h": 1035,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "2410f8c4144f1a36f9a6aaabe42e4b91dabb4a89418407f233aefe7fa2219764",
-     "sizes": [
-      [
-       194,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamosa-Creer-1-194x300.jpg"
-      ],
-      [
-       661,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamosa-Creer-1-661x1024.jpg"
-      ]
-     ],
-     "url": "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamosa-Creer-1.jpg",
-     "w": 668
-    },
-    {
-     "h": 1023,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "f53694587131c125d9f51313d7ec808f674eb605e0c35f7db90f3ca0f678a421",
-     "sizes": [
-      [
-       195,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamos-a-creer-2-195x300.jpg"
-      ]
-     ],
-     "url": "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamos-a-creer-2.jpg",
-     "w": 664
-    },
-    {
-     "h": 1067,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "4fb26e3971e9c4edf69260043555f50622156066ac4d9e080b1145e1f34fe121",
-     "sizes": [
-      [
-       185,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamos-a-creer-3-185x300.jpg"
-      ],
-      [
-       631,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamos-a-creer-3-631x1024.jpg"
-      ]
-     ],
-     "url": "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamos-a-creer-3.jpg",
-     "w": 657
-    },
-    {
-     "h": 1044,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "0189e929c00e31ce2cac41b93f6c1e68b8b578e87afff5f85d41b75854ac2974",
-     "sizes": [
-      [
-       186,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamos-a-creer-4-186x300.jpg"
-      ],
-      [
-       636,
-       "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamos-a-creer-4-636x1024.jpg"
-      ]
-     ],
-     "url": "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamos-a-creer-4.jpg",
-     "w": 648
-    }
-   ],
-   "format": "In person",
-   "id": "co-sur-bahia-3379",
-   "lang": "Spanish",
-   "office": "sur-bahia",
-   "src": "https://aasurdelabahia.org/event/aniversario-43-grupo-llegamos-a-creer/",
-   "srcHash": "b150737e7db3013ba71a8d68a16ce8a374339dca",
-   "start": "2026-11-29T13:00:00-08:00",
-   "summary": "",
-   "title": "Aniversario #43 grupo Llegamos a Creer",
-   "title_es": "",
-   "type": "Social",
-   "venue": "St. Philip Neri Church",
-   "zip": "90262"
-  },
-  {
    "address": "6652 Heil Ave",
    "allDay": false,
    "also": [],
@@ -1434,7 +1338,7 @@
   },
   "sur-bahia": {
    "adapter": "tribe",
-   "count": 4,
+   "count": 3,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
@@ -1445,18 +1349,13 @@
     "https://aasurdelabahia.org/wp-content/uploads/2026/11/El-Ultimo-Milagro-1.jpg": "2ef224d576dc396717526698aa30f0b1b284873571a3e4c1ec79c1f7ec759b77 507 798 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/11/El-Ultimo-Milagro-2.jpg": "425c1d14e8635779555c5b8e921b2d8e73cb053090eaa1f895e64842f34aebe1 513 791 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/11/El-Ultimo-Milagro-3.jpg": "889c5c95c7ab658f4596d2f862d7929e51ebf5dcfd70d6a6c1c495a7de3c9927 507 805 image/jpeg",
-    "https://aasurdelabahia.org/wp-content/uploads/2026/11/El-Ultimo-Milagro-4.jpg": "2d75904cba040cec27d832b4033791a9b34f4eed02a38e15eacff2aea67e8190 506 817 image/jpeg",
-    "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamos-a-creer-2.jpg": "f53694587131c125d9f51313d7ec808f674eb605e0c35f7db90f3ca0f678a421 664 1023 image/jpeg",
-    "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamos-a-creer-3.jpg": "4fb26e3971e9c4edf69260043555f50622156066ac4d9e080b1145e1f34fe121 657 1067 image/jpeg",
-    "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamos-a-creer-4.jpg": "0189e929c00e31ce2cac41b93f6c1e68b8b578e87afff5f85d41b75854ac2974 648 1044 image/jpeg",
-    "https://aasurdelabahia.org/wp-content/uploads/2026/11/Llegamosa-Creer-1.jpg": "2410f8c4144f1a36f9a6aaabe42e4b91dabb4a89418407f233aefe7fa2219764 668 1035 image/jpeg"
+    "https://aasurdelabahia.org/wp-content/uploads/2026/11/El-Ultimo-Milagro-4.jpg": "2d75904cba040cec27d832b4033791a9b34f4eed02a38e15eacff2aea67e8190 506 817 image/jpeg"
    },
    "lastChange": "2026-11-28",
    "pageModified": "",
    "sources": {
     "co-sur-bahia-3359": "2026-12-06 e4d9ad863810cab21973058b3885e1032835036a",
-    "co-sur-bahia-3365": "2026-12-12 b69d1f7d8f71b41d95768a20572be1bbd903f076",
-    "co-sur-bahia-3379": "2026-11-29 b150737e7db3013ba71a8d68a16ce8a374339dca"
+    "co-sur-bahia-3365": "2026-12-12 b69d1f7d8f71b41d95768a20572be1bbd903f076"
    },
    "status": "ok",
    "unparsed": 0,
