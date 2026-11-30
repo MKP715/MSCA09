@@ -264,7 +264,7 @@ Reply to webmaster@msca09aa.org with **first name + last initial and role mailbo
 
   | District | Not provided yet (send name + mailbox, or "vacant") | Listed without a service e-mail (send a role mailbox) |
   |---|---|---|
-  | 2 | Secretary | Alternate DCMC, Treasurer, Registrar |
+  | 2 | — | Alternate DCMC, Secretary, Treasurer, Registrar |
   | 5 | — | Alternate DCMC, Secretary, Registrar |
   | 7 | — | Alternate DCMC, Secretary, Treasurer, Registrar |
   | 8 | — | Alternate DCMC |
@@ -304,7 +304,7 @@ Reply to webmaster@msca09aa.org with **first name + last initial and role mailbo
 
 #### District 2 — DCMC
 
-- [ ] **[Soon] Confirm** your last initial (the old page differs), the Secretary, and the spellings Suzie C. / Susie H. / Suzie H. (are the last two one person?). *Where:* `/districts/d02/`.
+- [ ] **[Soon] Confirm** your last initial (the old page differs) and the spellings Suzie C. / Susie H. / Suzie H. (are the last two one person?). (Done Nov 30: the Secretary is Elizabeth S., and contributions go to the district c/o the Harbor Area Central Office — see section 30.) *Where:* `/districts/d02/`.
 
 #### District 4 — DCMC
 
@@ -1178,6 +1178,19 @@ The Area Google Calendar was checked against every district, intergroup and cent
   (`/calendar/flyers/`) and in link previews. They match the calendar: Hunt Branch Library, 201 S. Basque Ave,
   Fullerton, 9:00 AM–3:00 PM, registration 8:00 AM, hybrid with the Area Zoom (896 6166 6203, passcode Panel76).
   Changed in the Google Calendar, no notifications sent. Still open: the room (section 28).
+
+## 30. Done on November 30, 2026 — District 2 Secretary and contribution address
+
+- **District 2 page (`/districts/d02/`) and the Area panel page (`/about/panel/#districts`):** the Secretary is now
+  **Elizabeth S.** (the seat showed "Not provided yet"). Chris I. stays Treasurer.
+- **Where to mail District 2 contributions:** the contact box on the district page (*Mailing address*, which its
+  *Seventh Tradition* line points to) now shows **District 2, c/o Harbor Area Central Office, 3450 E Spring Street
+  #109, Long Beach, CA 90806**. The
+  P.O. Box shown before (P.O. Box 8343, Long Beach, CA 90808) was wrong.
+
+**Still to do**
+- [ ] **District 2 DCMC:** send the service e-mails of the Alternate DCMC, Secretary, Treasurer and Registrar, if the
+  district has role mailboxes for them (the page shows their names only — see the district seats table).
 
 ## How to send information to the webmaster
 
