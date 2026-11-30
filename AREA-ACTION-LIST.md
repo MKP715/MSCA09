@@ -264,7 +264,7 @@ Reply to webmaster@msca09aa.org with **first name + last initial and role mailbo
 
   | District | Not provided yet (send name + mailbox, or "vacant") | Listed without a service e-mail (send a role mailbox) |
   |---|---|---|
-  | 2 | — | Alternate DCMC, Secretary, Treasurer, Registrar |
+  | 2 | — | Alternate DCMC, Registrar |
   | 5 | — | Alternate DCMC, Secretary, Registrar |
   | 7 | — | Alternate DCMC, Secretary, Treasurer, Registrar |
   | 8 | — | Alternate DCMC |
@@ -1185,15 +1185,18 @@ The Area Google Calendar was checked against every district, intergroup and cent
 ## 30. Done on November 30, 2026 — District 2 Secretary and contribution address
 
 - **District 2 page (`/districts/d02/`) and the Area panel page (`/about/panel/#districts`):** the Secretary is now
-  **Elizabeth S.** (the seat showed "Not provided yet"). Chris I. stays Treasurer.
+  **Elizabeth S.** (the seat showed "Not provided yet"). Chris I. stays Treasurer. Both seats show the district's
+  e-mail **mscadistrict2area9aa@gmail.com** (added later the same day).
 - **Where to mail District 2 contributions:** the contact box on the district page (*Mailing address*, which its
   *Seventh Tradition* line points to) now shows **District 2, c/o Harbor Area Central Office, 3450 E Spring Street
   #109, Long Beach, CA 90806**. The
   P.O. Box shown before (P.O. Box 8343, Long Beach, CA 90808) was wrong.
 
 **Still to do**
-- [ ] **District 2 DCMC:** send the service e-mails of the Alternate DCMC, Secretary, Treasurer and Registrar, if the
-  district has role mailboxes for them (the page shows their names only — see the district seats table).
+- [ ] **District 2 DCMC:** send the service e-mails of the Alternate DCMC and the Registrar, if the district has role
+  mailboxes for them (the page shows their names only — see the district seats table).
+- [ ] **District 2 DCMC:** confirm that mscadistrict2area9aa@gmail.com (now shown for the Secretary and the Treasurer)
+  is a shared district mailbox that passes to the next servants.
 
 ## 31. Done on November 30, 2026 — 2028 Pacific Regional Forum pages
 
