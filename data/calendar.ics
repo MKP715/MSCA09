@@ -2102,23 +2102,25 @@ DTEND:20281203T200000Z
 UID:7elo8uvf3s8slgpq1k8sg7jqkc@google.com
 CREATED:20261013T125530Z
 DESCRIPTION:MSCA09|Forum|In person\nLanguage: English\nTítulo: Foro Regiona
- l del Pacífico 2028\nWeb: https://msca09aa.org/service/prf-2028/\nEmail: de
- legate@msca09aa.org\nIMG: Flyer (English) https://drive.google.com/file/d/1
- v87kkCV1hoNXciGf1jn_hFP4ipZFfjP-/view?usp=sharing\nIMG: Flyer (Spanish) htt
- ps://drive.google.com/file/d/11ObVmj0pt0sxKO9Be6-xnmm1-qSx51JR/view?usp=sha
- ring\nNote: Hosted by Mid-Southern California Area 09 (the Welcome Committe
- e). Opens Friday at 6:30 PM\, closes Sunday at noon. No registration fee: G
- .S.O. opens registration on aa.org about two months before the Forum. Volun
- teering\, travel and the Save the Date flyer are on the Forum pages.\nNota:
-  Con el Área 09 del Medio Sur de California como anfitriona (Comité de Bien
- venida). Empieza el viernes a las 6:30 p. m. y termina el domingo al mediod
- ía. Sin costo de inscripción: la OSG abre la inscripción en aa.org unos dos
-  meses antes del Foro. El voluntariado\, el viaje y el volante «Reserva la 
- fecha» están en las páginas del Foro.\n--\nPacific Regional Forum 2028\, De
- cember 1–3\, 2028\, Hilton Long Beach\, 701 W. Ocean Blvd.\, Long Beach\, C
- A 90831. Hosted by Mid-Southern California Area 09. Forum pages: https://ms
- ca09aa.org/service/prf-2028/
-LAST-MODIFIED:20261027T175037Z
+ l del Pacífico 2028\nWeb: https://msca09aa.org/service/prf-2028/\nEmail: Ar
+ ea09PRF2028@gmail.com\nIMG: Flyer (English) https://drive.google.com/file/d
+ /1v87kkCV1hoNXciGf1jn_hFP4ipZFfjP-/view?usp=sharing\nIMG: Flyer (Spanish) h
+ ttps://drive.google.com/file/d/11ObVmj0pt0sxKO9Be6-xnmm1-qSx51JR/view?usp=s
+ haring\nNote: Hosted by Mid-Southern California Area 09 (the Welcome Commit
+ tee). Opens Friday at 6:30 PM\, closes Sunday at noon. No registration fee:
+  G.S.O. opens registration on aa.org about two months before the Forum. Vol
+ unteering\, travel and the Save the Date flyer are on the Forum pages.\nNot
+ a: Con el Área 09 del Medio Sur de California como anfitriona (Comité de Bi
+ envenida). Empieza el viernes a las 6:30 p. m. y termina el domingo al medi
+ odía. Sin costo de inscripción: la OSG abre la inscripción en aa.org unos d
+ os meses antes del Foro. El voluntariado\, el viaje y el volante «Reserva l
+ a fecha» están en las páginas del Foro.\n--\nPacific Regional Forum 2028\, 
+ December 1–3\, 2028\, Hilton Long Beach\, 701 W. Ocean Blvd.\, Long Beach\,
+  CA 90831. Hosted by Mid-Southern California Area 09. Forum pages: https://
+ msca09aa.org/service/prf-2028/\nSource: Email line changed from delegate@ms
+ ca09aa.org to the host committee's Area09PRF2028@gmail.com on 2026-11-30 (o
+ wner).
+LAST-MODIFIED:20261130T195712Z
 LOCATION:Hilton Long Beach\, 701 W. Ocean Blvd.\, Long Beach\, CA 90831
 SEQUENCE:0
 STATUS:CONFIRMED
@@ -3381,6 +3383,32 @@ LOCATION:Laguna United Methodist Church\, 24442 Moulton Pkwy\, Laguna Woods
 SEQUENCE:0
 STATUS:CONFIRMED
 SUMMARY:Sponsorship Workshop
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270121T023000Z
+DTEND:20270121T033000Z
+UID:cr563v7u1r5u08im8ojj9l61ds@google.com
+CREATED:20261130T195707Z
+DESCRIPTION:MSCA09|Committee|Virtual\nTítulo: Reunión de planificación del 
+ Foro Regional del Pacífico 2028\nOrganizer: Area 09\nWeb: https://msca09aa.
+ org/service/prf-2028/contact/\nEmail: Area09PRF2028@gmail.com\nNote: The fi
+ rst planning meeting of the host (Welcome) committee for the 2028 Pacific R
+ egional Forum. Every member of Area 09 is welcome. Zoom details to be annou
+ nced: write to Area09PRF2028@gmail.com or sign up for updates on the Forum'
+ s Contact page.\nNota: La primera reunión de planificación del comité anfit
+ rión (de Bienvenida) del Foro Regional del Pacífico 2028. Todos los miembro
+ s del Área 09 son bienvenidos. Datos de Zoom por anunciar: escribe a Area09
+ PRF2028@gmail.com o inscríbete para recibir novedades en la página de Conta
+ cto del Foro.\n--\nFirst planning meeting of the 2028 Pacific Regional Foru
+ m host committee (the Forum is December 1–3\, 2028\, at the Hilton Long Bea
+ ch). Forum pages: https://msca09aa.org/service/prf-2028/\nSource: the host 
+ committee's list of website changes (Chair Alex W. and Co-Chair)\, sent by 
+ the owner 2026-11-30\; third Wednesday of January\, 6:30–7:30 PM\, on Zoom.
+LAST-MODIFIED:20261130T195707Z
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:2028 Pacific Regional Forum Planning Meeting
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT

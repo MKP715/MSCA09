@@ -143,11 +143,10 @@ prf.vol.title,Volunteer & service,Voluntariado y servicio,
 prf.vol.description,"Serve at the 2028 Pacific Regional Forum: ten host committee chair positions, weekend shifts, and how to sign up.","Sirve en el Foro Regional del Pacífico 2028: diez puestos de coordinador(a) del comité anfitrión, turnos del fin de semana y cómo inscribirte.",
 prf.vol.eyebrow,Get involved,Participa,
 prf.vol.lead,"Hosting a Regional Forum takes many hands. Whether you can chair a committee for two years or give two hours on Saturday, there is a place for you.","Recibir un Foro Regional requiere muchas manos. Ya sea que puedas coordinar un comité durante dos años o dar dos horas el sábado, hay un lugar para ti.",
-prf.vol.steps_title,How it works,Cómo funciona,
 prf.vol.cta,Sign up to volunteer,Inscríbete como voluntario(a),
 prf.vol.pos_eyebrow,Host (Welcome) committee,Comité anfitrión (de Bienvenida),
 prf.vol.pos_title,Open commitments,Compromisos abiertos,
-prf.vol.pos_lead,{n} chair positions. The Area confirms the chairs at the January 2027 Area Assembly.,{n} puestos de coordinador(a). El Área confirma a los coordinadores en la Asamblea del Área de enero de 2027.,{n} = the number of positions
+prf.vol.pos_lead,"{n} chair positions, before the Forum and on the Forum weekend.","{n} puestos de coordinador(a), antes del Foro y durante el fin de semana del Foro.",{n} = the number of positions
 prf.vol.filter,Show positions,Mostrar puestos,
 prf.vol.f_all,All,Todos,
 prf.vol.f_before,Before the Forum,Antes del Foro,
@@ -261,12 +260,14 @@ prf.contact.title,Contact & updates,Contacto y novedades,
 prf.contact.description,"Contact the 2028 Pacific Regional Forum host committee: get updates, ask a question, share an idea or ask for a presentation at your district or group.","Comunícate con el comité anfitrión del Foro Regional del Pacífico 2028: recibe novedades, haz preguntas, comparte ideas o pide una presentación para tu distrito o grupo.",
 prf.contact.eyebrow,Host committee,Comité anfitrión,
 prf.contact.lead,"Get Forum updates by e-mail, ask a question, share an idea, or invite the host committee to speak at your district or group.","Recibe novedades del Foro por correo, haz una pregunta, comparte una idea o invita al comité anfitrión a hablar en tu distrito o grupo.",
-prf.contact.chair,Forum chair,Coordinador(a) del Foro,
-prf.contact.chair_role,Delegate,Delegado(a),"Shown in large type on the contact card, under prf.contact.chair: a service role, never a person's name"
-prf.contact.email_note,"Until the host committee has its own address, messages go to the Area Delegate, who passes them on.","Hasta que el comité anfitrión tenga su propia dirección, los mensajes llegan a la delegada del Área, que los hace llegar.",Change or remove once data/prf/forum.csv email is the host committee's own address
+prf.contact.chair,Chair,Coordinador(a),
+prf.contact.chair_note,Panel 74 Past Delegate,Ex delegado(a) del Panel 74,"After the Chair's name (data/prf/forum.csv chair) on the contact card"
+prf.contact.cochair,Co-Chair,Cocoordinador(a),
+prf.contact.cochair_note,Past Alternate Delegate,Ex delegado(a) alterno(a),"After the Co-Chair's name (data/prf/forum.csv cochair) on the contact card"
+prf.contact.email_note,Please send all Forum communication to the host committee at this address.,Por favor envía toda comunicación sobre el Foro al comité anfitrión a esta dirección.,"The address is data/prf/forum.csv email"
 prf.contact.meet_title,Host committee meetings,Reuniones del comité anfitrión,
-prf.contact.meet_body,Planning meetings begin in January 2027. Every member of Area 09 is welcome.,Las reuniones de planificación empiezan en enero de 2027. Todos los miembros del Área 09 son bienvenidos.,
-prf.contact.meet_tba,Dates to be announced: sign up for updates below.,Fechas por anunciar: inscríbete abajo para recibir novedades.,
+prf.contact.meet_body,"The first planning meeting is on Wednesday, January 20, 2027, from 6:30 to 7:30 p.m. (Pacific), on Zoom. Every member of Area 09 is welcome.","La primera reunión de planificación es el miércoles 20 de enero de 2027, de 6:30 a 7:30 p. m. (hora del Pacífico), por Zoom. Todos los miembros del Área 09 son bienvenidos.","From the host committee, 2026-11-30 (the third Wednesday of January)"
+prf.contact.meet_tba,Zoom details to be announced: sign up for updates below.,Datos de Zoom por anunciar: inscríbete abajo para recibir novedades.,
 prf.contact.meet_calendar,Events page,Página de Eventos,
 prf.contact.present_title,Invite us to present,Invítanos a presentar,
 prf.contact.present_body,"Would your district, intergroup or area like a short presentation about the Forum? Use ""Ask a question"" and choose ""Presentation request"".","¿A tu distrito, intergrupo o área le gustaría una breve presentación sobre el Foro? Usa «Haz una pregunta» y elige «Solicitud de presentación».",

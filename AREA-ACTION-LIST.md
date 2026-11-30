@@ -133,7 +133,7 @@ Items in sections 1, 2, 5 and 6 are not repeated; each role starts with a pointe
 **Delegate**
 
 - [ ] **[Soon] Supply** missing Panel 76 Delegate reports: clean copies (first name + initial, role contacts only) of the Sept 2026 Assembly report and June 2026 ASC handout, the 2026 Area-meeting reports, and Oct 11 afterwards. *Where:* `/service/delegate/`.
-- [ ] **[Soon] Supply** for the 2028 Pacific Regional Forum: approved wording on Area 09 hosting, and the "PRF 2028 Welcome Chair" (first name + initial, role e-mail). Send the 2028 Forum dates and venue when they are set. Also the Dec 4–6, 2026 Forum registration and hotel links (section 4). *Where:* `/service/delegate/`, the home page.
+- [ ] **[Soon] Supply** for the 2028 Pacific Regional Forum: approved wording on Area 09 hosting. (Done Nov 30: the host committee Chair is Alex W., the Co-Chair Manya W., and the host committee's address is Area09PRF2028@gmail.com — section 31.) Also the Dec 4–6, 2026 Forum registration and hotel links (section 4). *Where:* `/service/delegate/`, the home page.
 - [ ] **[Soon] Do** for future report slides: put delegate@msca09aa.org on the contact slide instead of a phone number, and reuse only flyers that show role contacts (the posted Oct 11 slides had a phone number, the old recordings-page password and two personal phone numbers removed). Slide 7's link goes to the old site's 2025 (75th) materials page — the confidential Final Report must not be posted on the new site; link aa.org's public report page instead. *Where:* `/service/delegate/`.
 - [x] **No longer needed (Nov 10):** both dates have passed; the event page now says the hotel's group rate ended November 4, 2026. *Was:* **[Before Nov 4] Confirm** with G.S.O. (regionalforums@aa.org) the hotel cut-off for the Dec 4–6, 2026 Pacific Regional Forum. G.S.O.'s October flyers (English and Spanish, on the site since Oct 29) print "book by October 2, 2026"; the save-the-date and the site's event page say **November 4, 2026**, and the booking page still offered the group rate on Oct 29. If October 2 is a slip, ask G.S.O. for a corrected flyer. *Where:* [/events/2026-pacific-regional-forum-2026-12-04/](https://msca09aa.org/events/2026-pacific-regional-forum-2026-12-04/).
 - [ ] **[Soon] Confirm** that the 76th GSC quick reference guide (the Delegate's notes, MSCA 09) may stay public: page 1 is headed "Confidential Report". It is on `/documents/conference/` since Oct 29, at the owner's request; first names + initials only, no contacts. If it should not be public, send a copy without that line (the webmaster uploads it over the same Drive file) or ask the webmaster to hold it.
@@ -719,20 +719,22 @@ For each author, for the next or approved version. All eight files are posted as
   - G.S.O.'s one-page *History and purpose of Regional Forums* (rev. 2024) is in the library.
 
 **Still to decide or supply**
-- [ ] **Area Chair / Technology chair:** set up a host committee mailbox (for example prf2028@msca09aa.org). Until
-  then the Forum pages and their forms write to delegate@msca09aa.org; change `email` in `data/prf/forum.csv`.
+- [x] **Done Nov 30:** the host committee has its own mailbox, **Area09PRF2028@gmail.com**; the Forum pages and their
+  forms now write to it instead of delegate@msca09aa.org (section 31).
 - [ ] **PRF 2028 chair:** confirm the dates (Dec 1–3, 2028) and the hotel with G.S.O. (the hotel contract's room
   nights need checking against the Forum dates). Read the pages in both languages. When G.S.O. publishes them, fill in
-  the registration link, room rate, booking link and cut-off date in `data/prf/forum.csv`. After the January 2027
-  Assembly, mark the confirmed chairs `filled` in `data/prf/positions.csv`. Replace the tentative schedule when the
+  the registration link, room rate, booking link and cut-off date in `data/prf/forum.csv`. When Area 09 confirms
+  a chair, mark that position `filled` in `data/prf/positions.csv`. Replace the tentative schedule when the
   official program is out.
 - [ ] **PRF 2028 chair:** the bilingual slide deck still says "Confidential · Customized for Lorem Ipsum LLC" and shows
   a personal Gmail; re-export it without them before it is published. Until then the pages link the Area's 2024 bid.
 - [x] **Owner:** retire the old PRF site (mkp715.github.io/PRFAA), so there is one place to update. Done Oct 27, 2026:
   the old site is offline; /service/prf-2028/ is the only PRF 2028 page.
 - [ ] **Owner:** the Long Beach photo comes from the old site; confirm it may be used (where it came from).
-- [ ] **Delegate / PRF chair:** add the Forum weekend (Dec 1–3, 2028) and the host committee's planning meetings to the
-  Area calendar when ready; the Forum's Contact page points to the Events page for them.
+- [ ] **Delegate / PRF chair:** the Forum weekend (Dec 1–3, 2028) has been on the Area calendar since Oct 13, and the
+  first host committee planning meeting (Wednesday, January 20, 2027, 6:30–7:30 PM on Zoom) since Nov 30 (section 31).
+  Send its Zoom details, and later planning meetings as they are set; the Forum's Contact page points to the Events
+  page for them.
 - [ ] **PRF chair:** how will interpretation work in 2028 (headsets, or an app on the phone as in San Diego in 2026)?
   The FAQ says it will be confirmed with registration.
 
@@ -906,7 +908,8 @@ The Area Google Calendar was checked against every district, intergroup and cent
   for screen readers ("Flyer: …"), and phone-number links dial with +1.
 - **Bing:** each website update now tells Bing and other search engines which pages are new, changed or removed.
 - **PRF 2028 contact page:** the Forum chair card shows the role, **Delegate** (Delegado(a)), instead of a member's
-  name and past service.
+  name and past service. (Replaced Nov 30: the card now names the host committee's Chair and Co-Chair, first name +
+  last initial, as the host committee asked — section 31.)
 - **Google Calendar** (no e-mails sent): District 17's `Web:` line deleted; the 2025-04-13 Mock Conference links the
   Area's Drive copy of the Spanish motion; PRAASA 2027 links praasa.org.
 
@@ -1191,6 +1194,34 @@ The Area Google Calendar was checked against every district, intergroup and cent
 **Still to do**
 - [ ] **District 2 DCMC:** send the service e-mails of the Alternate DCMC, Secretary, Treasurer and Registrar, if the
   district has role mailboxes for them (the page shows their names only — see the district seats table).
+
+## 31. Done on November 30, 2026 — 2028 Pacific Regional Forum pages
+
+From the host committee's list of changes:
+- **Contact (`/service/prf-2028/contact/`):** the host committee card names the **Chair, Alex W.** (Panel 74 Past
+  Delegate) and the **Co-Chair, Manya W.** (Past Alternate Delegate), with the host committee's own address,
+  **Area09PRF2028@gmail.com**, and asks that all Forum communication go there. Every Forum page and form now uses that
+  address (the volunteer, updates, question and ride / room share forms, the "Questions about service?" line and the
+  printable Save the Date flyer) in place of delegate@msca09aa.org. So do the Forum's calendar entry
+  (`/events/2028-pacific-regional-forum-2028-12-01/`, changed in the Google Calendar, no notifications sent) and its
+  two Save the Date flyer pictures (English and Spanish), re-made from the Save the Date page and replaced in place in
+  Drive, so their links stay the same.
+- **Planning meetings:** the first planning meeting, **Wednesday, January 20, 2027, 6:30–7:30 PM (Pacific), on
+  Zoom**, is on the Contact page and, at the owner's request, on the Area calendar as "2028 Pacific Regional Forum
+  Planning Meeting" (added in the Google Calendar, no notifications sent), with the Zoom details to be announced.
+- **Co-Chair's name:** the host committee's list wrote "Manay W."; the site spells it **Manya W.**, as the Panel 74
+  Alternate Delegate is spelled everywhere else on the site.
+- **Overview, "The road to Long Beach":** the January 2027 step ("Area Assembly confirms chairs") is gone. The pages
+  no longer say the chairs are confirmed at the January 2027 Assembly (volunteer page, FAQ, the home-page notice, the
+  Delegate's corner).
+- **Volunteer (`/service/prf-2028/volunteer/`):** the five numbered steps (1–5) are gone; the *Sign up to volunteer*
+  button, the chair positions, the weekend shifts and the volunteer sign-up form stay.
+
+**Still to do**
+- [ ] **PRF 2028 Chair:** send the Zoom link, meeting ID and passcode for the January 20, 2027 planning meeting, its
+  language (English, or interpreted?), and whether the planning meetings repeat (for example every third Wednesday),
+  so the calendar entry can be completed or made a repeating series.
+- [ ] **PRF 2028 Co-Chair:** confirm the spelling Manya W. (the host committee's list had "Manay W.").
 
 ## How to send information to the webmaster
 

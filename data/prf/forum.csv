@@ -17,7 +17,9 @@ booking_cutoff,,"Last day for the group rate, as YYYY-MM-DD."
 registration_url,,"G.S.O.'s registration page on aa.org once it opens. While empty, the pages say registration is not open yet."
 registration_fee,0,"The registration fee in US dollars, as a number (0 = no fee), for search engines' event data only. The pages say ""No registration fee"" in data/text/prf.csv (prf.fact.cost_value): change both together."
 organizers,Area 09; General Service Board,"Who holds the Forum, for search engines' event data only: names from data/organizers.csv, separated by ; (the first leads). Area 09 hosts it; the General Service Board holds every Regional Forum and pays for its meeting rooms. Empty = Area 09."
-email,delegate@msca09aa.org,"Where the forms and questions go. Interim: the Delegate's role mailbox, until the Area sets up a host committee address (e.g. prf2028@msca09aa.org). Never a personal address."
+email,Area09PRF2028@gmail.com,"Where the forms and questions go: the host committee's own mailbox (all Forum communication goes here, per the Chair, 2026-11-30; was delegate@msca09aa.org). Never a personal address; it is listed in data/contact-allowlist.csv."
+chair,Alex W.,"Host committee Chair, first name + last initial only. Shown on the Contact page with prf.contact.chair_note (data/text/prf.csv). Empty = the card shows no names."
+cochair,Manya W.,"Host committee Co-Chair, first name + last initial only. Shown with prf.contact.cochair_note. The host committee's list (2026-11-30) wrote ""Manay W""; spelled as the Panel 74 Alternate Delegate is everywhere else on the site."
 forums_url,https://www.aa.org/regional-local-and-special-forums,"aa.org: Regional, Local & Special Forums."
 video_url,https://www.aa.org/regional-forum-video,aa.org: the Regional Forum video.
 sample_program_url,https://www.aa.org/sites/default/files/literature/regional-forum-sample-program-en.pdf,G.S.O.'s sample Forum program (PDF).

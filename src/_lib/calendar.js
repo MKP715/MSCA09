@@ -117,13 +117,16 @@ export const DEFAULT_COMMITTEES = {
   'inter-district-hispanic': { keywords: ['interdistrict', 'interdistrital', 'intradistrict'] },
 };
 
-/** Turn a committees.csv `calendar_match` cell into rules: "x@msca09aa.org; Archives; type:History; topic:Literature". */
+/** Turn a committees.csv `calendar_match` cell into rules: "x@msca09aa.org; Archives; type:History; topic:Literature;
+ *  related:regional forum". A plain keyword in the title of a Committee entry makes it the committee's own meeting;
+ *  a related: keyword only ever links the entry as related (e.g. the Delegate and "regional forum": the Forum host
+ *  committee's planning meetings are not the Delegate's own meetings). */
 export function committeeRulesFromCell(cell, email) {
-  const rules = { emails: [], keywords: [], types: [], topics: [] };
+  const rules = { emails: [], keywords: [], related: [], types: [], topics: [] };
   const parts = String(cell || '').split(/\s*;\s*/).map(s => s.trim()).filter(Boolean);
   for (const p of parts) {
-    const m = /^(type|topic|email|keyword)\s*:\s*(.+)$/i.exec(p);
-    if (m) { const k = m[1].toLowerCase(); (k === 'type' ? rules.types : k === 'topic' ? rules.topics : k === 'email' ? rules.emails : rules.keywords).push(m[2].trim()); }
+    const m = /^(type|topic|email|keyword|related)\s*:\s*(.+)$/i.exec(p);
+    if (m) { const k = m[1].toLowerCase(); (k === 'type' ? rules.types : k === 'topic' ? rules.topics : k === 'email' ? rules.emails : k === 'related' ? rules.related : rules.keywords).push(m[2].trim()); }
     else if (/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(p)) rules.emails.push(p.toLowerCase());
     else rules.keywords.push(p);
   }
@@ -1211,7 +1214,8 @@ function normaliseCommitteeRule(c) {
   const keywords = c.keywords || [];
   const matchers = keywords.map(keywordMatcher);
   if (c.match instanceof RegExp) matchers.push(s => c.match.test(s));
-  const r = { emails, types: c.types || [], topics: c.topics || [], matchers };
+  const relatedMatchers = (c.related || []).map(keywordMatcher);
+  const r = { emails, types: c.types || [], topics: c.topics || [], matchers, relatedMatchers };
   ruleCache.set(c, r);
   return r;
 }
@@ -1250,6 +1254,7 @@ function classify(e, ctx) {
     const c = normaliseCommitteeRule(c0);
     for (const em of e.emails) if (c.emails.includes(em.address)) cadd(slug, 'own', 'email');
     if (e.type !== 'District' && c.matchers.some(m => titles.some(t => m(t)))) cadd(slug, e.type === 'Committee' ? 'own' : 'related', 'summary');
+    if (e.type !== 'District' && c.relatedMatchers.some(m => titles.some(t => m(t)))) cadd(slug, 'related', 'summary');
     if (e.type && c.types.includes(e.type)) cadd(slug, 'type', 'type');
     for (const t of e.topics) if (c.topics.some(x => x.toLowerCase() === String(t).toLowerCase())) cadd(slug, 'topic', 'Topic');
   }

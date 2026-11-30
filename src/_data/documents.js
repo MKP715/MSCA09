@@ -530,7 +530,7 @@ function committeeGuesser() {
     add(slug, r.name_en);
     add(slug, r.name_es);
     if (/^(CEC|CPC|YPAA|H&I|GAP|PI)$/i.test(r.short_en || "")) add(slug, r.short_en);
-    for (const k of list(r.calendar_match)) if (!/@|type:/.test(k) && k.length >= 5) add(slug, k);
+    for (const k0 of list(r.calendar_match)) { const k = k0.replace(/^(?:related|keyword)\s*:\s*/i, ""); if (!/@|type:|topic:/.test(k) && k.length >= 5) add(slug, k); }
   }
   // Folder names used in the Area's Drive.
   add("treasurer-ap", "treasurer ap");

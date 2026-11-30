@@ -1,6 +1,6 @@
 id,sort,icon,status,phase,title_en,title_es,crew_en,crew_es,when_en,when_es,summary_en,summary_es,duties_en,duties_es,notes
 # The ten host (Welcome) committee chair positions on /service/prf-2028/volunteer/. id = short name (never change it). sort = order. icon = a Lucide icon name (lucide.dev/icons).,,,,,,,,,,,,,,,
-"# status = open | filled (set filled once the Area confirms a chair — the January 2027 Assembly). phase = before and/or during (the Forum weekend), separated by ;",,,,,,,,,,,,,,,
+"# status = open | filled (set filled once the Area confirms a chair). phase = before and/or during (the Forum weekend), separated by ;",,,,,,,,,,,,,,,
 "# duties_en / duties_es = one responsibility per line, each starting with ""- "".",,,,,,,,,,,,,,,
 registration,10,id-card,open,before; during,Registration Chair,Coordinador(a) de inscripción,Chair + 2–4 at the desk,Coordinador(a) + 2–4 en la mesa,Fri–Sun,Vie–Dom,Leads the registration desk and relief teams all weekend.,Dirige la mesa de inscripción y los equipos de relevo todo el fin de semana.,"- Staff the desk Fri 2–10 p.m., Sat 8:30 a.m.–10 p.m., Sun 8:30–10 a.m.
 - Arrive by noon Friday for name badge preparation; attend 1 p.m. training.
