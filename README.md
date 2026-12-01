@@ -318,24 +318,29 @@ such section. To put a meeting there:
   newcomers, home and districts pages, and `/llms.txt`) never says who holds a listed meeting, and the FAQ says only
   that *most* meetings are held by groups, so it stays true either way.
 
-For example, the Plain Language Big Book Study (Mondays, 7:00–8:00 PM, on Zoom, all of 2027):
+For example, the Plain Language Big Book Study (Mondays, 7:00–8:00 PM, on Zoom, January to June 2027, facilitated by
+District 8):
 
 ```
 MSCA09|Recovery|Virtual
 Language: English
 Título: Estudio del Libro Grande en lenguaje sencillo
 Newcomers: yes
+Host: D8
 Topic: Literature
 ZoomID: 863 0672 2639
 IMG: https://drive.google.com/file/d/<flyer id>/view?usp=sharing
 Note: Reading the Plain Language Big Book, followed by discussion. No passcode needed.
+Note: The study runs until about June 28, 2027.
 Nota: Lectura del Libro Grande en lenguaje sencillo, seguida de una conversación. No se necesita código de acceso.
+Nota: El estudio se reúne hasta alrededor del 28 de junio de 2027.
 --
 Source: the meeting's flyer.
 ```
 
 **Location** is the Zoom join link, `https://zoom.us/j/86306722639`. The entry starts on Monday, January 4, 2027,
-7:00–8:00 PM, with a *Custom* repeat: weekly on Monday, ending December 31, 2027 (the last meeting is December 27).
+7:00–8:00 PM, with a *Custom* repeat: weekly on Monday, ending June 28, 2027 (the last meeting, "til approximately June
+28th" on its flyer). `Host: D8` also lists it on the District 8 page.
 With Type `Recovery` the `Newcomers: yes` line is not needed; on an entry of any other Type, it is the line that puts
 the meeting on the page.
 

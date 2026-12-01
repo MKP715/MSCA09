@@ -324,7 +324,7 @@ Reply to webmaster@msca09aa.org with **first name + last initial and role mailbo
 
 #### District 8 — DCMC
 
-Your item is **2.7** (Zoom meeting). Note: your Nov 21 Heritage Day overlaps the Archives Committee meeting (the Archives Chair is asked).
+Your item is **2.7** (Zoom meeting). Note: your Nov 21 Heritage Day overlaps the Archives Committee meeting (the Archives Chair is asked). Also see **section 32**: the Plain Language Big Book Study you facilitate (Mondays from January 4, 2027) needs a flyer with a role e-mail.
 
 - [ ] **[Soon] Confirm** the six subdistricts now on your page (Redlands / Yucaipa / Mentone; Riverside / Rubidoux; Moreno Valley; Corona / Norco; San Bernardino / Fontana / Rialto / Highland / Colton; San Bernardino Mountain Communities) and say which have a DCM serving now. Your meeting flyer now shows on the page too; send a new one when it changes. Its QR code goes through an outside dynamic-QR service (today it forwards to the old msca09aa.org/district-8/ page, which the new site redirects): who controls that account? On the next flyer, a plain QR code to /districts/d08/ is safer. *Where:* `/districts/d08/`.
 
@@ -732,9 +732,9 @@ For each author, for the next or approved version. All eight files are posted as
   the old site is offline; /service/prf-2028/ is the only PRF 2028 page.
 - [ ] **Owner:** the Long Beach photo comes from the old site; confirm it may be used (where it came from).
 - [ ] **Delegate / PRF chair:** the Forum weekend (Dec 1–3, 2028) has been on the Area calendar since Oct 13, and the
-  first host committee planning meeting (Wednesday, January 20, 2027, 6:30–7:30 PM on Zoom) since Nov 30 (section 31).
-  Send its Zoom details, and later planning meetings as they are set; the Forum's Contact page points to the Events
-  page for them.
+  first host committee planning meeting (Wednesday, January 20, 2027, 6:30–7:30 PM on Zoom) since Nov 30 (section 31),
+  with its Zoom link, ID and passcode since December 1 (section 32). Send later planning meetings as they are set: the
+  Forum's Contact page shows the next one's date, time and Zoom from the calendar.
 - [ ] **PRF chair:** how will interpretation work in 2028 (headsets, or an app on the phone as in San Diego in 2026)?
   The FAQ says it will be confirmed with registration.
 
@@ -1063,7 +1063,8 @@ The Area Google Calendar was checked against every district, intergroup and cent
 - [ ] **District 8 Convention Liaison:** the Inland Empire AA Convention Committee meets the 2nd Thursday at 7:00 PM
   "at a church in Redlands" — send the church's name and address to add it to the calendar.
 - [ ] **Archives Committee:** the date and place of the first NAAAW 2027 planning meeting (January 2027) when set.
-  **District 8:** the date of its Plain Language Big Book workshop (2027) when set.
+  **District 8:** the date of its Plain Language Big Book workshop (2027) when set (probably the November district
+  event that the Plain Language Big Book Study flyer mentions — section 32).
 - [ ] **Committee chairs and DCMCs whose meetings repeat on fixed days:** the calendar shows meetings on Thanksgiving,
   Christmas Eve and Day, and New Year's Eve and Day for the Technology Committee (Fridays), the CEC Committee (4th
   Thursday), Sureste de Riverside (2nd/4th Thursday), Coachella Valley Hispanic Intergroup (Thursdays) and the
@@ -1211,7 +1212,8 @@ From the host committee's list of changes:
   Drive, so their links stay the same.
 - **Planning meetings:** the first planning meeting, **Wednesday, January 20, 2027, 6:30–7:30 PM (Pacific), on
   Zoom**, is on the Contact page and, at the owner's request, on the Area calendar as "2028 Pacific Regional Forum
-  Planning Meeting" (added in the Google Calendar, no notifications sent), with the Zoom details to be announced.
+  Planning Meeting" (added in the Google Calendar, no notifications sent); its Zoom details were added on December 1
+  (section 32).
 - **Co-Chair's name:** the host committee's list wrote "Manay W."; the site spells it **Manya W.**, as the Panel 74
   Alternate Delegate is spelled everywhere else on the site.
 - **Overview, "The road to Long Beach":** the January 2027 step ("Area Assembly confirms chairs") is gone. The pages
@@ -1221,10 +1223,33 @@ From the host committee's list of changes:
   button, the chair positions, the weekend shifts and the volunteer sign-up form stay.
 
 **Still to do**
-- [ ] **PRF 2028 Chair:** send the Zoom link, meeting ID and passcode for the January 20, 2027 planning meeting, its
-  language (English, or interpreted?), and whether the planning meetings repeat (for example every third Wednesday),
-  so the calendar entry can be completed or made a repeating series.
+- [ ] **PRF 2028 Chair:** say the January 20, 2027 planning meeting's language (English, or interpreted?) and whether
+  the planning meetings repeat (for example every third Wednesday), so the calendar entry can be completed or made a
+  repeating series. (The Zoom link, meeting ID and passcode are on the calendar since December 1 — section 32.)
 - [ ] **PRF 2028 Co-Chair:** confirm the spelling Manya W. (the host committee's list had "Manay W.").
+
+## 32. Done on December 1, 2026 — Plain Language Big Book Study flyer and the PRF 2028 planning meeting's Zoom
+
+- **Plain Language Big Book Study** ([/events/plain-language-big-book-study/](https://msca09aa.org/events/plain-language-big-book-study/),
+  also on [/newcomers/](https://msca09aa.org/newcomers/#join) and now on the District 8 page): the owner sent a newer
+  flyer. It says **District 8** facilitates the study and that it runs **until about June 28, 2027**. The calendar
+  entry now has `Host: D8` and ends on Monday, June 28, 2027 (it ran to December 27, 2027 before), with a note that
+  the study runs until about that date. Mondays, 7:00–8:00 PM on Zoom (ID 863 0672 2639, no passcode) are unchanged.
+  The new flyer replaced the November 28 one on the entry. Its contact e-mail is a personal-style Gmail address, so
+  the Area's copy shows that box empty, as the website's flyer rule asks (role e-mails only).
+- **2028 Pacific Regional Forum, first planning meeting** (Wednesday, January 20, 2027, 6:30–7:30 PM Pacific): the
+  calendar entry ([/events/2028-pacific-regional-forum-planning-meeting-2027-01-20/](https://msca09aa.org/events/2028-pacific-regional-forum-planning-meeting-2027-01-20/))
+  now has the Zoom link, meeting ID **882 9186 2887** and passcode **2028**. The Forum's Contact page
+  ([/service/prf-2028/contact/](https://msca09aa.org/service/prf-2028/contact/)) now takes the next planning
+  meeting's date, time and Zoom from the calendar, with a *Join on Zoom* button, in place of "Zoom details to be
+  announced". Later planning meetings show there by themselves once they are on the calendar under the same name.
+
+**Still to do**
+- [ ] **District 8 DCMC:** send a version of the Plain Language Big Book Study flyer whose contact is a district role
+  mailbox (for example d08dcmc@msca09aa.org), so the Area can show it exactly as made. Also say whether the study
+  really ends on June 28, 2027 (the flyer says "til approximately"), and send the date of the District event in
+  November that the flyer mentions, so it can go on the calendar (probably the Plain Language Big Book workshop that
+  section 21 already asks about: one answer covers both).
 
 ## How to send information to the webmaster
 

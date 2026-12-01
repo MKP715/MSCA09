@@ -2043,6 +2043,41 @@ SUMMARY:Area Service Committee (ASC 1)
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+DTSTART;TZID=America/Los_Angeles:20270104T190000
+DTEND;TZID=America/Los_Angeles:20270104T200000
+RRULE:FREQ=WEEKLY;UNTIL=20270629T065959Z;BYDAY=MO
+UID:74fi2t73t2sc3keg5mfcci0lfk@google.com
+CLASS:PUBLIC
+CREATED:20261201T191605Z
+DESCRIPTION:MSCA09|Recovery|Virtual\nLanguage: English\nTítulo: Estudio del
+  Libro Grande en lenguaje sencillo\nNewcomers: yes\nHost: D8\nTopic: Litera
+ ture\nZoomID: 863 0672 2639\nIMG: https://drive.google.com/file/d/1ygmd9AWY
+ 5yw9SRuzSoM54DHqfkJ9xEwm/view?usp=sharing\nNote: Reading the Plain Language
+  Big Book\, followed by discussion. Curious about this new tool? Might it h
+ elp carry the A.A. message to more alcoholics? No passcode needed.\nNote: T
+ he study runs until about June 28\, 2027.\nNota: Lectura del Libro Grande e
+ n lenguaje sencillo\, seguida de una conversación. ¿Tienes curiosidad por e
+ sta nueva herramienta? ¿Podría ayudar a llevar el mensaje de A.A. a más alc
+ ohólicos? La reunión es en inglés y no necesita código de acceso.\nNota: El
+  estudio se reúne hasta alrededor del 28 de junio de 2027.\n--\nPlain Langu
+ age Big Book Study\nMondays\, 7:00 to 8:00 PM (Pacific)\, on Zoom\, from Ja
+ nuary 4 until about June 28\, 2027. Reading the PLBB followed by discussion
+ . Facilitator: District 8.\nSource: the meeting's flyers. First flyer added
+  November 28\, 2026 (the Area's copy is docs/meetings/plain-language-big-bo
+ ok-study-2027.png). Newer flyer from the owner on December 1\, 2026 (facili
+ tator District 8\; "til approximately June 28th\, 2027")\; the Area's copy\
+ , docs/meetings/plain-language-big-book-study-2027-district-8.png\, has the
+  flyer's contact e-mail covered. Series re-created on December 1\, 2026 to 
+ end June 28\, 2027 (it replaces entry 8e60kpve12vbnr5jjgm4ll3e48\, which ra
+ n to December 27\, 2027).
+LAST-MODIFIED:20261201T191605Z
+LOCATION:https://zoom.us/j/86306722639
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Plain Language Big Book Study
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 DTSTART:20221008T190000Z
 DTEND:20221008T210000Z
 UID:75n77vctdpojgug5hjkkb63f48@google.com
@@ -2305,33 +2340,6 @@ LOCATION:SKYVIEW EVENT CENTER\, 5257 Wineville Avenue\, Jurupa Valley\, CA\
 SEQUENCE:0
 STATUS:CONFIRMED
 SUMMARY:Delegate Report Back to Area 09
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
-DTSTART;TZID=America/Los_Angeles:20270104T190000
-DTEND;TZID=America/Los_Angeles:20270104T200000
-RRULE:FREQ=WEEKLY;UNTIL=20280101T075959Z;BYDAY=MO
-UID:8e60kpve12vbnr5jjgm4ll3e48@google.com
-CLASS:PUBLIC
-CREATED:20261128T103255Z
-DESCRIPTION:MSCA09|Recovery|Virtual\nLanguage: English\nTítulo: Estudio del
-  Libro Grande en lenguaje sencillo\nNewcomers: yes\nTopic: Literature\nZoom
- ID: 863 0672 2639\nIMG: https://drive.google.com/file/d/1nz3YcKAYicc_Mt6lIk
- _k1DCQpv9l3FZ8/view?usp=sharing\nNote: Reading the Plain Language Big Book\
- , followed by discussion. Curious about this new tool? Might it help carry 
- the A.A. message to more alcoholics? No passcode needed.\nNota: Lectura del
-  Libro Grande en lenguaje sencillo\, seguida de una conversación. ¿Tienes c
- uriosidad por esta nueva herramienta? ¿Podría ayudar a llevar el mensaje de
-  A.A. a más alcohólicos? La reunión es en inglés y no necesita código de ac
- ceso.\n--\nPlain Language Big Book Study\nMondays\, 7:00 to 8:00 PM (Pacifi
- c)\, on Zoom. Reading the PLBB followed by discussion.\nSource: the meeting
- 's flyer (added November 28\, 2026\; the Area's copy is docs/meetings/plain
- -language-big-book-study-2027.png).
-LAST-MODIFIED:20261128T103255Z
-LOCATION:https://zoom.us/j/86306722639
-SEQUENCE:0
-STATUS:CONFIRMED
-SUMMARY:Plain Language Big Book Study
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
@@ -3391,21 +3399,23 @@ DTEND:20270121T033000Z
 UID:cr563v7u1r5u08im8ojj9l61ds@google.com
 CREATED:20261130T195707Z
 DESCRIPTION:MSCA09|Committee|Virtual\nTítulo: Reunión de planificación del 
- Foro Regional del Pacífico 2028\nOrganizer: Area 09\nWeb: https://msca09aa.
- org/service/prf-2028/contact/\nEmail: Area09PRF2028@gmail.com\nNote: The fi
- rst planning meeting of the host (Welcome) committee for the 2028 Pacific R
- egional Forum. Every member of Area 09 is welcome. Zoom details to be annou
- nced: write to Area09PRF2028@gmail.com or sign up for updates on the Forum'
- s Contact page.\nNota: La primera reunión de planificación del comité anfit
- rión (de Bienvenida) del Foro Regional del Pacífico 2028. Todos los miembro
- s del Área 09 son bienvenidos. Datos de Zoom por anunciar: escribe a Area09
- PRF2028@gmail.com o inscríbete para recibir novedades en la página de Conta
- cto del Foro.\n--\nFirst planning meeting of the 2028 Pacific Regional Foru
- m host committee (the Forum is December 1–3\, 2028\, at the Hilton Long Bea
- ch). Forum pages: https://msca09aa.org/service/prf-2028/\nSource: the host 
- committee's list of website changes (Chair Alex W. and Co-Chair)\, sent by 
- the owner 2026-11-30\; third Wednesday of January\, 6:30–7:30 PM\, on Zoom.
-LAST-MODIFIED:20261130T195707Z
+ Foro Regional del Pacífico 2028\nOrganizer: Area 09\nZoomID: 882 9186 2887\
+ nPasscode: 2028\nWeb: https://msca09aa.org/service/prf-2028/contact/\nEmail
+ : Area09PRF2028@gmail.com\nNote: The first planning meeting of the host (We
+ lcome) committee for the 2028 Pacific Regional Forum. Every member of Area 
+ 09 is welcome. Questions: write to Area09PRF2028@gmail.com.\nNota: La prime
+ ra reunión de planificación del comité anfitrión (de Bienvenida) del Foro R
+ egional del Pacífico 2028. Todos los miembros del Área 09 son bienvenidos. 
+ Preguntas: escribe a Area09PRF2028@gmail.com.\n--\nFirst planning meeting o
+ f the 2028 Pacific Regional Forum host committee (the Forum is December 1–3
+ \, 2028\, at the Hilton Long Beach). Forum pages: https://msca09aa.org/serv
+ ice/prf-2028/\nSource: the host committee's list of website changes (Chair 
+ Alex W. and Co-Chair)\, sent by the owner 2026-11-30\; third Wednesday of J
+ anuary\, 6:30–7:30 PM\, on Zoom. Zoom link\, meeting ID and passcode from t
+ he owner 2026-12-01.
+LAST-MODIFIED:20261201T191531Z
+LOCATION:https://us06web.zoom.us/j/88291862887?pwd=gsYxXOfidzmtNjiC7VBldqFr
+ jnUBXn.1
 SEQUENCE:0
 STATUS:CONFIRMED
 SUMMARY:2028 Pacific Regional Forum Planning Meeting
