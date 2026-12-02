@@ -1,33 +1,6 @@
 {
  "events": [
   {
-   "address": "6652 Heil Ave",
-   "allDay": false,
-   "also": [],
-   "cats": [],
-   "city": "Huntington Beach",
-   "cost": "",
-   "end": "2026-12-01T21:00:00-08:00",
-   "endDate": "",
-   "flags": [
-    "manual"
-   ],
-   "flyers": [],
-   "format": "In person",
-   "id": "co-oc-central-manual-district-6-holiday-party-2026",
-   "lang": "English",
-   "office": "oc-central",
-   "src": "https://www.oc-aa.org/newsletter/",
-   "srcHash": "840c7dc4d86a59e15d04781256112ce6f129301b",
-   "start": "2026-12-01T18:00:00-08:00",
-   "summary": "District 6's holiday party and December district meeting. Mexican food and entertainment are provided; bring a favorite holiday sweet treat to share. Volunteers are welcome for setup and cleanup.",
-   "title": "District 6 Holiday Party & Meeting",
-   "title_es": "",
-   "type": "Social",
-   "venue": "Community United Methodist Church",
-   "zip": "92647"
-  },
-  {
    "address": "1355 North Harbor Drive",
    "allDay": true,
    "also": [
@@ -1265,7 +1238,7 @@
   },
   "oc-central": {
    "adapter": "tribe",
-   "count": 4,
+   "count": 3,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
