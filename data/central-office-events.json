@@ -1113,12 +1113,12 @@
    "errorKind": "",
    "failingSince": "",
    "flyers": {},
-   "lastChange": "2026-11-16",
+   "lastChange": "2026-12-03",
    "pageModified": "",
    "sources": {},
    "status": "watch",
    "unparsed": 0,
-   "watchModified": "2026-11-16T19:08:29"
+   "watchModified": "2026-12-03T06:05:19"
   },
   "desert": {
    "adapter": "watch",
@@ -1187,7 +1187,7 @@
    "sources": {},
    "status": "empty",
    "unparsed": 0,
-   "watchModified": "2026-11-27T11:54:28"
+   "watchModified": "2026-12-02T10:52:50"
   },
   "nocco": {
    "adapter": "aanoc",
