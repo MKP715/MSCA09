@@ -3,9 +3,7 @@
   {
    "address": "1355 North Harbor Drive",
    "allDay": true,
-   "also": [
-    "sureste-riverside"
-   ],
+   "also": [],
    "cats": [],
    "city": "San Diego",
    "cost": "",
@@ -1187,7 +1185,7 @@
    "sources": {},
    "status": "empty",
    "unparsed": 0,
-   "watchModified": "2026-12-02T10:52:50"
+   "watchModified": "2026-12-03T15:59:02"
   },
   "nocco": {
    "adapter": "aanoc",
@@ -1336,21 +1334,19 @@
   },
   "sureste-riverside": {
    "adapter": "tribe",
-   "count": 3,
+   "count": 2,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
     "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_1.jpg": "b198d30ab97117233aabfc0e8055f0061121ee9e2fd02f5c2844bf3cae631b9a 2200 1700 image/jpeg",
     "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_2.jpg": "b3e2bc9f63db7bbeed76031fc9c21d2a9b908e1701418304990114bdde789b40 2200 1700 image/jpeg",
-    "https://oiaasriverside.org/wp-content/uploads/2026/11/Perfecta-scaled.jpg": "024f435cf60826d152b966ebe80f033f8c61ebac6065263e2bc534d32dea43be 2004 2560 image/jpeg",
-    "https://oiaasriverside.org/wp-content/uploads/2026/11/foro-scaled.jpg": "d83b4119db918ff29bd397d7be85893369e318f86314bae2402d7c85aac919a9 1877 2560 image/jpeg"
+    "https://oiaasriverside.org/wp-content/uploads/2026/11/Perfecta-scaled.jpg": "024f435cf60826d152b966ebe80f033f8c61ebac6065263e2bc534d32dea43be 2004 2560 image/jpeg"
    },
-   "lastChange": "2026-11-27",
+   "lastChange": "2026-12-05",
    "pageModified": "",
    "sources": {
     "co-sureste-riverside-1340": "2026-12-26 7b3693f9baae6fbb2a70c27af0b70b1cc418d022",
-    "co-sureste-riverside-1369": "2026-12-31 c6a9c1adbcfab98b02f0937c71affdea3cc66f19",
-    "co-sureste-riverside-1379": "2026-12-06 e3ac65f5cb6b19be65c730be507ff41b406b3e8a"
+    "co-sureste-riverside-1369": "2026-12-31 c6a9c1adbcfab98b02f0937c71affdea3cc66f19"
    },
    "status": "ok",
    "unparsed": 0,
@@ -1359,8 +1355,8 @@
   "temecula": {
    "adapter": "tvco",
    "count": 3,
-   "errorKind": "",
-   "failingSince": "",
+   "errorKind": "http-403",
+   "failingSince": "2026-12-05",
    "flyers": {
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/2026ChildrensHolidayParty.pdf": "2cede80c9ddac46e546c8b6be003ee08243373525ac4203bdfcbd55b205e39f4 0 0 application/pdf",
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/ACYPAA_LIV.png": "b34ea7a9b2ea252598f9738e31d04d818bb6eee6674b7dd1acab8b7ee207a3f3 1429 2000 image/png",
@@ -1372,7 +1368,7 @@
     "co-temecula-acypaa-liv-state-of-mental-goose-flesh-20270415": "2027-04-18 5f4daa43da80c39c0a1d0180467ca05e633c6e9e",
     "co-temecula-children-s-holiday-party-20261219": "2026-12-19 a8148b749f43ca6d51f63fcdbfe53bc626842dfc"
    },
-   "status": "ok",
+   "status": "error",
    "unparsed": 6,
    "watchModified": ""
   },
