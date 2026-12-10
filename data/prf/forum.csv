@@ -1,0 +1,32 @@
+key,value,notes
+# Settings for the Pacific Regional Forum 2028 pages (/service/prf-2028/). key = never change it. value = the setting. notes = for editors.,,
+"# Wording (English and Spanish) is in data/text/prf.csv; the lists are the other files in this folder (data/prf/). Leave a value empty when it is not known yet: the pages then say ""To be announced"".",,
+start,2028-12-01T18:30:00-08:00,"When the Forum opens, in Pacific time (December = -08:00). The countdown and the Add to calendar links use it."
+end,2028-12-03T12:00:00-08:00,"When the Forum closes, in Pacific time."
+venue_name,Hilton Long Beach,The Forum hotel.
+venue_street,701 W. Ocean Blvd.,
+venue_city,"Long Beach, CA",
+venue_zip,90831,
+venue_lat,33.76781,"Map position of the hotel (latitude, longitude)."
+venue_lng,-118.19947,
+hotel_url,https://www.hilton.com/en/hotels/lgblhhf-hilton-long-beach/,The hotel's own website.
+hotel_rate,,"The A.A. group room rate once G.S.O. publishes it, e.g. $209/night + tax."
+booking_url,,"G.S.O.'s room-block booking link (it opens with registration, about two months before the Forum)."
+group_code,,"The room-block group code, if G.S.O. gives one."
+booking_cutoff,,"Last day for the group rate, as YYYY-MM-DD."
+registration_url,,"G.S.O.'s registration page on aa.org once it opens. While empty, the pages say registration is not open yet."
+registration_fee,0,"The registration fee in US dollars, as a number (0 = no fee), for search engines' event data only. The pages say ""No registration fee"" in data/text/prf.csv (prf.fact.cost_value): change both together."
+organizers,Area 09; General Service Board,"Who holds the Forum, for search engines' event data only: names from data/organizers.csv, separated by ; (the first leads). Area 09 hosts it; the General Service Board holds every Regional Forum and pays for its meeting rooms. Empty = Area 09."
+email,Area09PRF2028@gmail.com,"Where the forms and questions go: the host committee's own mailbox (all Forum communication goes here, per the Chair, 2026-11-30; was delegate@msca09aa.org). Never a personal address; it is listed in data/contact-allowlist.csv."
+chair,Alex W.,"Host committee Chair, first name + last initial only. Shown on the Contact page with prf.contact.chair_note (data/text/prf.csv). Empty = the card shows no names."
+cochair,Manya W.,"Host committee Co-Chair, first name + last initial only. Shown with prf.contact.cochair_note. The host committee's list (2026-11-30) wrote ""Manay W""; spelled as the Panel 74 Alternate Delegate is everywhere else on the site."
+meeting_match,Pacific Regional Forum Planning,"Text (capitals ignored) that the Google Calendar title of every host committee planning meeting contains, word for word; use only letters, digits and spaces (it is read as a search pattern). The Contact page's ""Host committee meetings"" card shows the next such entry's date, time, Zoom ID, passcode and Join on Zoom button, and links to its page; while none is coming up it shows prf.contact.meet_tba (data/text/prf.csv). Empty = always prf.contact.meet_tba."
+forums_url,https://www.aa.org/regional-local-and-special-forums,"aa.org: Regional, Local & Special Forums."
+video_url,https://www.aa.org/regional-forum-video,aa.org: the Regional Forum video.
+sample_program_url,https://www.aa.org/sites/default/files/literature/regional-forum-sample-program-en.pdf,G.S.O.'s sample Forum program (PDF).
+reports_url,https://www.aa.org/resources/literature?terms=regional+forum&format=20&items_per_page=24&sort_bef_combine=title_DESC,aa.org literature search for past Forum final reports.
+prf2026_url,https://www.aa.org/event/2026-pacific-regional-forum,The 2026 Pacific Regional Forum on aa.org.
+prf2026_page,/events/2026-pacific-regional-forum-2026-12-04/,"The Area's page for the 2026 Forum (its program, FAQ and flyers), linked from the 2026 Forum card on the overview. Empty = no button."
+history_doc,gso-2024-history-and-purpose-of-regional-forums-en,Document library id of G.S.O.'s one-page History and Purpose of Regional Forums (rev. 2024).
+bid_doc,reports-2024-area-09-bid-to-host-the-2028-pacific-regional-forum-en-es,Document library id of the Area's 2024 bid presentation (bilingual).
+flyer_2010,archive-flyers-2010-pacific-regional-forum-2010-en,"Document library id of the 2010 Forum flyer (Torrance), shown under ""Area 09 has hosted before""."

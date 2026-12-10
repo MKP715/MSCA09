@@ -1,0 +1,9 @@
+{#- Committee reports from the document library (needs macros/documents.njk); English and Spanish copies of one document share a row. Expects: lib, L.
+    Under them, the committee's own shelf of the library (the shelf column of data/committees.csv: /documents/finances/ …), a page
+    that lists every document without scripts, and the library filtered to the committee (that filter needs JavaScript). -#}
+{%- from "macros/documents.njk" import docList with context -%}
+{{ docList({ docs: lib.reports, lang: L, limit: 8, compact: true, showCategory: true, pairs: true, moreUrl: ('/documents/' | lurl(L)) + '?c=' + c.slug + '#library', emptyText: false }) }}
+{%- set shelf = ((documents.categories or []) | find("key", c.shelf)) if (c.shelf and documents) else null %}
+{%- if shelf %}
+<a href="{{ ('/documents/' + shelf.key + '/') | lurl(L) }}" class="mt-2 flex items-center gap-1.5 text-sm font-semibold text-ocean-700 hover:text-iris-700 hover:underline">{% icon "library", "size-4 shrink-0" %}{{ "committees.shelf_link" | t(L, { shelf: shelf | loc("label", L) }) }}{% icon "arrow-right", "size-4 shrink-0" %}</a>
+{%- endif %}

@@ -1,0 +1,122 @@
+---
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang.prefix }}/service/area-emails/"
+layout: page.njk
+title_key: service.emails.title
+meta_title_key: service.emails.meta_title
+description_key: service.emails.description
+eyebrow_key: service.emails.eyebrow
+lead_key: service.emails.lead
+heroIcon: mails
+accent: blush
+crumbs: [{ label_key: "service.title", url: "/service/" }]
+bare: true
+---
+{#- The Area's e-mails to the whole service body, sent with Mailchimp: the sign-up form and the archive of the e-mails
+    already sent, both on Mailchimp's own pages. Their addresses are in data/settings.csv (mailing_list_subscribe_url,
+    mailing_list_archive_url, mailing_list_feed_url); the wording in data/text/service.csv (service.emails.*).
+    The archive is shown in a frame and never copied: no e-mail's words are published on this site (anonymity).
+    The same sign-up link is in the footer, on /service/ (under the next meeting and in "New GSR? Start here"),
+    /service/area-meetings/ ("How to attend") and /contact/. -#}
+{%- from "macros/ui.njk" import emailLink, shareButton, sectionHead with context -%}
+{%- set L = lang -%}
+{%- set subUrl = site.mailing_list_subscribe_url -%}
+{%- set archUrl = site.mailing_list_archive_url -%}
+{%- set feedUrl = site.mailing_list_feed_url -%}
+{%- set mail = site.email_secretary or "secretary@msca09aa.org" -%}
+{#- the sign-up button and the line under it: written once, shown in one place at a time (below) -#}
+{%- set signupBtn -%}
+{%- if subUrl %}
+<a href="{{ subUrl }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">{% icon "mail-plus", "size-5" %}{{ "service.emails.button" | t(L) }}{% icon "external-link", "size-4 opacity-80" %}<span class="sr-only"> {{ "service.emails.new_tab" | t(L) }}</span></a>
+<p class="text-sm text-ink-500">{{ "service.emails.opens" | t(L) }}</p>
+{%- endif %}
+{%- endset -%}
+
+{#- phones: the button straight under the heading, in the heading band's empty bottom space, so it is on the first
+    screen; from sm up it is in the card (the site search reads the card's copy only) -#}
+{%- if subUrl %}
+<div class="wrap relative -mt-8 sm:hidden" style="{{ 'blush' | accent }}" data-pagefind-ignore="all">
+  <div class="flex flex-col items-start gap-2">{{ signupBtn | safe }}</div>
+</div>
+{%- endif %}
+
+<div class="wrap space-y-16 pt-10 pb-12 sm:pt-12 lg:space-y-20 lg:py-16 2xl:py-20">
+
+  {#- ============================================================ sign up, and the facts -#}
+  <section class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8" aria-labelledby="em-signup-h">
+    <article class="ff-hub-card lg:col-span-7" style="{{ 'blush' | accent }}">
+      <div class="ff-hub-band">
+        <span class="ff-hub-icon">{% icon "mail-plus", "size-7 sm:size-8" %}</span>
+        <div class="min-w-0">
+          <p class="ff-hub-kicker">{{ "service.emails.kicker" | t(L) }}</p>
+          <h2 id="em-signup-h" class="ff-hub-title">{{ "service.emails.card_title" | t(L) }}</h2>
+        </div>
+      </div>
+      <div class="flex flex-1 flex-col gap-5 p-6 sm:p-8">
+        <p class="leading-relaxed text-ink-700">{{ "service.emails.card_body" | t(L) }}</p>
+        {%- if subUrl %}
+        {#- the button comes before the facts (on phones it is under the heading instead, above) -#}
+        <div class="flex flex-col items-start gap-2 max-sm:hidden">{{ signupBtn | safe }}</div>
+        {%- endif %}
+        <ul class="ff-facts border-t border-ink-100 pt-5" role="list">
+          <li>{% icon "calendar-clock", "size-5 shrink-0" %}<span><strong>{{ "service.emails.when_title" | t(L) }}</strong> {{ "service.emails.when_body" | t(L) }}</span></li>
+          <li>{% icon "megaphone", "size-5 shrink-0" %}<span><strong>{{ "service.emails.news_title" | t(L) }}</strong> {{ "service.emails.news_body" | t(L) }}</span></li>
+          <li>{% icon "languages", "size-5 shrink-0" %}<span><strong>{{ "service.emails.lang_title" | t(L) }}</strong> {{ "service.emails.lang_body" | t(L) }}</span></li>
+          <li>{% icon "mail-x", "size-5 shrink-0" %}<span><strong>{{ "service.emails.stop_title" | t(L) }}</strong> {{ "service.emails.stop_body" | t(L) }}</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <aside class="card p-6 sm:p-8 lg:col-span-5 lg:self-start" style="{{ 'iris' | accent }}" aria-labelledby="em-more-h">
+      <h2 id="em-more-h" class="flex items-center gap-3 font-display text-2xl font-bold text-ink-950"><span class="icon-tile size-11 rounded-xl">{% icon "mails", "size-5" %}</span>{{ "service.emails.more_title" | t(L) }}</h2>
+      <dl class="mt-6 space-y-5">
+        {%- if archUrl %}
+        <div>
+          <dt class="text-xs font-bold tracking-wide text-ink-500 uppercase">{{ "service.emails.past_title" | t(L) }}</dt>
+          <dd class="mt-1 space-y-2">
+            <p class="text-[15px] leading-relaxed text-ink-700">{{ "service.emails.past_body" | t(L) }}</p>
+            <p class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+              <a href="#archive" class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-iris-700 hover:underline lg:min-h-0">{% icon "arrow-down", "size-4" %}{{ "service.emails.past_link" | t(L) }}</a>
+              {%- if feedUrl %}
+              <a href="{{ feedUrl }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-iris-700 hover:underline lg:min-h-0">{% icon "rss", "size-4" %}{{ "service.emails.rss" | t(L) }}{% icon "external-link", "size-3.5 opacity-70" %}<span class="sr-only"> {{ "service.emails.new_tab" | t(L) }}</span></a>
+              {%- endif %}
+            </p>
+          </dd>
+        </div>
+        {%- endif %}
+        <div>
+          <dt class="text-xs font-bold tracking-wide text-ink-500 uppercase">{{ "service.emails.who_title" | t(L) }}</dt>
+          <dd class="mt-1 space-y-1"><p class="text-[15px] leading-relaxed text-ink-700">{{ "service.emails.who_body" | t(L) }}</p>{{ emailLink({ email: mail, lang: L }) }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-bold tracking-wide text-ink-500 uppercase">{{ "service.emails.where_title" | t(L) }}</dt>
+          <dd class="mt-1 text-[15px] leading-relaxed text-ink-700">{{ "service.emails.where_body" | t(L) }}</dd>
+        </div>
+      </dl>
+    </aside>
+  </section>
+
+  {#- ============================================================ the archive (Mailchimp's own page, in a frame) -#}
+  {%- if archUrl %}
+  <section id="archive" class="scroll-mt-28" aria-labelledby="em-archive-h">
+    {{ sectionHead({ eyebrow: "service.emails.archive_eyebrow" | t(L), title: "service.emails.archive_title" | t(L), lead: "service.emails.archive_lead" | t(L), id: "em-archive-h", accent: "blush" }) }}
+    {#- the way out of the frame, before it, so a phone reaches it without scrolling through the frame first -#}
+    <p class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-600" style="{{ 'blush' | accent }}">
+      <span>{{ "service.emails.archive_hint" | t(L) }}</span>
+      <a href="{{ archUrl }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-(--a-700) hover:underline lg:min-h-0">{% icon "external-link", "size-4" %}{{ "service.emails.archive_open" | t(L) }}</a>
+    </p>
+    {#- Mailchimp's archive: each e-mail in it opens in a tab of its own. The sandbox keeps the frame from moving this
+        page elsewhere; pwa.js never reloads a page with a frame by itself -#}
+    <div class="overflow-hidden rounded-3xl bg-white shadow-soft ring-1 ring-ink-900/10">
+      <iframe src="{{ archUrl }}" title="{{ 'service.emails.frame_title' | t(L) }}" loading="lazy"
+              sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+              class="block h-[70svh] min-h-[20rem] w-full border-0 bg-white lg:h-[80vh] lg:min-h-[40rem]"></iframe>
+    </div>
+  </section>
+  {%- endif %}
+
+  <div class="flex flex-col gap-4 rounded-3xl bg-ink-50 p-6 sm:flex-row sm:items-center sm:justify-between">
+    <p class="flex items-start gap-3 text-sm text-ink-600">{% icon "users-round", "size-5 shrink-0 text-ink-400" %}<span>{{ "service.emails.share_body" | t(L) }}</span></p>
+    {{ shareButton({ lang: L, title: "service.emails.title" | t(L), style: "btn btn-white", wrap: "shrink-0" }) }}
+  </div>
+</div>

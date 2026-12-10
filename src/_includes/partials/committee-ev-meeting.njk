@@ -1,0 +1,8 @@
+{#- Calendar "when / where / how to join" panel for one series (needs macros/events.njk), and under it a link to the
+    meeting's own page (/events/<slug>/: every date, the flyer, the .ics file), as on the district pages
+    (partials/district-meeting-cal.njk), so each of the committee's meetings is linked from its page. Expects: s, L. -#}
+{%- from "macros/events.njk" import meetingInfo with context -%}
+{{ meetingInfo({ series: s, lang: L }) }}
+{%- if s.url %}
+<a href="{{ s.url | lurl(L) }}" class="gsr-more">{% icon "calendar-search", "size-4" %}{{ "districts.meeting.event_page" | t(L) }}<span class="sr-only"> – <span{% if L.code == "es" and not s.title_es and s.language != "Spanish" %} lang="en"{% endif %}>{{ s | calTitle(L) }}</span></span>{% icon "arrow-right", "size-4" %}</a>
+{%- endif %}
