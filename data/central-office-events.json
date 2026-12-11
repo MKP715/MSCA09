@@ -126,6 +126,7 @@
    "address": "9845 Belfast Drive",
    "allDay": false,
    "also": [
+    "haco",
     "nocco"
    ],
    "cats": [
@@ -204,7 +205,9 @@
   {
    "address": "27470 Commerce Center Dr, Unit C",
    "allDay": false,
-   "also": [],
+   "also": [
+    "haco"
+   ],
    "cats": [],
    "city": "Temecula",
    "cost": "",
@@ -277,6 +280,58 @@
    "type": "Social",
    "venue": "Club",
    "zip": "90003"
+  },
+  {
+   "address": "1729 E. Baseline St.",
+   "allDay": false,
+   "also": [],
+   "cats": [],
+   "city": "San Bernardino",
+   "cost": "",
+   "end": "2026-12-25T20:00:00-08:00",
+   "endDate": "2026-12-25",
+   "flags": [],
+   "flyers": [
+    {
+     "h": 1999,
+     "mime": "image/jpeg",
+     "pdf": "",
+     "sha256": "3861a27985ba8b229078660153945009f24a656ecf74c4311660e75650ab89d5",
+     "sizes": [
+      [
+       300,
+       "https://hacoaa.org/wp-content/uploads/IE-300x388.jpg"
+      ],
+      [
+       768,
+       "https://hacoaa.org/wp-content/uploads/IE-768x994.jpg"
+      ],
+      [
+       1024,
+       "https://hacoaa.org/wp-content/uploads/IE-1024x1325.jpg"
+      ],
+      [
+       1187,
+       "https://hacoaa.org/wp-content/uploads/IE-1187x1536.jpg"
+      ]
+     ],
+     "url": "https://hacoaa.org/wp-content/uploads/IE.jpg",
+     "w": 1545
+    }
+   ],
+   "format": "In person",
+   "id": "co-haco-27721",
+   "lang": "English",
+   "office": "haco",
+   "src": "https://hacoaa.org/sober-event/61st-annual-inland-empire-christmas-alkathon/",
+   "srcHash": "54264d147f77f2e5081810f7f32445b46a77ca57",
+   "start": "2026-12-24T12:00:00-08:00",
+   "summary": "",
+   "title": "61st Annual Inland Empire Christmas Alkathon",
+   "title_es": "",
+   "type": "Social",
+   "venue": "Knights of Columbus",
+   "zip": ""
   },
   {
    "address": "19092 Beach Blvd. Unit G",
@@ -622,6 +677,41 @@
    "zip": ""
   },
   {
+   "address": "41340 Pear St., Suite 1",
+   "allDay": false,
+   "also": [],
+   "cats": [],
+   "city": "Murrieta",
+   "cost": "",
+   "end": "2027-01-23T16:00:00-08:00",
+   "endDate": "",
+   "flags": [],
+   "flyers": [
+    {
+     "h": 1446,
+     "mime": "image/jpeg",
+     "pdf": "",
+     "sha256": "b619dc93f60f8ed182c2626927c5b6c6b65b16a0e866717d00d5a9e8b58a1e0a",
+     "sizes": [],
+     "url": "https://www.temeculacentraloffice.org/aa/wp-content/uploads/OpenHouse2027.jpeg",
+     "w": 1125
+    }
+   ],
+   "format": "In person",
+   "id": "co-temecula-tvco-open-house-20270123",
+   "lang": "English",
+   "office": "temecula",
+   "src": "https://www.temeculacentraloffice.org/aa-events/",
+   "srcHash": "b3ff39a6c7201274e2746c4310be5fccca5176d1",
+   "start": "2027-01-23T13:00:00-08:00",
+   "summary": "",
+   "title": "TVCO Open House",
+   "title_es": "",
+   "type": "Social",
+   "venue": "",
+   "zip": "92562"
+  },
+  {
    "address": "3230 Parkway, Pigeon Forge, TN 37863",
    "allDay": true,
    "also": [],
@@ -695,6 +785,58 @@
    "zip": "95815"
   },
   {
+   "address": "1900 S. 5th Avenue",
+   "allDay": false,
+   "also": [],
+   "cats": [],
+   "city": "Seattle",
+   "cost": "",
+   "end": "2027-03-07T13:00:00-08:00",
+   "endDate": "2027-03-07",
+   "flags": [],
+   "flyers": [
+    {
+     "h": 2071,
+     "mime": "image/jpeg",
+     "pdf": "",
+     "sha256": "",
+     "sizes": [
+      [
+       300,
+       "https://hacoaa.org/wp-content/uploads/prasaa-300x388.jpg"
+      ],
+      [
+       768,
+       "https://hacoaa.org/wp-content/uploads/prasaa-768x994.jpg"
+      ],
+      [
+       1024,
+       "https://hacoaa.org/wp-content/uploads/prasaa-1024x1325.jpg"
+      ],
+      [
+       1187,
+       "https://hacoaa.org/wp-content/uploads/prasaa-1187x1536.jpg"
+      ]
+     ],
+     "url": "https://hacoaa.org/wp-content/uploads/prasaa.jpg",
+     "w": 1600
+    }
+   ],
+   "format": "In person",
+   "id": "co-haco-27715",
+   "lang": "English",
+   "office": "haco",
+   "src": "https://hacoaa.org/sober-event/praasa/",
+   "srcHash": "1d6b49aa77e6d0580f950862c0f1f40a57193704",
+   "start": "2027-03-05T12:00:00-08:00",
+   "summary": "",
+   "title": "PRAASA",
+   "title_es": "",
+   "type": "Event",
+   "venue": "Westin Seattle",
+   "zip": "98101"
+  },
+  {
    "address": "8888 Los Coyotes Dr",
    "allDay": false,
    "also": [],
@@ -735,6 +877,7 @@
    "address": "3050 Bristol St",
    "allDay": true,
    "also": [
+    "haco",
     "oc-central"
    ],
    "cats": [],
@@ -1050,18 +1193,26 @@
   },
   "haco": {
    "adapter": "tribe",
-   "count": 2,
+   "count": 7,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
+    "https://hacoaa.org/wp-content/uploads/A9-Holiday.png": "3849e1e35bcbf1da9336ff2962aa0d423c530c0b25072a2620394da65c1ce223 1024 1536 image/png",
+    "https://hacoaa.org/wp-content/uploads/IE.jpg": "3861a27985ba8b229078660153945009f24a656ecf74c4311660e75650ab89d5 1545 1999 image/jpeg",
+    "https://hacoaa.org/wp-content/uploads/acypaa-holiday.png": "ceb429334d1a86d79bf2c7d2bfe5938c7e8176d37936322626b4324ba6e9913f 1429 2000 image/png",
     "https://hacoaa.org/wp-content/uploads/holoiday-26.png": "362822cf87c064e5c6b2e041cc261b0847cec676d817a8760522b79609eb3647 624 749 image/png",
     "https://hacoaa.org/wp-content/uploads/women-hispanic.png": "aa9c4f019ade25344161ee6914b1ca47a6f1b2c68cd4c055d766c8490539419f 733 515 image/png"
    },
-   "lastChange": "2026-12-09",
+   "lastChange": "2026-12-11",
    "pageModified": "",
    "sources": {
     "co-haco-27509": "2026-12-12 7d3114c7c6057408a1c530770f52ed2c29aa7e7d",
-    "co-haco-27695": "2026-12-26 8c5b8b0bf712db93fb27e45b6e31696b4674a5a9"
+    "co-haco-27695": "2026-12-26 8c5b8b0bf712db93fb27e45b6e31696b4674a5a9",
+    "co-haco-27705": "2027-03-28 3090ffbf83613a372a37dbc21eddf8dfe32283e1",
+    "co-haco-27715": "2027-03-07 1d6b49aa77e6d0580f950862c0f1f40a57193704",
+    "co-haco-27721": "2026-12-25 54264d147f77f2e5081810f7f32445b46a77ca57",
+    "co-haco-27724": "2026-12-20 695f36d80fdd2cd7a079dbe5e159f5cee7f46ca6",
+    "co-haco-27728": "2026-12-14 613598fa4cadab1301ee4f78fcea5e3ed150cb0e"
    },
    "status": "ok",
    "unparsed": 0,
@@ -1104,7 +1255,7 @@
    "sources": {},
    "status": "empty",
    "unparsed": 0,
-   "watchModified": "2026-12-03T15:59:02"
+   "watchModified": "2026-12-11T08:54:46"
   },
   "nocco": {
    "adapter": "aanoc",
@@ -1270,22 +1421,24 @@
   },
   "temecula": {
    "adapter": "tvco",
-   "count": 3,
+   "count": 4,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/2026ChildrensHolidayParty.pdf": "2cede80c9ddac46e546c8b6be003ee08243373525ac4203bdfcbd55b205e39f4 0 0 application/pdf",
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/ACYPAA_LIV.png": "b34ea7a9b2ea252598f9738e31d04d818bb6eee6674b7dd1acab8b7ee207a3f3 1429 2000 image/png",
-    "https://www.temeculacentraloffice.org/aa/wp-content/uploads/ACYPAA_Roundup_54.jpeg": "675317c03cf1fb889c7f8ec661557cc53706e50a9ef69416926c2d1f5bd36509 1526 2048 image/jpeg"
+    "https://www.temeculacentraloffice.org/aa/wp-content/uploads/ACYPAA_Roundup_54.jpeg": "675317c03cf1fb889c7f8ec661557cc53706e50a9ef69416926c2d1f5bd36509 1526 2048 image/jpeg",
+    "https://www.temeculacentraloffice.org/aa/wp-content/uploads/OpenHouse2027.jpeg": "b619dc93f60f8ed182c2626927c5b6c6b65b16a0e866717d00d5a9e8b58a1e0a 1125 1446 image/jpeg"
    },
-   "lastChange": "2026-10-30",
-   "pageModified": "2026-11-30T06:18:13",
+   "lastChange": "2026-12-11",
+   "pageModified": "2026-12-11T15:10:50",
    "sources": {
     "co-temecula-acypaa-liv-state-of-mental-goose-flesh-20270415": "2027-04-18 5f4daa43da80c39c0a1d0180467ca05e633c6e9e",
-    "co-temecula-children-s-holiday-party-20261219": "2026-12-19 a8148b749f43ca6d51f63fcdbfe53bc626842dfc"
+    "co-temecula-children-s-holiday-party-20261219": "2026-12-19 a8148b749f43ca6d51f63fcdbfe53bc626842dfc",
+    "co-temecula-tvco-open-house-20270123": "2027-01-23 b3ff39a6c7201274e2746c4310be5fccca5176d1"
    },
    "status": "ok",
-   "unparsed": 6,
+   "unparsed": 3,
    "watchModified": ""
   },
   "victor-valley": {
