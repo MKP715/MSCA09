@@ -799,7 +799,7 @@
      "h": 2071,
      "mime": "image/jpeg",
      "pdf": "",
-     "sha256": "",
+     "sha256": "527c25ba0a7584523678861edadcf9ed76951cf8fabe63c990039f195fa96f76",
      "sizes": [
       [
        300,
@@ -1201,6 +1201,8 @@
     "https://hacoaa.org/wp-content/uploads/IE.jpg": "3861a27985ba8b229078660153945009f24a656ecf74c4311660e75650ab89d5 1545 1999 image/jpeg",
     "https://hacoaa.org/wp-content/uploads/acypaa-holiday.png": "ceb429334d1a86d79bf2c7d2bfe5938c7e8176d37936322626b4324ba6e9913f 1429 2000 image/png",
     "https://hacoaa.org/wp-content/uploads/holoiday-26.png": "362822cf87c064e5c6b2e041cc261b0847cec676d817a8760522b79609eb3647 624 749 image/png",
+    "https://hacoaa.org/wp-content/uploads/ocaa.jpg": "bc2debe634adecf7cec6a7b3b7124bfe74243d0e9365bc325a1187d1b1095014 1600 2067 image/jpeg",
+    "https://hacoaa.org/wp-content/uploads/prasaa.jpg": "527c25ba0a7584523678861edadcf9ed76951cf8fabe63c990039f195fa96f76 1600 2071 image/jpeg",
     "https://hacoaa.org/wp-content/uploads/women-hispanic.png": "aa9c4f019ade25344161ee6914b1ca47a6f1b2c68cd4c055d766c8490539419f 733 515 image/png"
    },
    "lastChange": "2026-12-11",
