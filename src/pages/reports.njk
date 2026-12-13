@@ -11,26 +11,35 @@ accent: sky
 crumbs: [{ label_key: "service.title", url: "/service/" }]
 bare: true
 ---
-{#- Where Area officers, committee chairs and DCMCs send their reports for the minutes: the Secretary's
-    Google Form (its address is the row service.reports.form.url in data/text/service.csv), the e-mail fallback
-    (email_secretary in data/settings.csv), the Secretary's name (data/trusted-servants.csv) and what happens to a
-    report afterwards. Wording: data/text/service.csv (service.reports.*). The cards reuse the look of
-    /service/forms/ (src/assets/css/pages/forms.css). -#}
+{#- Where DCMCs and committee chairs upload their reports for the minutes, each with their own Google Form of the
+    Secretary's (addresses: the rows service.reports.form.url = DCMCs and service.reports.form_chairs.url = committee
+    chairs in data/text/service.csv), the e-mail fallback for everyone, officers included (email_secretary in
+    data/settings.csv), the Secretary's name (data/trusted-servants.csv) and what happens to a report afterwards.
+    Wording: data/text/service.csv (service.reports.*). The cards reuse the look of /service/forms/
+    (src/assets/css/pages/forms.css). -#}
 {%- from "macros/ui.njk" import emailLink, sectionHead, shareButton with context -%}
 {%- from "macros/committees.njk" import personName with context -%}
 {%- set L = lang -%}
-{%- set formUrl = "service.reports.form.url" | t(L) -%}
+{#- [text key prefix, form address]: one labelled upload button each, in this order -#}
+{%- set forms = [["dcmc", "service.reports.form.url" | t(L)], ["chairs", "service.reports.form_chairs.url" | t(L)]] -%}
 {%- set mail = site.email_secretary or "secretary@msca09aa.org" -%}
 {%- set sec = committees.bySlug.secretary if committees.bySlug else null -%}
 {%- set secS = sec.chairs[0] if sec and sec.chairs.length else null -%}
-{#- the upload button and the line under it: written once, shown in one place at a time (below) -#}
+{#- the upload buttons and the line under them: written once, shown in one place at a time (below) -#}
 {%- set uploadBtn -%}
-<a href="{{ formUrl }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">{% icon "upload", "size-5" %}{{ "service.reports.button" | t(L) }}{% icon "external-link", "size-4 opacity-80" %}<span class="sr-only"> {{ "service.reports.new_tab" | t(L) }}</span></a>
+<ul class="flex flex-wrap items-end gap-x-4 gap-y-4" role="list">
+  {%- for f in forms %}
+  <li class="flex max-w-full flex-col items-start gap-1.5">
+    <span class="text-sm font-semibold text-ink-600">{{ ("service.reports." + f[0] + "_label") | t(L) }}</span>
+    <a href="{{ f[1] }}" target="_blank" rel="noopener" class="btn btn-accent btn-lg">{% icon "upload", "size-5" %}{{ ("service.reports." + f[0] + "_button") | t(L) }}{% icon "external-link", "size-4 opacity-80" %}<span class="sr-only"> {{ "service.reports.new_tab" | t(L) }}</span></a>
+  </li>
+  {%- endfor %}
+</ul>
 <p class="text-sm text-ink-500">{{ "service.reports.opens" | t(L) }}</p>
 {%- endset -%}
 
-{#- phones: the button straight under the heading, pulled up into the heading band's empty bottom space, so it is
-    on the first screen above the tab bar even on a small phone (375x667) and in Spanish; from sm up it is in the card
+{#- phones: the buttons straight under the heading, pulled up into the heading band's empty bottom space, so they
+    start on the first screen above the tab bar even on a small phone (375x667) and in Spanish; from sm up they are in the card
     (site search reads the card's copy only) -#}
 <div class="wrap relative -mt-8 sm:hidden" style="{{ 'sky' | accent }}" data-pagefind-ignore="all">
   <div class="flex flex-col items-start gap-2">{{ uploadBtn | safe }}</div>
@@ -38,7 +47,7 @@ bare: true
 
 <div class="wrap space-y-16 pt-10 pb-12 sm:pt-12 lg:space-y-20 lg:py-16 2xl:py-20">
 
-  {#- ============================================================ the upload form, and the other ways -#}
+  {#- ============================================================ the two upload forms (DCMCs, committee chairs), and the other ways -#}
   <section class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8" aria-labelledby="rp-upload-h">
     <article class="ff-hub-card lg:col-span-7" style="{{ 'sky' | accent }}">
       <div class="ff-hub-band">
@@ -50,7 +59,7 @@ bare: true
       </div>
       <div class="flex flex-1 flex-col gap-5 p-6 sm:p-8">
         <p class="leading-relaxed text-ink-700">{{ "service.reports.card_body" | t(L) }}</p>
-        {#- the button comes before the facts (on phones it is under the heading instead, above) -#}
+        {#- the buttons come before the facts (on phones they are under the heading instead, above) -#}
         <div class="flex flex-col items-start gap-2 max-sm:hidden">{{ uploadBtn | safe }}</div>
         <ul class="ff-facts border-t border-ink-100 pt-5" role="list">
           <li>{% icon "calendar-clock", "size-5 shrink-0" %}<span><strong>{{ "service.reports.due_title" | t(L) }}</strong> {{ "service.reports.due_body" | t(L) }}</span></li>

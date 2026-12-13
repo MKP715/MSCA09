@@ -83,7 +83,7 @@ Items in sections 1, 2, 5 and 6 are not repeated; each role starts with a pointe
 - [ ] **[Soon] Confirm** when 76-2 to 76-6 were first presented (June 14 ASC-1 or Aug 9; 76-6 may have been a Board item), and with the Treasurer A/P the first date of 76-B26 (recorded Jan 11, 2026, but its summary mentions the Feb and Mar ASCs). *Where:* `/service/motions/`.
 - [ ] **[Soon] Decide** how minutes awaiting approval appear: a draft marked "draft / borrador" (as for Aug 9) or the "Not posted yet" notice (Sept 13 shows it from about Oct 28). *Where:* `/service/area-meetings/`.
 - [ ] **[Soon] Confirm** for the calendar: Jun 8, 2025 was an ASC (calendar says Assembly), Apr 12, 2026's name, and that Aug 9, 2026 was hybrid. *Where:* `/calendar/` (section 4).
-- [ ] **[Soon] Confirm** the report upload form now linked from [/service/reports/](https://msca09aa.org/service/reports/) (Service menu; short address `/report/`): open it from an ordinary Gmail account — it asks for a Google sign-in, so check that DCMCs and chairs outside any one organisation can use it; that it is owned by an Area account and its responses go to a role account; its language (the Spanish page says it may be in English); and that reports are due **by the 1st of the month**, as the page says. *Where:* `/service/reports/`.
+- [ ] **[Soon] Confirm** the report upload forms (DCMCs and committee chairs, see section 35) now linked from [/service/reports/](https://msca09aa.org/service/reports/) (Service menu; short address `/report/`): open each from an ordinary Gmail account — both ask for a Google sign-in, so check that DCMCs and chairs outside any one organisation can use them; that they are owned by an Area account and their responses go to a role account; their language (the Spanish page says they may be in English); and that reports are due **by the 1st of the month**, as the page says. *Where:* `/service/reports/`.
 - [ ] **[Soon] Do** in future Area e-mails: link documents to their page in the site's library (e.g. `/documents/`) rather than to Drive or Google Docs copies; use only flyers that show role contacts; link "Contributions link here" to `/contribute/`. Never paste an Area e-mail into a calendar entry — its links carry the recipient's subscriber code and its footer says "do not post". *Where:* the Mailchimp template.
 
 ### Registrar
@@ -1356,6 +1356,22 @@ From the host committee's list of changes:
 - [ ] **Delegate:** on the next slides, the "New website" slide can point straight to msca09aa.org: its QR code goes
   through qrdynamic.app and its caption prints the old test address mkp715.github.io/MSCA09/. The Final Report slide's
   "Digital copy … on MSCA09AA.ORG" link still goes to the old site's 2025 (75th) page.
+
+## 35. Done on December 13, 2026 — a second report form, for committee chairs
+
+- **Send your report to the Secretary** ([/service/reports/](https://msca09aa.org/service/reports/), short address
+  `/report/`) now has two upload buttons: **DCMCs** ("Upload your district report", the form the page already linked)
+  and **Committee chairs** ("Upload your committee report", the Secretary's new form). Both are Google Forms that ask
+  for a Google sign-in. The page and its Spanish version say which form is for whom, and the FAQ on the Secretary's
+  card on [/about/panel/](https://msca09aa.org/about/panel/#secretary) mentions both forms. The form addresses
+  are the rows `service.reports.form.url` (DCMCs) and `service.reports.form_chairs.url` (committee chairs) in
+  `data/text/service.csv`.
+
+**Still to do**
+- [ ] **Area Secretary:** which form do **Area officers** (Chair, Delegate, Treasurers, Registrar …) use for their
+  reports? Until we hear, the page tells officers and anyone else who reports at an Area meeting that they can e-mail
+  their report to secretary@msca09aa.org. Please also confirm that both forms take reports from any Google account,
+  and say if either form has a Spanish version.
 
 ## How to send information to the webmaster
 
