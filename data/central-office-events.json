@@ -625,6 +625,52 @@
    "zip": ""
   },
   {
+   "address": "",
+   "allDay": true,
+   "also": [],
+   "cats": [],
+   "city": "",
+   "cost": "",
+   "end": "",
+   "endDate": "2027-02-01",
+   "flags": [
+    "place-on-flyer"
+   ],
+   "flyers": [
+    {
+     "h": 607,
+     "mime": "image/png",
+     "pdf": "",
+     "sha256": "7aaa6a543da37062fab06e9fe68ca1667c6bac174054413331eda6c5b4614c6b",
+     "sizes": [
+      [
+       300,
+       "https://hacoaa.org/wp-content/uploads/big-book-new-300x223.png"
+      ],
+      [
+       768,
+       "https://hacoaa.org/wp-content/uploads/big-book-new-768x570.png"
+      ]
+     ],
+     "url": "https://hacoaa.org/wp-content/uploads/big-book-new.png",
+     "w": 818
+    }
+   ],
+   "format": "In person",
+   "id": "co-haco-27735",
+   "lang": "English",
+   "office": "haco",
+   "src": "https://hacoaa.org/sober-event/5th-edition-big-book-of-alcoholics-anonymous/",
+   "srcHash": "6748ddd3a220bd98d9582c5b1caeb7c7bff857ca",
+   "start": "2027-02-01",
+   "summary": "",
+   "title": "5th Edition Big Book of Alcoholics Anonymous",
+   "title_es": "",
+   "type": "Event",
+   "venue": "",
+   "zip": ""
+  },
+  {
    "address": "2001 Point West Way",
    "allDay": false,
    "also": [],
@@ -1046,13 +1092,13 @@
   "coachella-hispana": {
    "adapter": "watch",
    "count": 1,
-   "errorKind": "",
-   "failingSince": "",
+   "errorKind": "robots",
+   "failingSince": "2026-12-14",
    "flyers": {},
    "lastChange": "2026-12-08",
    "pageModified": "",
    "sources": {},
-   "status": "watch",
+   "status": "error",
    "unparsed": 0,
    "watchModified": "2026-12-06T20:56:50"
   },
@@ -1071,18 +1117,19 @@
   },
   "haco": {
    "adapter": "tribe",
-   "count": 6,
+   "count": 7,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
     "https://hacoaa.org/wp-content/uploads/A9-Holiday.png": "3849e1e35bcbf1da9336ff2962aa0d423c530c0b25072a2620394da65c1ce223 1024 1536 image/png",
     "https://hacoaa.org/wp-content/uploads/IE.jpg": "3861a27985ba8b229078660153945009f24a656ecf74c4311660e75650ab89d5 1545 1999 image/jpeg",
     "https://hacoaa.org/wp-content/uploads/acypaa-holiday.png": "ceb429334d1a86d79bf2c7d2bfe5938c7e8176d37936322626b4324ba6e9913f 1429 2000 image/png",
+    "https://hacoaa.org/wp-content/uploads/big-book-new.png": "7aaa6a543da37062fab06e9fe68ca1667c6bac174054413331eda6c5b4614c6b 818 607 image/png",
     "https://hacoaa.org/wp-content/uploads/holoiday-26.png": "362822cf87c064e5c6b2e041cc261b0847cec676d817a8760522b79609eb3647 624 749 image/png",
     "https://hacoaa.org/wp-content/uploads/ocaa.jpg": "bc2debe634adecf7cec6a7b3b7124bfe74243d0e9365bc325a1187d1b1095014 1600 2067 image/jpeg",
     "https://hacoaa.org/wp-content/uploads/prasaa.jpg": "ea49199c8bc590ea5ff9784878080f0c3658aa4b51e9fb4d1d1e81f57a9ff6f8 1600 2071 image/jpeg"
    },
-   "lastChange": "2026-12-11",
+   "lastChange": "2026-12-14",
    "pageModified": "",
    "sources": {
     "co-haco-27695": "2026-12-26 8c5b8b0bf712db93fb27e45b6e31696b4674a5a9",
@@ -1090,7 +1137,8 @@
     "co-haco-27715": "2027-03-07 1d6b49aa77e6d0580f950862c0f1f40a57193704",
     "co-haco-27721": "2026-12-25 54264d147f77f2e5081810f7f32445b46a77ca57",
     "co-haco-27724": "2026-12-20 695f36d80fdd2cd7a079dbe5e159f5cee7f46ca6",
-    "co-haco-27728": "2026-12-14 613598fa4cadab1301ee4f78fcea5e3ed150cb0e"
+    "co-haco-27728": "2026-12-14 613598fa4cadab1301ee4f78fcea5e3ed150cb0e",
+    "co-haco-27735": "2027-02-01 6748ddd3a220bd98d9582c5b1caeb7c7bff857ca"
    },
    "status": "ok",
    "unparsed": 0,
@@ -1256,21 +1304,21 @@
   "sur-bahia": {
    "adapter": "tribe",
    "count": 1,
-   "errorKind": "",
-   "failingSince": "",
+   "errorKind": "robots",
+   "failingSince": "2026-12-14",
    "flyers": {},
    "lastChange": "2026-12-07",
    "pageModified": "",
    "sources": {},
-   "status": "empty",
+   "status": "error",
    "unparsed": 0,
    "watchModified": ""
   },
   "sureste-riverside": {
    "adapter": "tribe",
    "count": 2,
-   "errorKind": "",
-   "failingSince": "",
+   "errorKind": "http-403",
+   "failingSince": "2026-12-14",
    "flyers": {
     "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_1.jpg": "b198d30ab97117233aabfc0e8055f0061121ee9e2fd02f5c2844bf3cae631b9a 2200 1700 image/jpeg",
     "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_2.jpg": "b3e2bc9f63db7bbeed76031fc9c21d2a9b908e1701418304990114bdde789b40 2200 1700 image/jpeg",
@@ -1282,15 +1330,15 @@
     "co-sureste-riverside-1340": "2026-12-26 7b3693f9baae6fbb2a70c27af0b70b1cc418d022",
     "co-sureste-riverside-1369": "2026-12-31 c6a9c1adbcfab98b02f0937c71affdea3cc66f19"
    },
-   "status": "ok",
+   "status": "error",
    "unparsed": 0,
    "watchModified": ""
   },
   "temecula": {
    "adapter": "tvco",
    "count": 4,
-   "errorKind": "",
-   "failingSince": "",
+   "errorKind": "http-403",
+   "failingSince": "2026-12-14",
    "flyers": {
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/2026ChildrensHolidayParty.pdf": "2cede80c9ddac46e546c8b6be003ee08243373525ac4203bdfcbd55b205e39f4 0 0 application/pdf",
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/ACYPAA_LIV.png": "b34ea7a9b2ea252598f9738e31d04d818bb6eee6674b7dd1acab8b7ee207a3f3 1429 2000 image/png",
@@ -1304,20 +1352,20 @@
     "co-temecula-children-s-holiday-party-20261219": "2026-12-19 a8148b749f43ca6d51f63fcdbfe53bc626842dfc",
     "co-temecula-tvco-open-house-20270123": "2027-01-23 b3ff39a6c7201274e2746c4310be5fccca5176d1"
    },
-   "status": "ok",
+   "status": "error",
    "unparsed": 3,
    "watchModified": ""
   },
   "victor-valley": {
    "adapter": "watch",
    "count": 0,
-   "errorKind": "",
-   "failingSince": "",
+   "errorKind": "http-403",
+   "failingSince": "2026-12-14",
    "flyers": {},
    "lastChange": "2026-11-10",
    "pageModified": "",
    "sources": {},
-   "status": "watch",
+   "status": "error",
    "unparsed": 0,
    "watchModified": "2026-11-09T16:08:46"
   }
