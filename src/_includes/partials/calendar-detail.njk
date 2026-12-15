@@ -41,7 +41,18 @@
                 <p class="mt-1 flex items-center gap-1.5 text-sm text-ink-600" x-show="selReg()">{% icon "door-open", "size-3.5 shrink-0" %}<span x-text="selReg()"></span></p>
               </dd>
             </div>
-            <template x-if="ss && ss.location && !ss.location.tba">
+            {#- a date with a place of its own (edited in Google Calendar: events.json pl) shows that place instead -#}
+            <template x-if="sel && sel.pl">
+              <div class="cd-row">
+                <dt class="cd-row__icon">{% icon "map-pin", "size-4" %}<span class="sr-only">{{ "calendar.info.where" | t(L) }}</span></dt>
+                <dd>
+                  <p class="font-semibold text-ink-900" x-show="sel.pl.name" x-text="sel.pl.name"></p>
+                  <p class="text-sm text-ink-600" x-text="sel.pl.address"></p>
+                  <a :href="sel.pl.maps" x-show="sel.pl.maps" target="_blank" rel="noopener" class="mi-link">{% icon "navigation", "size-4" %}{{ "calendar.directions" | t(L) }}</a>
+                </dd>
+              </div>
+            </template>
+            <template x-if="ss && ss.location && !ss.location.tba && !(sel && sel.pl)">
               <div class="cd-row">
                 <dt class="cd-row__icon">{% icon "map-pin", "size-4" %}<span class="sr-only">{{ "calendar.info.where" | t(L) }}</span></dt>
                 <dd>
@@ -51,7 +62,7 @@
                 </dd>
               </div>
             </template>
-            <template x-if="ss && ss.location && ss.location.tba">
+            <template x-if="ss && ss.location && ss.location.tba && !(sel && sel.pl)">
               <div class="cd-row">
                 <dt class="cd-row__icon">{% icon "map-pin", "size-4" %}<span class="sr-only">{{ "calendar.info.where" | t(L) }}</span></dt>
                 <dd><p class="font-semibold text-ink-900" x-text="!isCo() ? {{ 'calendar.place_tba' | t(L) | json }} : ss.location.on === 'flyer' ? {{ 'calendar.offices.place_on_flyer' | t(L) | json }} : {{ 'calendar.offices.place_on_site' | t(L) | json }}">{{ "calendar.place_tba" | t(L) }}</p></dd>

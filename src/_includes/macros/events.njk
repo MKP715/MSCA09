@@ -477,7 +477,8 @@
 {% endmacro %}
 
 {#- ---------------------------------------------------------------- meetingInfo -#}
-{#- partials/district-gsr.njk repeats this panel's When / Where / Join online / Contact / Cost / notes blocks for its GSR School cards: change both together. -#}
+{#- partials/district-gsr.njk repeats this panel's When / Where / Join online / Contact / Cost / notes blocks for its GSR School cards: change both together.
+    (One difference: a date with a place of its own, s.dateDetails, is named on the card's "Next:" line only.) -#}
 {% macro meetingInfo(o) %}
 {%- set s = o.series -%}
 {%- if s -%}
@@ -508,12 +509,20 @@
         <p class="mi-reg">{% icon "door-open", "size-4 shrink-0" %}<span>{{ s | calLoc("registration", L) }}</span></p>
         {%- endif %}
         {%- set nexts = (s.upcomingDates or []) | where("status", "confirmed") | limit(4) %}
+        {#- true when Where (below) lists the next dates' own places: an entry in person or hybrid whose place is to be
+            announced; otherwise (a regular place, or online only) a date's own place goes on the "Next:" line -#}
+        {%- set whereByDate = s.recurring and ((s.location and s.location.tba) or (not s.location and (s.format == "In person" or s.format == "Hybrid"))) %}
         {%- if s.recurring and nexts.length %}
         <ul class="mt-2" data-limit="1" role="list" data-lastmod-skip>
           {%- for n in nexts %}
           <li class="mi-next"{% if not loop.first %} hidden{% endif %} data-hide-after="{{ n.end }}" data-when="{{ n.start }}" data-until="{{ n.end }}">
             <span class="inline-flex items-center gap-1.5 whitespace-nowrap">{% icon "arrow-right", "size-3.5 shrink-0" %}{{ "calendar.info.next" | t(L) }}:</span>
             <strong class="text-ink-900">{{ n.start | dt("date", L) }}</strong>
+            {#- a date with a place of its own (edited in Google Calendar: s.dateDetails) says where on this line, unless
+                Where lists the dates' places (whereByDate) -#}
+            {%- set nd = (s.dateDetails or []) | find("key", n.key) %}
+            {%- set ndPlace = (([nd.place.name, nd.place.city] | select | join(", ")) or nd.place.address) if (nd and nd.place) else "" %}
+            {%- if ndPlace and not whereByDate %}<span>· {{ ndPlace }}</span>{% endif %}
             <span data-rel hidden class="rel-badge"></span>
           </li>
           {%- endfor %}
@@ -527,28 +536,51 @@
     </div>
 
     {#- WHERE -#}
-    {%- if s.location %}
+    {%- if s.location and not s.location.tba %}
     <div class="mi-block">
       <span class="mi-icon">{% icon "map-pin", "size-5" %}</span>
       <div class="min-w-0">
         <p class="mi-label">{{ "calendar.info.where" | t(L) }}</p>
-        {%- if s.location.tba %}
-        <div class="mi-value">{{ "calendar.place_tba" | t(L) }}</div>
-        {%- else %}
         {%- if s.location.name %}<div class="mi-value">{{ s.location.name }}</div>{% endif %}
         {%- if s.location.address %}<div class="{{ 'mi-sub' if s.location.name else 'mi-value' }}">{{ s.location.address }}</div>{% endif %}
         {%- if s.location.mapsUrl %}
         <a href="{{ s.location.mapsUrl }}" target="_blank" rel="noopener" class="mi-link">{% icon "navigation", "size-4" %}{{ "calendar.directions" | t(L) }}</a>
         {%- endif %}
-        {%- endif %}
       </div>
     </div>
-    {%- elif s.format == "In person" or s.format == "Hybrid" %}
+    {%- elif s.location or s.format == "In person" or s.format == "Hybrid" %}
     <div class="mi-block">
       <span class="mi-icon">{% icon "map-pin", "size-5" %}</span>
       <div class="min-w-0">
         <p class="mi-label">{{ "calendar.info.where" | t(L) }}</p>
-        <div class="mi-value">{{ "calendar.place_tba" | t(L) }}</div>
+        {#- a repeating entry whose place is to be announced, and one of its next dates has a place of its own (that date
+            edited in Google Calendar: s.dateDetails, e.g. a meeting held where the host district chooses each month):
+            each of those dates with its place or "to be announced", and its day; the list moves on with the "Next:"
+            line (data-limit, data-hide-after). data-lastmod-skip on both forms, so the sitemap date does not change
+            when the list goes back to "to be announced" after that date (only an edit in Google Calendar re-dates) -#}
+        {%- set placed = [] %}
+        {%- for n in nexts or [] %}{% set nd = (s.dateDetails or []) | find("key", n.key) %}{% if nd and nd.place %}{% set placed = placed.concat([n.key]) %}{% endif %}{% endfor %}
+        {%- if s.recurring and placed.length %}
+        <ul data-limit="1" role="list" data-lastmod-skip>
+          {%- for n in nexts %}
+          {%- set nd = (s.dateDetails or []) | find("key", n.key) %}
+          <li{% if not loop.first %} hidden{% endif %} data-hide-after="{{ n.end }}">
+            {%- if nd and nd.place %}
+            {%- if nd.place.name %}<div class="mi-value">{{ nd.place.name }}</div>{% endif %}
+            {%- if nd.place.address %}<div class="{{ 'mi-sub' if nd.place.name else 'mi-value' }}">{{ nd.place.address }}</div>{% endif %}
+            {%- else %}
+            <div class="mi-value">{{ "calendar.place_tba" | t(L) }}</div>
+            {%- endif %}
+            <p class="mi-sub">{{ "calendar.info.place_on" | t(L, { date: n.start | dt("date", L) }) }}</p>
+            {%- if nd and nd.place and nd.place.mapsUrl %}
+            <a href="{{ nd.place.mapsUrl }}" target="_blank" rel="noopener" class="mi-link">{% icon "navigation", "size-4" %}{{ "calendar.directions" | t(L) }}</a>
+            {%- endif %}
+          </li>
+          {%- endfor %}
+        </ul>
+        {%- else %}
+        <div class="mi-value"{% if s.recurring %} data-lastmod-skip{% endif %}>{{ "calendar.place_tba" | t(L) }}</div>
+        {%- endif %}
         {%- if s.web %}<p class="mi-sub">{{ "calendar.info.see_website" | t(L) }}</p>{% endif %}
       </div>
     </div>

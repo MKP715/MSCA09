@@ -1593,11 +1593,13 @@ export function googleAddUrl(s, occ, lang, siteUrl = '', localUrl = null) {
   if (allDay) p.set('dates', `${gdate(o ? o.date : s.startDate)}/${gdate(toLA(end).toISODate())}`);
   else p.set('dates', `${gstamp(start)}/${gstamp(end)}`);
   p.set('ctz', AREA_TZ);
-  const det = publicDetails(s, L, siteUrl, { localUrl });
+  // the whole repeating entry (no occ): its own place; one date: that date's own place and notes, if it has them
+  const one = !(s.recurring && s.rrule && !occ);
+  const det = withDateNotes(publicDetails(s, L, siteUrl, { localUrl }), one ? o : null, L);
   if (det) p.set('details', det);
-  const where = s.location ? s.location.raw : (s.online && s.online.joinUrl) || '';
+  const where = (one && o && o.placeRaw) || (s.location ? s.location.raw : (s.online && s.online.joinUrl) || '');
   if (where) p.set('location', where);
-  if (s.recurring && s.rrule && !occ) p.set('recur', `RRULE:${s.rrule}`);
+  if (!one) p.set('recur', `RRULE:${s.rrule}`);
   return `https://calendar.google.com/calendar/render?${p.toString()}`;
 }
 
@@ -1611,9 +1613,9 @@ export function outlookAddUrl(s, occ, lang, siteUrl = '', localUrl = null) {
   p.set('startdt', toLA(start).toISO({ suppressMilliseconds: true }));
   p.set('enddt', toLA(end).toISO({ suppressMilliseconds: true }));
   if (o ? o.allDay : s.allDay) p.set('allday', 'true');
-  const det = publicDetails(s, L, siteUrl, { localUrl });
+  const det = withDateNotes(publicDetails(s, L, siteUrl, { localUrl }), o, L);
   if (det) p.set('body', det);
-  const where = s.location ? s.location.raw : (s.online && s.online.joinUrl) || '';
+  const where = (o && o.placeRaw) || (s.location ? s.location.raw : (s.online && s.online.joinUrl) || '');
   if (where) p.set('location', where);
   return `https://outlook.live.com/calendar/0/deeplink/compose?${p.toString()}`;
 }
@@ -1685,10 +1687,27 @@ export function seriesToVevents(s, { siteUrl = '', stamp, instances = [], lang =
       ridDate ? `RECURRENCE-ID;VALUE=DATE:${gdate(o.recurrenceId)}` : `RECURRENCE-ID;TZID=America/Los_Angeles:${laLocal(o.recurrenceId)}`);
     if (o.allDay) out.push(icsWhen('DTSTART', o.start, true, o.date), icsWhen('DTEND', o.end, true, toLA(o.end).toISODate()));
     else out.push(icsWhen('DTSTART', o.start, false), icsWhen('DTEND', o.end || o.start, false));
-    out.push(`SUMMARY:${icsEscape((es && o.title_es) || o.title || title)}`, ...common());
+    out.push(`SUMMARY:${icsEscape((es && o.title_es) || o.title || title)}`);
+    // a date with a place or notes of its own (src/_data/calendar.js dateOwnDetails): those, else the entry's
+    if (o.placeRaw || (o.dateNotes_en || []).length || (o.dateNotes_es || []).length) {
+      const oDet = withDateNotes(det, o, lang, true);
+      if (o.placeRaw || where) out.push(`LOCATION:${icsEscape(o.placeRaw || where)}`);
+      if (oDet) out.push(`DESCRIPTION:${icsEscape(oDet)}`);
+      if (siteUrl) out.push(`URL:${siteUrl}${es ? '/es' : ''}${s.url}`);
+    } else out.push(...common());
     out.push(`STATUS:${o.status === 'cancelled' ? 'CANCELLED' : 'CONFIRMED'}`, 'TRANSP:OPAQUE', 'END:VEVENT');
   }
   return out;
+}
+/** An entry's public details with one date's own Note lines first (dateNotes_en / dateNotes_es of a page occurrence:
+ *  src/_data/calendar.js dateOwnDetails): those in the language asked for, else the other language's; `bilingual`
+ *  (the .ics files, whose details carry both languages' notes): the English ones, then the Spanish ones. */
+function withDateNotes(det, o, lang, bilingual = false) {
+  if (!o) return det;
+  const en = (o.dateNotes_en || []).filter(Boolean), es = (o.dateNotes_es || []).filter(Boolean);
+  const lines = bilingual && lc(lang) !== 'es' ? [...en, ...es]
+    : lc(lang) === 'es' ? (es.length ? es : en) : (en.length ? en : es);
+  return lines.length ? [lines.join('\n'), det].filter(Boolean).join('\n\n') : det;
 }
 const icsHead = (name, desc) => ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MSCA09//Area calendar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
   `X-WR-CALNAME:${icsEscape(name)}`, ...(desc ? [`X-WR-CALDESC:${icsEscape(desc)}`] : []), 'X-WR-TIMEZONE:America/Los_Angeles', ...LA_VTIMEZONE];

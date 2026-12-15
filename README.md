@@ -249,6 +249,18 @@ personal details is put on hold and disappears from the site (see [Flyers and PD
 **Repeating meetings:** use Google Calendar's *Custom* repeat (e.g. "Monthly on the third
 Thursday"), and **always set an end date**, normally the end of the panel. To skip a date, delete that one occurrence;
 to move one, edit just that occurrence. The site follows both.
+A date can also get its **own details**: open that date, edit it, and save with *This event* only. Give it its own
+Location, `Host:`, `IMG:` flyers, `Link:` documents, and `Note:` / `Nota:` lines (keep the entry's other lines as
+Google copied them). For each of the entry's next 8 dates that has its own details, until that date is over:
+- the entry's page shows a section **"Details for (date)"** with what that date adds;
+- the event, committee and district pages show the date's place: under **Where**, with its date, for an in-person or
+  hybrid entry whose place is to be announced, else on the **"Next:"** line; the /calendar/ page shows it in the
+  date's details;
+- a `Host:` line puts that date (only) on the host district's page and under that district in the calendar's filter;
+- the date's place and notes go into its add-to-calendar links and `.ics` files, and its flyer gets its own card on
+  the Event flyers page.
+
+Example: the Spanish Interdistrict Meeting (last Sunday of the month) meets where the host district chooses each month.
 
 **Area meetings:** each Assembly, ASC, Pre-Conference and FORO has its own entry (Type `Assembly`,
 `Area Committee` or `Foro`, `Host: D18`, `Título:`, `Registration: 8:00 AM` and the Area Zoom lines), added as soon as

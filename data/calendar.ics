@@ -1668,7 +1668,46 @@ DESCRIPTION:MSCA09|Committee|In person\nLanguage: Spanish\nTítulo: Reunión
  t Meeting (Reunión Interdistrital Hispana)\nLast Sunday of the month\, 8:00
   AM to 12:00 PM (Pacific)\nIn person. The place changes each month\; the ho
  st district announces it.\nSource: added 2026-12-08 at the owner's request
-LAST-MODIFIED:20261209T013007Z
+LAST-MODIFIED:20261215T210122Z
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Spanish Interdistrict Meeting
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Los_Angeles:20261227T080000
+DTEND;TZID=America/Los_Angeles:20261227T120000
+UID:59evadrfo8usralb5l71qummgs@google.com
+RECURRENCE-ID;TZID=America/Los_Angeles:20261227T080000
+CREATED:20261209T013007Z
+DESCRIPTION:MSCA09|Committee|In person\nLanguage: Spanish\nTítulo: Reunión 
+ Interdistrital Hispana\nHost: D24\nIMG: Flyer (English) https://drive.googl
+ e.com/file/d/1ejOycwYe6adhJbdUdu7sIRC63zfqRUgP/view?usp=sharing\nIMG: Flyer
+  (Spanish) https://drive.google.com/file/d/1J9B6fnFQgPzqeiAhu3sDlA6IWh8fG7m
+ r/view?usp=sharing\nLink: Agenda (English\, PDF) https://drive.google.com/f
+ ile/d/1Nzx32rn91HUXY1bLOi7uPAxKaFdWZbXx/view\nLink: Orden del día (español\
+ , PDF) https://drive.google.com/file/d/1O72GMSzGSF7vEvnBmk5-iCkXww0Q-lyA/vi
+ ew\nNote: The Inter-District Meeting of the six Spanish-speaking districts 
+ (20–25) is held on the last Sunday of each month\, in Spanish. The place ch
+ anges each month: one of the districts hosts it in turn and announces where
+ .\nNote: Questions for the Inter-District Hispanic Chair: write to chair@ms
+ ca09aa.org\, which reaches the Area Chair.\nNote: December 27: registration
+  and breakfast 8:00–9:00 AM\, round tables 9:00–10:30 AM\, then the meeting
+  from 10:30 AM.\nNota: La Junta Interdistrital de los seis distritos de hab
+ la hispana (20 al 25) se celebra el último domingo de cada mes\, en español
+ . El lugar cambia cada mes: uno de los distritos es el anfitrión\, por turn
+ o\, y anuncia dónde será.\nNota: Preguntas para el Coordinador Interdistrit
+ al Hispano: escribe a chair@msca09aa.org\, que llega al Coordinador del Áre
+ a.\nNota: 27 de diciembre: registro y desayuno de 8:00 a 9:00 a. m.\, mesas
+  de trabajo de 9:00 a 10:30 a. m. y la junta a partir de las 10:30 a. m.\n-
+ -\nSpanish Interdistrict Meeting (Reunión Interdistrital Hispana)\nLast Sun
+ day of the month\, 8:00 AM to 12:00 PM (Pacific)\nIn person. The place chan
+ ges each month\; the host district announces it.\nSource: added 2026-12-08 
+ at the owner's request. December 27\, 2026 (this date only): host\, place a
+ nd agenda from the host district's English and Spanish agenda flyers\, sent
+  by the owner on 2026-12-15 (the Area's copies in docs/events/2026).
+LAST-MODIFIED:20261215T212359Z
+LOCATION:Grupo Solo Por Hoy\, 1117 W 17th St\, Santa Ana\, CA 92706
 SEQUENCE:0
 STATUS:CONFIRMED
 SUMMARY:Spanish Interdistrict Meeting

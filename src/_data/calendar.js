@@ -228,6 +228,44 @@ const flyerOf = (id, lang) => ({
 function flyersFirst(list, lang) {
   return list.some((f) => f.lang === lang) ? [...list.filter((f) => f.lang === lang), ...list.filter((f) => f.lang !== lang)] : list;
 }
+// What one date of a repeating entry adds to the entry's own details when it was edited in Google Calendar ("This
+// event" only): a place, host districts, flyers (IMG: lines), documents (Link: lines) or Note / Nota lines of its own,
+// e.g. the Spanish Interdistrict Meeting, held each month where the district whose turn it is to host chooses.
+// `o` is an expanded date (src/_lib/calendar.js expandOccurrences), `s` its entry as the pages use it. Only what
+// differs from the entry: the entry's own Note lines and documents, copied into the edited date by Google Calendar, are
+// left out. null when the date adds nothing (a date only moved, renamed or cancelled). Shown:
+//  - on the entry's page, until that date is over: a section "Details for <date>" (event.njk);
+//  - by meetingInfo (event, committee and district pages): the place under Where for an entry without a place of its
+//    own, else on its "Next:" line; districtEvents (src/_lib/plugins/districts.js): the date on its host district's page;
+//  - in the date's .ics event and add-to-calendar links (placeRaw / dateNotes_*, src/_lib/calendar.js).
+function dateOwnDetails(o, s) {
+  const ov = o.override;
+  if (!ov) return null;
+  const f = ov.fields || null;
+  const loc = cleanLocation(ov.location);
+  const place = loc && !loc.tba && !(s.location && s.location.raw === loc.raw) ? loc : null;
+  const sig = (l) => l.map((x) => `${x.id}:${x.lang || ""}`).join("|");
+  const own = f ? (f.images || []).filter((i) => i.driveId).map((i) => flyerOf(i.driveId, i.lang)) : [];
+  const flyers = own.length && sig(own) !== sig(s.flyers) ? own : [];
+  const seriesUrls = new Set((s.links || []).map((k) => k.url));
+  const links = f ? cleanLinks(f.links).filter((k) => !seriesUrls.has(k.url)) : [];
+  // Note lines: those the entry does not have. Nota lines: those the entry's Spanish notes do not have; but for an
+  // entry with no Nota: lines in Google Calendar (its Spanish notes, if any, are a data/text/calendar.csv row, in other
+  // words than an editor's translation in the date), when the date has Note lines of its own and as many Nota lines
+  // as Note lines, each Nota line goes with the Note line in its place (own or the entry's)
+  const noteList = f ? f.notes || [] : [];
+  const notaList = f ? f.notesEs || [] : [];
+  const ownNote = noteList.map((n) => !(s.notes_en || []).includes(n));
+  const notesEn = noteList.filter((n, i) => ownNote[i]);
+  const paired = !s.hasNotaLines && ownNote.some(Boolean) && notaList.length === noteList.length;
+  const notesEs = notaList.filter((n, i) => (paired ? ownNote[i] : true) && !(s.notes_es || []).includes(n));
+  const hosts = f ? [...new Set((f.districts || []).filter((d) => d.role === "host").map((d) => d.district))].filter((d) => !(s.districts || []).includes(d)) : [];
+  if (!place && !flyers.length && !links.length && !notesEn.length && !notesEs.length && !hosts.length) return null;
+  return {
+    place, hosts, links, notes_en: notesEn, notes_es: notesEs,
+    flyers, flyers_en: flyersFirst(flyers, "en"), flyers_es: flyersFirst(flyers, "es"),
+  };
+}
 // Title-ES is often typed without accents ("Comite de Servicio de Area"); restore the common ones.
 const ES_ACCENTS = { Comite: "Comité", comite: "comité", Area: "Área", area: "área", Reunion: "Reunión", reunion: "reunión",
   Sesion: "Sesión", sesion: "sesión", Informacion: "Información", informacion: "información", Publica: "Pública", publica: "pública",
@@ -533,6 +571,7 @@ function build(icsText) {
       // Note: lines (English) and Nota: lines (Spanish); pages pick with the calNotes filter
       notes: e.notes || [], note: (e.notes || []).join(" "),
       notes_en: e.notes || [], notes_es: spanishNotes(e, slug, staleNoteRows, linkFixes),
+      hasNotaLines: (e.notesEs || []).length > 0, // Nota: lines in Google Calendar itself (dateOwnDetails)
       registration: e.registration || "", registrationStart: regIso,
       registration_en: regIso ? regLabel(e.time.startDate, e.registration, "en") : "",
       registration_es: regIso ? regLabel(e.time.startDate, e.registration, "es") : "",
@@ -602,6 +641,9 @@ function build(icsText) {
   // a single date of a repeating entry with IMG: lines of its own: its flyers (occurrence key -> list, shaped like a
   // series' flyers), for the flyer wall
   const ownFlyers = new Map();
+  // a single date of a repeating entry with a place, host, flyers, documents or notes of its own (dateOwnDetails):
+  // occurrence key -> those details, for the entry's page (s.dateDetails, below)
+  const ownDetails = new Map();
   // an expanded date as the pages use it (also for the flyer wall's entries further ahead, below)
   const toOccurrence = (o) => {
     const s = byUid[o.uid];
@@ -621,6 +663,10 @@ function build(icsText) {
     };
     const key = `${o.uid}@${la(start).toFormat("yyyyLLddHHmm")}`;
     if (ovImages) ownFlyers.set(key, ovImages.filter((i) => i.driveId).map((i) => flyerOf(i.driveId, i.lang)));
+    const own = o.recurring ? dateOwnDetails(o, s) : null;
+    if (own) ownDetails.set(key, own);
+    // the districts a date edited with a Host: line of its own adds (its host district's page and calendar filter)
+    const dateHosts = own ? own.hosts : [];
     return {
       key,
       uid: o.uid, slug: s.slug, url: s.url,
@@ -634,7 +680,12 @@ function build(icsText) {
       registration_en: s.registration && !allDay ? regLabel(o.startDate, s.registration, "en") : "",
       registration_es: s.registration && !allDay ? regLabel(o.startDate, s.registration, "es") : "",
       city: o.city || (s.location && s.location.city) || "", venue: o.venue || (s.location && s.location.name) || "",
-      district: s.district, districts: s.districts, committee: s.committee, committees: s.committees,
+      district: s.district, districts: dateHosts.length ? [...new Set([...s.districts, ...dateHosts])] : s.districts, dateHosts,
+      // a date's own place and notes (dateOwnDetails) for its .ics event and add-to-calendar links
+      placeRaw: own && own.place ? own.place.raw : "", dateNotes_en: own ? own.notes_en : [], dateNotes_es: own ? own.notes_es : [],
+      // and for the /calendar/ page's pop-up (events.json pl)
+      ownPlace: own && own.place ? { name: own.place.name, address: own.place.address, mapsUrl: own.place.mapsUrl } : null,
+      committee: s.committee, committees: s.committees,
       flyer: flyerId ? driveImageUrl(flyerId, 800) : "", flyer_en: coverUrl("en"), flyer_es: coverUrl("es"),
       hasZoom: !!(o.hasZoom || (s.online && (s.online.zoomId || s.online.joinUrl))),
       zoomNamed: !!(o.hasZoom || s.zoomNamed),
@@ -665,6 +716,11 @@ function build(icsText) {
     const fut = list.filter(isUpcoming);
     s.upcomingDates = fut.slice(0, 8);
     s.next = fut.find((o) => o.status !== "cancelled") || null;
+    // its coming dates (of those listed: the next 8) that are on as planned and have details of their own, each with
+    // its key, time and those details
+    s.dateDetails = s.upcomingDates
+      .filter((o) => o.status === "confirmed" && ownDetails.has(o.key))
+      .map((o) => ({ key: o.key, date: o.date, start: o.start, end: o.end, timeLabel_en: o.timeLabel_en, timeLabel_es: o.timeLabel_es, ...ownDetails.get(o.key) }));
     s.cancelledDates = list.filter((o) => o.status === "cancelled").map((o) => o.date);
     s.pastDates = list.filter((o) => !isUpcoming(o)).slice(-3).reverse();
     s.occurrenceCount = list.length;

@@ -204,6 +204,90 @@ eleventyComputed:
         {{ meetingInfo({ series: s, lang: L, addId: "add" }) }}
       </div>
 
+      {#- the coming dates of a repeating entry that have a place, host, notes, documents or flyers of their own (that
+          one date edited in Google Calendar: s.dateDetails, dateOwnDetails in src/_data/calendar.js), each until it is
+          over (data-hide-after). data-lastmod-skip: the calendar edit dates the page (lastModified), and the block going
+          away after its date is the dates rolling forward, as in "Next dates" -#}
+      {%- set ddSeen = [] %}
+      {%- for dd in s.dateDetails or [] %}
+      {%- set ddNotes = dd | calNotes(L) %}
+      {%- set ddFlyers = dd["flyers_" + L.code] or dd.flyers %}
+      {#- only when this page has something to show (a date that adds only a Nota: line shows nothing in English) -#}
+      {%- if dd.place or dd.hosts.length or ddNotes.length or dd.links.length or ddFlyers.length %}
+      {#- the anchor is the day (#date-2026-12-27); when the entry meets twice that day, the second one's has its time,
+          and both headings say the time -#}
+      {%- set ddTwice = ((s.dateDetails or []) | where("date", dd.date)).length > 1 %}
+      {%- set ddId = "date-" + dd.date + (("-" + dd.start.slice(11, 13) + dd.start.slice(14, 16)) if dd.date in ddSeen else "") %}
+      {%- set ddSeen = ddSeen.concat([dd.date]) %}
+      <section id="{{ ddId }}" class="reveal scroll-mt-28" aria-labelledby="{{ ddId }}-title" data-hide-after="{{ dd.end }}" data-lastmod-skip>
+        <h2 id="{{ ddId }}-title" class="mb-4 font-display text-2xl font-bold text-ink-950">{{ "calendar.event.date_own" | t(L, { date: (dd.start | dt("long", L)) + ((", " + (dd | calLoc("timeLabel", L))) if ddTwice else "") }) }}</h2>
+        <div class="meeting-info" style="{{ s.color | accent }}">
+          {%- if dd.place or dd.hosts.length %}
+          <div class="meeting-info__grid first:mt-0">
+            {%- if dd.place %}
+            <div class="mi-block">
+              <span class="mi-icon">{% icon "map-pin", "size-5" %}</span>
+              <div class="min-w-0">
+                <p class="mi-label">{{ "calendar.info.where" | t(L) }}</p>
+                {%- if dd.place.name %}<div class="mi-value">{{ dd.place.name }}</div>{% endif %}
+                {%- if dd.place.address %}<div class="{{ 'mi-sub' if dd.place.name else 'mi-value' }}">{{ dd.place.address }}</div>{% endif %}
+                {%- if dd.place.mapsUrl %}
+                <a href="{{ dd.place.mapsUrl }}" target="_blank" rel="noopener" class="mi-link">{% icon "navigation", "size-4" %}{{ "calendar.directions" | t(L) }}</a>
+                {%- endif %}
+              </div>
+            </div>
+            {%- endif %}
+            {%- if dd.hosts.length %}
+            <div class="mi-block">
+              <span class="mi-icon">{% icon "map-pinned", "size-5" %}</span>
+              <div class="min-w-0">
+                <p class="mi-label">{{ "calendar.event.role_host" | t(L) }}</p>
+                {%- for h in dd.hosts %}
+                {%- set hd = calendar.districts | find("slug", h) %}
+                {%- set hpage = (districts and districts.bySlug and districts.bySlug[h]) or not (districts and districts.bySlug) %}
+                <div class="mi-value">{% if hpage %}<a href="{{ ('/districts/' + h + '/') | lurl(L) }}" class="hover:text-iris-700 hover:underline">{% endif %}{{ (hd | calLoc("label", L)) if hd else h }}{% if hpage %}</a>{% endif %}</div>
+                {%- endfor %}
+              </div>
+            </div>
+            {%- endif %}
+          </div>
+          {%- endif %}
+          {%- if ddNotes.length %}
+          <ul class="mi-notes first:mt-0" role="list">
+            {%- for n in ddNotes %}
+            <li>{% icon "info", "size-4 mt-0.5 shrink-0" %}<span>{% if n.lang != L.code %}<span lang="{{ n.lang }}">{{ n.text }}</span> <span class="mi-notes__tag">{{ "calendar.note_in_english" | t(L) }}</span>{% else %}{{ n.text }}{% endif %}</span></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+          {%- if dd.links.length %}
+          <ul class="mt-5 grid gap-3 first:mt-0 sm:grid-cols-2" role="list">
+            {%- for k in dd.links %}
+            <li>
+              {%- set kUrl = k.url | ownUrl(L) %}
+              <a href="{{ kUrl }}"{% if not kUrl.startsWith("/") %} target="_blank" rel="noopener"{% endif %} class="doc-tile group">
+                {%- if k.thumb %}
+                <img src="{{ k.thumb }}" alt="" aria-hidden="true" class="doc-tile__thumb" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'doc-tile__icon'}))">
+                {%- else %}
+                <span class="doc-tile__icon">{% icon "file-text", "size-6" %}</span>
+                {%- endif %}
+                <span class="min-w-0 flex-1">
+                  <span class="block font-semibold text-ink-900 group-hover:text-iris-700">{{ k | calLoc("label", L) }}</span>
+                  <span class="mt-0.5 block text-sm text-ink-500">{% if k.isPdf %}{{ "calendar.event.pdf" | t(L) }}{% elif k.driveId %}{{ "calendar.event.drive" | t(L) }}{% else %}{{ k.url | calHost }}{% endif %}</span>
+                </span>
+                {% icon "arrow-right" if kUrl.startsWith("/") else "external-link", "size-4 shrink-0 text-ink-300 group-hover:text-ink-600" %}
+              </a>
+            </li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+          {%- if ddFlyers.length %}
+          <div class="mt-5 first:mt-0">{{ flyerGallery({ flyers: ddFlyers, lang: L, alt: "calendar.flyer_alt" | t(L, { title: ttl }) }) }}</div>
+          {%- endif %}
+        </div>
+      </section>
+      {%- endif %}
+      {%- endfor %}
+
       {%- if s.covers and s.covers.cities and s.covers.cities.length %}
       <section class="reveal">
         <h2 class="mb-4 font-display text-2xl font-bold text-ink-950">{{ "calendar.event.covers" | t(L) }}</h2>

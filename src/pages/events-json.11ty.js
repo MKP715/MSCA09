@@ -26,6 +26,8 @@ const KEYS = {
   al: "other central offices that list the same event", im: "1 = read from a central office's website (no page here)",
   fx: "flyer of an imported event: the full https address of a checked picture on the office's website",
   ne: "1 = the office gives no end time (b = a + 2 hours, or the end of the last day of a multi-day event)",
+  pl: "a date of a repeating entry with a place of its own (that date edited in Google Calendar): { name, address, maps }",
+  dn: "that date's own Note lines: [English lines, Spanish lines]",
 };
 
 const compact = (o) => {
@@ -53,6 +55,8 @@ export function render({ calendar, officeEvents }) {
       st: o.status && o.status !== "confirmed" ? o.status : "",
       tl: [o.timeLabel_en, o.timeLabel_es],
       so: areaOffice[o.slug] || "",
+      pl: o.ownPlace ? compact({ name: o.ownPlace.name, address: o.ownPlace.address, maps: o.ownPlace.mapsUrl }) : null,
+      dn: (o.dateNotes_en || []).length || (o.dateNotes_es || []).length ? [o.dateNotes_en || [], o.dateNotes_es || []] : null,
     })
   );
   const stamp = (iso) => iso.slice(0, 16).replace(/[-T:]/g, "");

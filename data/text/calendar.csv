@@ -161,6 +161,7 @@ calendar.add.series_hint,Google Calendar and the .ics file add every date of thi
 calendar.info.label,When and where: {title},Cuándo y dónde: {title},
 calendar.info.when,When,Cuándo,
 calendar.info.where,Where,Dónde,
+calendar.info.place_on,On {date},El {date},"Under Where on a repeating meeting without a regular place, below the place of its next date when that date was edited in Google Calendar with a place of its own; {date} = e.g. Sun, Dec 27, 2026 / dom, 27 de dic de 2026"
 calendar.info.online,Join online,Únete en línea,
 calendar.info.contact,Contact,Contacto,
 calendar.info.cost,Cost,Costo,
@@ -341,6 +342,7 @@ calendar.event.am_minutes_year,Minutes of {year},Actas de {year},"Same box, on a
 calendar.event.pdf,PDF document,Documento PDF,
 calendar.event.drive,Google Drive,Google Drive,
 calendar.event.next_dates,Next dates,Próximas fechas,
+calendar.event.date_own,Details for {date},Detalles del {date},"Heading on a repeating meeting's page over one coming date's own place, host, notes, documents and flyers (that date edited on its own in Google Calendar); {date} = the long date, e.g. Sunday, December 27, 2026 / domingo, 27 de diciembre de 2026"
 calendar.event.no_dates,No dates in the coming months.,No hay fechas en los próximos meses.,
 calendar.event.no_dates_ended,This series has ended.,Esta serie ya terminó.,
 calendar.event.skipped,Cancelled:,Cancelada:,Before a list of dates

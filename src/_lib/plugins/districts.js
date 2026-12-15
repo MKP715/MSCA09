@@ -232,12 +232,21 @@ export function districtEvents(calendar, d, series) {
   const x = calendar.byDistrict && calendar.byDistrict[d.slug];
   if (!x) return [];
   const slugs = new Set((x.series || []).map((s) => s.slug));
-  const up = calendar.upcoming ? calendar.upcoming.filter((o) => o && slugs.has(o.slug)) : x.upcoming || [];
+  // a single date of another entry that this district hosts (that date edited in Google Calendar with its own Host:
+  // line: o.dateHosts, src/_data/calendar.js), e.g. the month it hosts the Spanish Interdistrict Meeting: that date only
+  const hostsDate = (o) => !slugs.has(o.slug) && (o.dateHosts || []).includes(d.slug);
+  const up = calendar.upcoming ? calendar.upcoming.filter((o) => o && (slugs.has(o.slug) || hostsDate(o))) : x.upcoming || [];
   const skip = series && series.uid;
   const count = new Map();
   const out = [];
   for (const o of up) {
     if (!o || o.uid === skip || (o.recurring && o.district === d.slug && /district/i.test(String(o.type || "")))) continue;
+    // a date this district hosts of another entry is listed as that date only: its card shows no "Last Sunday of the
+    // month" (the district hosts only that one)
+    if (hostsDate(o)) {
+      out.push({ ...o, pattern_en: "", pattern_es: "" });
+      continue;
+    }
     if (!o.recurring || o.status === "cancelled") {
       out.push(o);
       continue;

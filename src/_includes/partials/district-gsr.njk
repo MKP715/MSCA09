@@ -96,6 +96,11 @@
                 <li class="mi-next"{% if not loop.first %} hidden{% endif %} data-hide-after="{{ n.end or n.start }}" data-when="{{ n.start }}" data-until="{{ n.end or n.start }}">
                   <span class="inline-flex items-center gap-1.5 whitespace-nowrap">{% icon "arrow-right", "size-3.5 shrink-0" %}{{ "calendar.info.next" | t(L) }}:</span>
                   <strong class="text-ink-900">{{ n.start | dt("date", L) }}</strong>
+                  {#- a date with a place of its own (edited in Google Calendar: s.dateDetails) says where; this card's
+                      Where block shows only the entry's own place (meetingInfo shows it there for an entry without one) -#}
+                  {%- set nd = ((s.dateDetails or []) | find("key", n.key)) if s else null %}
+                  {%- set ndPlace = (([nd.place.name, nd.place.city] | select | join(", ")) or nd.place.address) if (nd and nd.place) else "" %}
+                  {%- if ndPlace %}<span>· {{ ndPlace }}</span>{% endif %}
                   <span data-rel hidden class="rel-badge"></span>
                 </li>
                 {%- endfor %}

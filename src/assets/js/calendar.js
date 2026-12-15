@@ -322,6 +322,8 @@
               k: r.k, s: r.s, title, ty: r.ty, typeLabel: es ? ty.es : ty.en, color: r.c || ty.color, vars: accentVars(r.c || ty.color),
               icon: icons[r.ty] || "", f: r.f || "", l: r.l || "", d: r.d || [], cm: r.cm || [], tp: s.topics || [],
               ci: r.ci || "", v: r.v || "", fl: (es && r.fle) || r.fl || r.fx || "", z: !!r.z, r: !!r.r, st: r.st || "", allDay,
+              // a date with a place / Note lines of its own (events.json pl, dn): the details panel shows them
+              pl: r.pl || null, dn: r.dn || null,
               // the central office it comes from (im: read from the office's website) or that holds it, and the others listing it
               so: r.so || "", offices, im: !!r.im, ne: !!r.ne,
               // an office's own title, when it is in the other language than the page's (WCAG 3.1.2)
@@ -1288,10 +1290,13 @@
         selRule() { const s = this.ss || {}; return (cfg.lang === "es" ? s.rule_es : s.rule_en) || ""; },
         selReg() { const s = this.ss || {}; return (s.reg && s.reg[cfg.lang === "es" ? 1 : 0]) || ""; },
         // Note lines in the page language: Spanish pages use the Nota: lines, else the English ones (marked)
+        // A date with Note lines of its own (events.json dn) gets those first, in the same way.
         selNotes() {
           const s = this.ss || {};
-          if (cfg.lang === "es" && s.notes_es && s.notes_es.length) return s.notes_es.map((text) => ({ text, lang: "es" }));
-          return (s.notes || []).map((text) => ({ text, lang: "en" }));
+          const pick = (en, es) => (cfg.lang === "es" && es && es.length ? es.map((text) => ({ text, lang: "es" }))
+            : (en || []).map((text) => ({ text, lang: "en" })));
+          const dn = (this.sel && this.sel.dn) || null;
+          return [...(dn ? pick(dn[0], dn[1]) : []), ...pick(s.notes || [], s.notes_es)];
         },
         selRel() { return this.sel && M.relative ? M.relative(this.sel.a, this.sel.b) : { text: "", tone: "" }; },
         // a JPEG at quality 85, like every flyer the site builds (DRIVE_FMT in src/_lib/calendar.js); a central office's
@@ -1331,7 +1336,8 @@
             if (s.web) lines.push(s.web);
           } else lines.push(location.origin + o.url);
           p.set("details", lines.join("\n"));
-          const where = s.location && s.location.address ? [s.location.name, s.location.address].filter(Boolean).join(", ") : (s.online && s.online.url) || "";
+          const where = o.pl ? [o.pl.name, o.pl.address].filter(Boolean).join(", ")
+            : s.location && s.location.address ? [s.location.name, s.location.address].filter(Boolean).join(", ") : (s.online && s.online.url) || "";
           if (where) p.set("location", where);
           return "https://calendar.google.com/calendar/render?" + p.toString();
         },
