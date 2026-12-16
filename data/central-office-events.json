@@ -217,7 +217,9 @@
   {
    "address": "19092 Beach Blvd. Unit G",
    "allDay": false,
-   "also": [],
+   "also": [
+    "nocco"
+   ],
    "cats": [
     "special-events",
     "special-meeting-or-event"
@@ -231,10 +233,10 @@
     {
      "h": 1573,
      "mime": "image/jpeg",
-     "pdf": "https://www.oc-aa.org/wp-content/uploads/2026/12/How-Hall-Christmas-Day-Marathon-Flyer.pdf",
-     "sha256": "a1af2a14b6c905b1ac289a8ed7a058c55c0f042e8deadb44761af33d31f8b713",
+     "pdf": "https://www.oc-aa.org/wp-content/uploads/2026/12/Christmas-Marathon-Flyer.pdf",
+     "sha256": "cd76fd11fb39292df1794a78935e070cec43035a46b35f95a98cdbdcbc8403a1",
      "sizes": [],
-     "url": "https://www.oc-aa.org/wp-content/uploads/2026/12/How-Hall-Christmas-Day-Marathon-Flyer-pdf.jpg",
+     "url": "https://www.oc-aa.org/wp-content/uploads/2026/12/Christmas-Marathon-Flyer-pdf.jpg",
      "w": 1088
     }
    ],
@@ -243,7 +245,7 @@
    "lang": "English",
    "office": "oc-central",
    "src": "https://www.oc-aa.org/event/christmas-day-marathon-at-how-hall/",
-   "srcHash": "46727e2aae451c675f5ead4d7e090f09cd9c660f",
+   "srcHash": "852505c3069086a4147e8bc924bb59933429e630",
    "start": "2026-12-25T06:00:00-08:00",
    "summary": "HOW Hall welcomes you to spend Christmas day with us. Come for one meeting, lunch, or stay the whole day!",
    "title": "Christmas Day Marathon at HOW Hall",
@@ -784,7 +786,9 @@
   {
    "address": "",
    "allDay": true,
-   "also": [],
+   "also": [
+    "nocco"
+   ],
    "cats": [],
    "city": "",
    "cost": "",
@@ -926,7 +930,7 @@
      "h": 640,
      "mime": "image/jpeg",
      "pdf": "",
-     "sha256": "",
+     "sha256": "5a98af5740636c559d2bfe83db7a2cd40f9c87a2c392717c4ea3fcd169d5b818",
      "sizes": [
       [
        233,
@@ -949,6 +953,41 @@
    "title_es": "",
    "type": "Event",
    "venue": "Joshua Tree",
+   "zip": ""
+  },
+  {
+   "address": "1900 5th Avenue, Seattle, WA 98101",
+   "allDay": true,
+   "also": [],
+   "cats": [],
+   "city": "",
+   "cost": "",
+   "end": "",
+   "endDate": "2027-03-07",
+   "flags": [],
+   "flyers": [
+    {
+     "h": 1612,
+     "mime": "image/png",
+     "pdf": "",
+     "sha256": "44fd2989a42332e62fbab3436a8aaafe4febed1f351f6eaa7902b87095586a61",
+     "sizes": [],
+     "url": "https://www.aanoc.org/images/events/PRASSA_2027.png",
+     "w": 1300
+    }
+   ],
+   "format": "In person",
+   "id": "co-nocco-praasa-2027",
+   "lang": "English",
+   "office": "nocco",
+   "src": "https://www.aanoc.org/events/praasa-2027/",
+   "srcHash": "f6774a2ce33b59bf595eed698f2249230ec5b3fd",
+   "start": "2027-03-05",
+   "summary": "",
+   "title": "PRAASA 2027",
+   "title_es": "",
+   "type": "Event",
+   "venue": "Westin Seattle",
    "zip": ""
   },
   {
@@ -1039,6 +1078,41 @@
    "type": "Social",
    "venue": "Los Coyotes Country Club",
    "zip": ""
+  },
+  {
+   "address": "500 Hotel Circle North",
+   "allDay": true,
+   "also": [],
+   "cats": [],
+   "city": "San Diego",
+   "cost": "",
+   "end": "",
+   "endDate": "2027-03-28",
+   "flags": [],
+   "flyers": [
+    {
+     "h": 0,
+     "mime": "image/jpeg",
+     "pdf": "",
+     "sha256": "",
+     "sizes": [],
+     "url": "https://www.aanoc.org/images/events/sdsru-2027-early-bird-flyer.jpg",
+     "w": 0
+    }
+   ],
+   "format": "In person",
+   "id": "co-nocco-50th-annual-san-diego-spring-round-up",
+   "lang": "English",
+   "office": "nocco",
+   "src": "https://www.aanoc.org/events/50th-annual-san-diego-spring-round-up/",
+   "srcHash": "addfb39be784c736d489a0804f32f5686fd5714c",
+   "start": "2027-03-25",
+   "summary": "The 50th Annual San Diego Spring Round-Up — 50 Years of Miracles — takes place Easter weekend, March 25–28, 2027 at the Town & Country Resort in Mission Valley. Early bird registration: $50 through December 31, 2026. …",
+   "title": "50th Annual San Diego Spring Round-Up",
+   "title_es": "",
+   "type": "Convention",
+   "venue": "Town & Country Resort, Mission Valley",
+   "zip": "92108"
   },
   {
    "address": "3050 Bristol St",
@@ -1424,37 +1498,47 @@
    "sources": {},
    "status": "empty",
    "unparsed": 0,
-   "watchModified": "2026-12-11T08:54:46"
+   "watchModified": "2026-12-14T11:05:41"
   },
   "nocco": {
    "adapter": "aanoc",
-   "count": 8,
+   "count": 12,
    "details": {
     "co-nocco-acypaa-54": {
      "venue": "Delta Marriott Hotel"
+    },
+    "co-nocco-how-hall-christmas-day-marathon": {
+     "venue": "How Hall"
     }
    },
    "errorKind": "",
    "failingSince": "",
    "flyers": {
     "https://www.aanoc.org/images/events/2026-12-20-acypaa-54-christmas-party-en.jpg": "b08e55a6481fb124f8b49894e5fe42e7d9ea51ff4f57f34687903a00d5f5a5a1 960 1344 image/jpeg",
+    "https://www.aanoc.org/images/events/5th_edition_flyer.png": "7e7e1659ff87a3456fcbd21c2ce81abe695c71aad4a67dca5907ea26e2ce4cff 1106 1464 image/png",
     "https://www.aanoc.org/images/events/ACYPAA54_Flyer.png": "e40f7a1da82bcc7f439e7eee2b46c7513a46fd2c5eb8239ba9e76486df80fc40 1429 2000 image/png",
+    "https://www.aanoc.org/images/events/How-Hall-Christmas-Day-Marathon-Flyer_2026.png": "9e0cfe3ca2877819d396a5d28bd49011fbebe2a949211c8eb2b223db18ff247f 1336 1806 image/png",
     "https://www.aanoc.org/images/events/OCAAC_2027.png": "cd4188e9d63995b555b02bdbcef62149592b3e6088e7cd9526ace2ae3530fe8c 1114 1444 image/png",
+    "https://www.aanoc.org/images/events/PRASSA_2027.png": "44fd2989a42332e62fbab3436a8aaafe4febed1f351f6eaa7902b87095586a61 1300 1612 image/png",
     "https://www.aanoc.org/images/events/archives_wkshp_2027.png": "06dd68b8c63fb046bc3609a85a37ca6af50e9fc8e0c5ad6ce1b935eee5ef2e3e 1216 1576 image/png",
     "https://www.aanoc.org/images/events/easy_does_it_wknd_2027.png": "36e15abd752d25e45beb5f8c63622ab901c453763b549240473c110ba3bc5f26 1260 1706 image/png",
     "https://www.aanoc.org/images/events/icypaa_NYE.png": "afacae66042d714ecfc9d84cd7414e5870afa40c9f319c7e77ae7bab111daa7d 1545 1999 image/png",
     "https://www.aanoc.org/images/events/smokey_mtn_conference_2027.png": "2ebdcbc1f4e95d2c8895a04a1653e0a3a2ca5b410fad0e739bf129e070c61969 1266 1664 image/png",
     "https://www.aanoc.org/images/events/womens_banquet_2026.png": "7ca05bf049f31aab8bb0861df2c7092417a3b18ff316ab7d4d1da5efc8a3b385 1102 1427 image/png"
    },
-   "lastChange": "2026-11-28",
+   "lastChange": "2026-12-16",
    "pageModified": "",
    "sources": {
     "co-nocco-29th-annual-womens-banquet-luncheon-fearless-queens": "2027-03-13 5b9f1216ae1c2ee4affaeda7ce82e77f6767262e",
     "co-nocco-29th-national-aa-archives-workshop": "2027-09-26 e5da72841a6f676594f25b57edafc70ef40292d6",
     "co-nocco-42nd-annual-ocaa-convention": "2027-03-28 914eab61dd471f7f4d7c55a7e254dae5526aa832",
+    "co-nocco-50th-annual-san-diego-spring-round-up": "2027-03-28 addfb39be784c736d489a0804f32f5686fd5714c",
     "co-nocco-acypaa-54": "2027-04-18 5c874f961beaf5186fba5ab8d37363e7109c007b",
     "co-nocco-acypaa-54-6th-annual-christmas-party": "2026-12-20 6f4fc6f0f64f27c1cc2869041b4730cb55f95f59",
+    "co-nocco-alcoholics-anonymous-fifth-edition-release": "2027-02-01 84a44879cb66390d873c5970bf860c3fedb61bcd",
     "co-nocco-easy-does-it-weekend": "2027-04-25 cd3e393763b88ad4322c723f66839393d637028e",
+    "co-nocco-how-hall-christmas-day-marathon": "2026-12-25 adc7c185203d4faf21973aa44aa48aea59d8a8cb",
+    "co-nocco-praasa-2027": "2027-03-07 f6774a2ce33b59bf595eed698f2249230ec5b3fd",
     "co-nocco-smoky-mountain-conference": "2027-01-31 edf1c6b63a2ab74fb14a2dc52f48a35e9613a5be",
     "co-nocco-the-final-countdown-nye-party": "2027-01-01 d0678d4d24a93866fc3249fb75b182b9448ca74b"
    },
@@ -1471,18 +1555,19 @@
     "https://www.oc-aa.org/wp-content/uploads/2026/09/ACYPAA54_Flyer.png": "4aa1477cba04cc9fddcbf1367f9eb8c00c8c8310764ebc0b930afb5b49d40a2c 1429 2000 image/png",
     "https://www.oc-aa.org/wp-content/uploads/2026/11/OCAA-Convention-2027.jpg": "bfbd0aefef481195f6b20869ea1aa81b3ad74418a2b42b5b93b71a14d0568121 1600 2067 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/2027-IWC.jpg": "0593a6d482bb5748477812ace44c2923efad540dcc05c4a516faf1b0eac1af1e 400 517 image/jpeg",
+    "https://www.oc-aa.org/wp-content/uploads/2026/12/Christmas-Marathon-Flyer-pdf.jpg": "cd76fd11fb39292df1794a78935e070cec43035a46b35f95a98cdbdcbc8403a1 1088 1573 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/Christmas-Potluck-Saddleback-2026.png": "8a99e37333651eafe6804d19e57876f801142ea8dde308055f5cf4d5f68e310c 791 1024 image/png",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/Fourth-Step-Workshop-Flyer-pdf.jpg": "8341da8961e9515e29a307af64895315832d990b38aca4918dfeddac98a80f2f 1088 1408 image/jpeg",
-    "https://www.oc-aa.org/wp-content/uploads/2026/12/How-Hall-Christmas-Day-Marathon-Flyer-pdf.jpg": "a1af2a14b6c905b1ac289a8ed7a058c55c0f042e8deadb44761af33d31f8b713 1088 1573 image/jpeg",
-    "https://www.oc-aa.org/wp-content/uploads/2026/12/San-Clemente-Friendship-Center-NYE-2026.jpg": "2c0235a1121225435eafe023c02cac60e5d784d5131228b6b913b2bb20d347c0 1080 1398 image/jpeg"
+    "https://www.oc-aa.org/wp-content/uploads/2026/12/San-Clemente-Friendship-Center-NYE-2026.jpg": "2c0235a1121225435eafe023c02cac60e5d784d5131228b6b913b2bb20d347c0 1080 1398 image/jpeg",
+    "https://www.oc-aa.org/wp-content/uploads/2026/12/image0-1.jpeg": "5a98af5740636c559d2bfe83db7a2cd40f9c87a2c392717c4ea3fcd169d5b818 496 640 image/jpeg"
    },
-   "lastChange": "2026-12-15",
+   "lastChange": "2026-12-16",
    "pageModified": "",
    "sources": {
     "co-oc-central-70285": "2027-04-18 0aaacb4561f5e25961b2babc2708b6ab2d07fa47",
     "co-oc-central-70413": "2027-03-28 a6997d69a53c1956daafef67fc4172d9c8a39bd2",
     "co-oc-central-70459": "2027-01-02 9914e4818498b3d5d3cdf7fe88b8c4e1c029f958",
-    "co-oc-central-70462": "2026-12-25 46727e2aae451c675f5ead4d7e090f09cd9c660f",
+    "co-oc-central-70462": "2026-12-25 852505c3069086a4147e8bc924bb59933429e630",
     "co-oc-central-70468": "2027-02-28 3085d49f8d28439e27535b471d73db85b8c4aa93",
     "co-oc-central-70472": "2026-12-31 fd849eacae101cfa64f33a8eb32db3324443e4a2",
     "co-oc-central-70476": "2027-02-14 39a652bc44b7e25927536863899599f0fdca41ef",
