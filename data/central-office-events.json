@@ -915,7 +915,8 @@
    "address": "",
    "allDay": true,
    "also": [
-    "haco"
+    "haco",
+    "nocco"
    ],
    "cats": [
     "special-events"
@@ -1091,13 +1092,13 @@
    "flags": [],
    "flyers": [
     {
-     "h": 0,
+     "h": 1553,
      "mime": "image/jpeg",
      "pdf": "",
-     "sha256": "",
+     "sha256": "02879995a5678635f820aa0604299d9ea24884cfefd4b119166ec8b56097058b",
      "sizes": [],
      "url": "https://www.aanoc.org/images/events/sdsru-2027-early-bird-flyer.jpg",
-     "w": 0
+     "w": 1200
     }
    ],
    "format": "In person",
@@ -1502,7 +1503,7 @@
   },
   "nocco": {
    "adapter": "aanoc",
-   "count": 12,
+   "count": 13,
    "details": {
     "co-nocco-acypaa-54": {
      "venue": "Delta Marriott Hotel"
@@ -1523,10 +1524,12 @@
     "https://www.aanoc.org/images/events/archives_wkshp_2027.png": "06dd68b8c63fb046bc3609a85a37ca6af50e9fc8e0c5ad6ce1b935eee5ef2e3e 1216 1576 image/png",
     "https://www.aanoc.org/images/events/easy_does_it_wknd_2027.png": "36e15abd752d25e45beb5f8c63622ab901c453763b549240473c110ba3bc5f26 1260 1706 image/png",
     "https://www.aanoc.org/images/events/icypaa_NYE.png": "afacae66042d714ecfc9d84cd7414e5870afa40c9f319c7e77ae7bab111daa7d 1545 1999 image/png",
+    "https://www.aanoc.org/images/events/mens_campout_2027.jpeg": "689cbd943d64dc1b163c1f307a445950f92621287953b37f3b415f2b35b1b16d 496 640 image/jpeg",
+    "https://www.aanoc.org/images/events/sdsru-2027-early-bird-flyer.jpg": "02879995a5678635f820aa0604299d9ea24884cfefd4b119166ec8b56097058b 1200 1553 image/jpeg",
     "https://www.aanoc.org/images/events/smokey_mtn_conference_2027.png": "2ebdcbc1f4e95d2c8895a04a1653e0a3a2ca5b410fad0e739bf129e070c61969 1266 1664 image/png",
     "https://www.aanoc.org/images/events/womens_banquet_2026.png": "7ca05bf049f31aab8bb0861df2c7092417a3b18ff316ab7d4d1da5efc8a3b385 1102 1427 image/png"
    },
-   "lastChange": "2026-12-16",
+   "lastChange": "2026-12-17",
    "pageModified": "",
    "sources": {
     "co-nocco-29th-annual-womens-banquet-luncheon-fearless-queens": "2027-03-13 5b9f1216ae1c2ee4affaeda7ce82e77f6767262e",
@@ -1540,6 +1543,7 @@
     "co-nocco-how-hall-christmas-day-marathon": "2026-12-25 adc7c185203d4faf21973aa44aa48aea59d8a8cb",
     "co-nocco-praasa-2027": "2027-03-07 f6774a2ce33b59bf595eed698f2249230ec5b3fd",
     "co-nocco-smoky-mountain-conference": "2027-01-31 edf1c6b63a2ab74fb14a2dc52f48a35e9613a5be",
+    "co-nocco-socal-mens-aa-campout": "2027-02-28 e1ec32e62b3a083078413fb91f72f839c6e5c4d6",
     "co-nocco-the-final-countdown-nye-party": "2027-01-01 d0678d4d24a93866fc3249fb75b182b9448ca74b"
    },
    "status": "ok",
