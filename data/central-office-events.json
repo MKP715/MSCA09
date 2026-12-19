@@ -1213,7 +1213,9 @@
   {
    "address": "250 N Highway 138",
    "allDay": true,
-   "also": [],
+   "also": [
+    "oc-central"
+   ],
    "cats": [],
    "city": "Crestline",
    "cost": "",
@@ -1410,13 +1412,13 @@
   "coachella-hispana": {
    "adapter": "watch",
    "count": 1,
-   "errorKind": "",
-   "failingSince": "",
+   "errorKind": "robots",
+   "failingSince": "2026-12-19",
    "flyers": {},
    "lastChange": "2026-12-18",
    "pageModified": "",
    "sources": {},
-   "status": "watch",
+   "status": "error",
    "unparsed": 0,
    "watchModified": "2026-12-18T03:05:05"
   },
@@ -1491,13 +1493,13 @@
   "inland-empire": {
    "adapter": "tribe",
    "count": 2,
-   "errorKind": "",
-   "failingSince": "",
+   "errorKind": "robots",
+   "failingSince": "2026-12-19",
    "flyers": {},
    "lastChange": "",
    "pageModified": "",
    "sources": {},
-   "status": "empty",
+   "status": "error",
    "unparsed": 0,
    "watchModified": "2026-12-14T11:05:41"
   },
@@ -1552,7 +1554,7 @@
   },
   "oc-central": {
    "adapter": "tribe",
-   "count": 8,
+   "count": 9,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
@@ -1563,9 +1565,10 @@
     "https://www.oc-aa.org/wp-content/uploads/2026/12/Christmas-Potluck-Saddleback-2026.png": "8a99e37333651eafe6804d19e57876f801142ea8dde308055f5cf4d5f68e310c 791 1024 image/png",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/Fourth-Step-Workshop-Flyer-pdf.jpg": "8341da8961e9515e29a307af64895315832d990b38aca4918dfeddac98a80f2f 1088 1408 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/San-Clemente-Friendship-Center-NYE-2026.jpg": "2c0235a1121225435eafe023c02cac60e5d784d5131228b6b913b2bb20d347c0 1080 1398 image/jpeg",
+    "https://www.oc-aa.org/wp-content/uploads/2026/12/doc01232920261218150404-pdf.jpg": "225409cdc0ad905b00e01f472e1a0cf3acac3dc3c41a231fd8e730459453a933 1088 1408 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/image0-1.jpeg": "5a98af5740636c559d2bfe83db7a2cd40f9c87a2c392717c4ea3fcd169d5b818 496 640 image/jpeg"
    },
-   "lastChange": "2026-12-16",
+   "lastChange": "2026-12-19",
    "pageModified": "",
    "sources": {
     "co-oc-central-70285": "2027-04-18 0aaacb4561f5e25961b2babc2708b6ab2d07fa47",
@@ -1575,7 +1578,8 @@
     "co-oc-central-70468": "2027-02-28 3085d49f8d28439e27535b471d73db85b8c4aa93",
     "co-oc-central-70472": "2026-12-31 fd849eacae101cfa64f33a8eb32db3324443e4a2",
     "co-oc-central-70476": "2027-02-14 39a652bc44b7e25927536863899599f0fdca41ef",
-    "co-oc-central-70483": "2026-12-25 f691f81c79c82c044c0e5eaa6978dd14773becf4"
+    "co-oc-central-70483": "2026-12-25 f691f81c79c82c044c0e5eaa6978dd14773becf4",
+    "co-oc-central-70518": "2027-04-25 b544522b6e98b0a67511f7e60c0746cc74edd6e3"
    },
    "status": "ok",
    "unparsed": 0,
@@ -1636,8 +1640,8 @@
   "sur-bahia": {
    "adapter": "tribe",
    "count": 4,
-   "errorKind": "",
-   "failingSince": "",
+   "errorKind": "robots",
+   "failingSince": "2026-12-19",
    "flyers": {
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/10-Anos.avif": "183af55575fa228f843b27885277665b2881d31a72b9892098eff36023bb1240 626 626 image/avif",
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/35th.jpg": "f9e35caefa1ec946a31d88d7ae0e46c1196988a2b59893890b062b62d933a307 612 459 image/jpeg",
@@ -1650,15 +1654,15 @@
     "co-sur-bahia-3414": "2027-01-31 13712a09eb232394cb8a1ea3fec4f0a345598b63",
     "co-sur-bahia-3423": "2027-01-09 5c0a23822565881213bcce0fe5cbfa6c52aa1331"
    },
-   "status": "ok",
+   "status": "error",
    "unparsed": 0,
    "watchModified": ""
   },
   "sureste-riverside": {
    "adapter": "tribe",
    "count": 2,
-   "errorKind": "",
-   "failingSince": "",
+   "errorKind": "http-403",
+   "failingSince": "2026-12-19",
    "flyers": {
     "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_1.jpg": "b198d30ab97117233aabfc0e8055f0061121ee9e2fd02f5c2844bf3cae631b9a 2200 1700 image/jpeg",
     "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_2.jpg": "b3e2bc9f63db7bbeed76031fc9c21d2a9b908e1701418304990114bdde789b40 2200 1700 image/jpeg",
@@ -1670,15 +1674,15 @@
     "co-sureste-riverside-1340": "2026-12-26 7b3693f9baae6fbb2a70c27af0b70b1cc418d022",
     "co-sureste-riverside-1369": "2026-12-31 c6a9c1adbcfab98b02f0937c71affdea3cc66f19"
    },
-   "status": "ok",
+   "status": "error",
    "unparsed": 0,
    "watchModified": ""
   },
   "temecula": {
    "adapter": "tvco",
    "count": 4,
-   "errorKind": "",
-   "failingSince": "",
+   "errorKind": "http-403",
+   "failingSince": "2026-12-19",
    "flyers": {
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/2026ChildrensHolidayParty.pdf": "2cede80c9ddac46e546c8b6be003ee08243373525ac4203bdfcbd55b205e39f4 0 0 application/pdf",
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/ACYPAA_LIV.png": "b34ea7a9b2ea252598f9738e31d04d818bb6eee6674b7dd1acab8b7ee207a3f3 1429 2000 image/png",
@@ -1692,7 +1696,7 @@
     "co-temecula-children-s-holiday-party-20261219": "2026-12-19 a8148b749f43ca6d51f63fcdbfe53bc626842dfc",
     "co-temecula-tvco-open-house-20270123": "2027-01-23 b3ff39a6c7201274e2746c4310be5fccca5176d1"
    },
-   "status": "ok",
+   "status": "error",
    "unparsed": 3,
    "watchModified": ""
   },
