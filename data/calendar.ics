@@ -468,6 +468,30 @@ SUMMARY:Desert Roundup 2027
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+DTSTART;TZID=America/Los_Angeles:20261224T193000
+DTEND;TZID=America/Los_Angeles:20261224T210000
+RRULE:FREQ=WEEKLY;UNTIL=20280101T075959Z;BYDAY=TH
+UID:1e13pie78la3388uf4lbi9et9k@google.com
+CREATED:20261219T165015Z
+DESCRIPTION:MSCA09|Recovery|In person\nLanguage: English\nTítulo: Young Peo
+ ple – Jóvenes en A.A. (Corona)\nWeb: https://aainlandempire.org/meetings/se
+ renity-club-20\nIMG: https://drive.google.com/file/d/1BEn5Wg1MVX9INBZlkkNol
+ M1FMhNSK5Iu/view?usp=sharing\nNote: Weekly young people's A.A. meeting at t
+ he Serenity Club\, Suite 114B.\nNote: On a holiday\, or for any change\, ch
+ eck with the Inland Empire Central Office before you go.\nNota: Reunión sem
+ anal de jóvenes en A.A. en el Serenity Club\, Suite 114B. La reunión es en 
+ inglés.\nNota: Si es día festivo\, o por si hay algún cambio\, consulta a l
+ a Oficina Central del Inland Empire antes de ir.\n--\nSource: the young peo
+ ple's meeting schedule flyer (December 2026)\; day\, start and place also o
+ n aainlandempire.org. Checked December 19\, 2026.
+LAST-MODIFIED:20261219T165016Z
+LOCATION:Serenity Club\, 1307 W 6th St\, Suite 114B\, Corona\, CA 92882
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Young People (Corona)
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 DTSTART:20210314T153000Z
 DTEND:20210314T213000Z
 UID:1hs0jlffkvlfda4qsfria7e2l4@google.com
@@ -1262,6 +1286,34 @@ SUMMARY:Women Pioneers of A.A. Presentation (Hybrid)
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+DTSTART:20270116T210000Z
+DTEND:20270117T000000Z
+UID:41cev6r1bujbl6fvkvndbtnjos@google.com
+CREATED:20261219T165000Z
+DESCRIPTION:MSCA09|Social|In person\nLanguage: English\nTítulo: Juego «Fami
+ ly Feud» (Distritos 2 y 4)\nHost: D2 & D4\nTopic: Steps\, Traditions\nIMG: 
+ https://drive.google.com/file/d/1XC6EzRwaKSQ5O0i6tQWeH8bO1rkO8M1-/view?usp=
+ sharing\nLink: Flyer (PDF) https://drive.google.com/file/d/1kmIxtbOn9Df7c0u
+ Sk4QcYNkXmKJ914A2/view?usp=sharing\nNote: Hosted by Districts 2 and 4. Chal
+ lenge your home group members on their knowledge of the 12 Steps and 12 Tra
+ ditions. Fellowship\, fun and friendly competition!\nNota: Organizan los Di
+ stritos 2 y 4. Reta a los miembros de tu grupo base a demostrar cuánto sabe
+ n de los 12 Pasos y las 12 Tradiciones. ¡Compañerismo\, diversión y compete
+ ncia amistosa!\n--\nFAMILY FEUD GAME NIGHT!\nSaturday\, January 16\n1:00 – 
+ 4:00 PM\nSt. Thomas Hall\n5306 E Arbor Rd\, Long Beach\, CA 90808\nSURVEY S
+ AYS… Challenge your home group members on their knowledge of the 12 Steps a
+ nd 12 Traditions.\nFellowship\, Fun & Friendly Competition!\nSource: the di
+ stricts' flyer (added December 19\, 2026)\, which names District 2 only\; D
+ istricts 2 and 4 both host it (Area web servant\, December 19\, 2026).
+LAST-MODIFIED:20261219T165000Z
+LOCATION:St. Thomas Hall (St. Thomas of Canterbury Episcopal Church)\, 5306
+  E Arbor Rd\, Long Beach\, CA 90808
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Family Feud Game Night (Districts 2 & 4)
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 DTSTART:20251123T203000Z
 DTEND:20251123T223000Z
 UID:487kl7g6h6d99lnbdf74d1d27o@google.com
@@ -1415,6 +1467,31 @@ LAST-MODIFIED:20261006T012401Z
 SEQUENCE:0
 STATUS:CONFIRMED
 SUMMARY:MSCA Area 09 Committee Chair Quarterly Check-In
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Los_Angeles:20261220T190000
+DTEND;TZID=America/Los_Angeles:20261220T203000
+RRULE:FREQ=WEEKLY;UNTIL=20280101T075959Z;BYDAY=SU
+UID:4sjc8vcgq8medj51jjc4qps5e4@google.com
+CREATED:20261219T165034Z
+DESCRIPTION:MSCA09|Recovery|In person\nLanguage: English\nTítulo: 4th Dimen
+ sion – Jóvenes en A.A. (Riverside)\nWeb: https://aainlandempire.org/meeting
+ s/young-peoples-4th-dimension-meeting\nIMG: https://drive.google.com/file/d
+ /1BEn5Wg1MVX9INBZlkkNolM1FMhNSK5Iu/view?usp=sharing\nNote: Weekly young peo
+ ple's A.A. meeting\, open to everyone.\nNote: On a holiday\, or for any cha
+ nge\, check with the Inland Empire Central Office before you go.\nNota: Reu
+ nión semanal de jóvenes en A.A.\, abierta a todos. La reunión es en inglés.
+ \nNota: Si es día festivo\, o por si hay algún cambio\, consulta a la Ofici
+ na Central del Inland Empire antes de ir.\n--\nSource: the young people's m
+ eeting schedule flyer (December 2026)\; day\, start and place also on aainl
+ andempire.org (open)\, which gives 8:00 PM as the end. Checked December 19\
+ , 2026.
+LAST-MODIFIED:20261219T165034Z
+LOCATION:Alano Club Riverside\, 7620 Cypress Ave\, Riverside\, CA 92503
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:4th Dimension – Young People (Riverside)
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
@@ -2121,6 +2198,31 @@ SUMMARY:MSCA09 Area Assembly
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+DTSTART;TZID=America/Los_Angeles:20261225T220000
+DTEND;TZID=America/Los_Angeles:20261225T230000
+RRULE:FREQ=WEEKLY;UNTIL=20280101T075959Z;BYDAY=FR
+UID:6n6emjsmi52g1e75s4v22igbj4@google.com
+CREATED:20261219T165025Z
+DESCRIPTION:MSCA09|Recovery|In person\nLanguage: English\nTítulo: Friday Ni
+ ghts on the Wagon – Jóvenes en A.A. (Riverside)\nWeb: https://aainlandempir
+ e.org/meetings/speaker-podium\nIMG: https://drive.google.com/file/d/1BEn5Wg
+ 1MVX9INBZlkkNolM1FMhNSK5Iu/view?usp=sharing\nNote: Weekly young people's A.
+ A. discussion meeting\, open to everyone and wheelchair accessible.\nNote: 
+ On a holiday\, or for any change\, check with the Inland Empire Central Off
+ ice before you go.\nNota: Reunión semanal de discusión de jóvenes en A.A.\,
+  abierta a todos y con acceso para sillas de ruedas. La reunión es en inglé
+ s.\nNota: Si es día festivo\, o por si hay algún cambio\, consulta a la Ofi
+ cina Central del Inland Empire antes de ir.\n--\nSource: the young people's
+  meeting schedule flyer (December 2026)\; same details on aainlandempire.or
+ g (open\, discussion\, wheelchair access). Checked December 19\, 2026.
+LAST-MODIFIED:20261219T165025Z
+LOCATION:Rubidoux Alano Club\, 5750 Tilton Ave\, Riverside\, CA 92509
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Friday Nights on the Wagon – Young People (Riverside)
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 DTSTART:20240601T163000Z
 DTEND:20240601T200000Z
 UID:6nv4qr87vf6l8d0pbvk8au3o40@google.com
@@ -2343,6 +2445,30 @@ LOCATION:ASC West Side\, 15576 Main Street\, Hesperia\, CA 92345
 SEQUENCE:0
 STATUS:CONFIRMED
 SUMMARY:Area Service Committee (ASC)
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Los_Angeles:20261225T203000
+DTEND;TZID=America/Los_Angeles:20261225T220000
+RRULE:FREQ=WEEKLY;UNTIL=20280101T075959Z;BYDAY=FR
+UID:7j0g6io99is39qrog4vr0iv52o@google.com
+CREATED:20261219T165020Z
+DESCRIPTION:MSCA09|Recovery|In person\nLanguage: English\nTítulo: Everyone'
+ s Welcome YPAA – Jóvenes en A.A. (Upland)\nWeb: https://aainlandempire.org/
+ meetings/friday-young-peoples-aa\nIMG: https://drive.google.com/file/d/1BEn
+ 5Wg1MVX9INBZlkkNolM1FMhNSK5Iu/view?usp=sharing\nNote: Weekly young people's
+  A.A. meeting at Genesis Church.\nNote: On a holiday\, or for any change\, 
+ check with the Inland Empire Central Office before you go.\nNota: Reunión s
+ emanal de jóvenes en A.A. en Genesis Church. La reunión es en inglés.\nNota
+ : Si es día festivo\, o por si hay algún cambio\, consulta a la Oficina Cen
+ tral del Inland Empire antes de ir.\n--\nSource: the young people's meeting
+  schedule flyer (December 2026)\; day\, start and place also on aainlandemp
+ ire.org\, which gives 9:30 PM as the end. Checked December 19\, 2026.
+LAST-MODIFIED:20261219T165020Z
+LOCATION:Genesis Church\, 1043 W Foothill Blvd\, Upland\, CA 91786
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Everyone's Welcome YPAA (Upland)
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
@@ -3400,6 +3526,30 @@ SUMMARY:MSCA 09 Assembly: Delegate Shareback [Registration Required]
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+DTSTART:20270131T050000Z
+DTEND:20270131T090000Z
+UID:bjuh21cnvavfn5jmfu3hb1jdbk@google.com
+CREATED:20261219T165005Z
+DESCRIPTION:MSCA09|YPAA|In person\nLanguage: English\nTítulo: Rave de invie
+ rno de ACYPAA 54 – Ice Ice ACY (Corona)\nOrganizer: ACYPAA 54 https://www.a
+ cypaa.org/\nWeb: https://www.acypaa.org/\nIMG: https://drive.google.com/fil
+ e/d/12QQmZENbTXB3gePxK-x6CeUL9c005TSo/view?usp=sharing\nNote: A.A. meeting 
+ at 9:00 PM\, then the rave from 10:00 PM to 1:00 AM. Presented by ACYPAA 54
+  (All California Young People in Alcoholics Anonymous).\nNota: Reunión de A
+ .A. a las 9:00 p. m. y luego el rave\, de 10:00 p. m. a 1:00 a. m. Presenta
+  ACYPAA 54 (Jóvenes de toda California en Alcohólicos Anónimos).\n--\nALL C
+ ALIFORNIA YOUNG PEOPLE IN ALCOHOLICS ANONYMOUS\nACYPAA 54 PRESENTS ICE ICE 
+ ACY\nWINTER RAVE\nJanuary 30th\nMeeting 9PM\nRave 10PM–1AM\nSerenity Club\,
+  1307 W 6th St\, Corona\, CA 92882\nacypaa.org · @ACYPAA54\nSource: ACYPAA 
+ 54's flyer (added December 19\, 2026). Suite number: aainlandempire.org.
+LAST-MODIFIED:20261219T165005Z
+LOCATION:Serenity Club\, 1307 W 6th St\, Suite 114B\, Corona\, CA 92882
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ACYPAA 54 Winter Rave – Ice Ice ACY (Corona)
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270215
 UID:bmirlban44ojhsb12060hsjas4@google.com
@@ -3723,6 +3873,35 @@ LOCATION:Laguna United Methodist Church\, 24442 Moulton Pkwy\, Laguna Woods
 SEQUENCE:0
 STATUS:CONFIRMED
 SUMMARY:TRADITIONS DAY 2024 – District 12
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Los_Angeles:20261220T190000
+DTEND;TZID=America/Los_Angeles:20261220T200000
+RRULE:FREQ=WEEKLY;UNTIL=20280101T075959Z;BYDAY=SU
+UID:d9jhn4296dms8avbc0tbn82rd0@google.com
+CREATED:20261219T165039Z
+DESCRIPTION:MSCA09|Recovery|In person\nLanguage: English\nTítulo: Young Alc
+ oholics – Jóvenes en A.A. (Temecula)\nWeb: https://www.temeculacentraloffic
+ e.org/meetings/young-alcoholics/\nIMG: https://drive.google.com/file/d/1BEn
+ 5Wg1MVX9INBZlkkNolM1FMhNSK5Iu/view?usp=sharing\nNote: Weekly young people's
+  A.A. discussion meeting\, open to everyone\, with a speaker on the first S
+ unday of the month. The Temecula Valley Central Office lists it as "Wasted 
+ Youth".\nNote: On a holiday\, or for any change\, check with the Temecula V
+ alley Central Office before you go.\nNota: Reunión semanal de discusión de 
+ jóvenes en A.A.\, abierta a todos\, con un orador el primer domingo de cada
+  mes. La Oficina Central de Temecula Valley la anuncia como «Wasted Youth».
+  La reunión es en inglés.\nNota: Si es día festivo\, o por si hay algún cam
+ bio\, consulta a la Oficina Central de Temecula Valley antes de ir.\n--\nSo
+ urce: the young people's meeting schedule flyer (December 2026)\; same day\
+ , time and place on temeculacentraloffice.org (open\, discussion\; suite C\
+ , ZIP 92590: the flyer prints 92509). Checked December 19\, 2026.
+LAST-MODIFIED:20261219T165040Z
+LOCATION:Temecula Valley Alano Club\, 27470 Commerce Center Dr\, Suite C\, 
+ Temecula\, CA 92590
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Young Alcoholics – Young People (Temecula)
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
@@ -4135,6 +4314,32 @@ LOCATION:Long Beach Community College\, 4901 East Carson Street\, Long Beac
 SEQUENCE:0
 STATUS:CONFIRMED
 SUMMARY:Area Service Committee
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20270101T050000Z
+DTEND:20270101T090000Z
+UID:egc1g3baj6nnq7ekccbag3ut2g@google.com
+CREATED:20261219T164954Z
+DESCRIPTION:MSCA09|YPAA|In person\nLanguage: English\nTítulo: The Final Cou
+ ntdown – Fiesta de Fin de Año de la 67.ª ICYPAA\nOrganizer: 67th ICYPAA Hos
+ t Committee https://www.icypaa.org/\nWeb: https://www.aanoc.org/events/the-
+ final-countdown-nye-party/\nCost: $30 suggested contribution\nIMG: https://
+ drive.google.com/file/d/1BCDERExjENLE-hdK1KEkyqBA4tljPNHK/view?usp=sharing\
+ nNote: A.A. meeting at 9:00 PM\, then the party from 10:30 PM to 1:00 AM. P
+ resented by the 67th ICYPAA (International Conference of Young People in Al
+ coholics Anonymous) host committee.\nNota: Reunión de A.A. a las 9:00 p. m.
+  y luego la fiesta\, de 10:30 p. m. a 1:00 a. m. Presenta el comité anfitri
+ ón de la 67.ª ICYPAA (Conferencia Internacional de Jóvenes en Alcohólicos A
+ nónimos).\n--\nTHE 67TH ICYPAA HOST COMMITTEE PRESENTS: THE FINAL COUNTDOWN
+ \nNYE PARTY\n9:00pm AA meeting\n10:30pm – 1:00am party\n12/31\n14911 Crensh
+ aw Blvd\, Gardena\, CA\n$30 suggested contribution\nSource: the host commit
+ tee's flyer (added December 19\, 2026) and aanoc.org (ZIP code).
+LAST-MODIFIED:20261219T164955Z
+LOCATION:14911 Crenshaw Blvd\, Gardena\, CA 90249
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:The Final Countdown – 67th ICYPAA New Year's Eve Party
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
@@ -5178,6 +5383,32 @@ LAST-MODIFIED:20261006T022839Z
 SEQUENCE:0
 STATUS:CONFIRMED
 SUMMARY:A.A. Concepts: 9 thru 12 Workshop
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Los_Angeles:20261219T220000
+DTEND;TZID=America/Los_Angeles:20261219T230000
+RRULE:FREQ=WEEKLY;UNTIL=20280101T075959Z;BYDAY=SA
+UID:itibvcri0v1p10gj3vha361s0c@google.com
+CREATED:20261219T165030Z
+DESCRIPTION:MSCA09|Recovery|In person\nLanguage: English\nTítulo: Jaywalker
+ s Group – Jóvenes en A.A. (Moreno Valley)\nWeb: https://aainlandempire.org/
+ meetings/midnight-jay-walkers-group\nIMG: https://drive.google.com/file/d/1
+ BEn5Wg1MVX9INBZlkkNolM1FMhNSK5Iu/view?usp=sharing\nNote: Weekly young peopl
+ e's A.A. meeting: a candlelight discussion\, open to everyone.\nNote: On a 
+ holiday\, or for any change\, check with the Inland Empire Central Office b
+ efore you go.\nNota: Reunión semanal de jóvenes en A.A.: discusión a la luz
+  de las velas\, abierta a todos. La reunión es en inglés.\nNota: Si es día 
+ festivo\, o por si hay algún cambio\, consulta a la Oficina Central del Inl
+ and Empire antes de ir.\n--\nSource: the young people's meeting schedule fl
+ yer (December 2026)\; same details on aainlandempire.org (open\, discussion
+ \, candlelight\; street name Dracaea\, the flyer prints Dracea). Checked De
+ cember 19\, 2026.
+LAST-MODIFIED:20261219T165030Z
+LOCATION:Awakenings Club\, 21516 Dracaea Ave\, Moreno Valley\, CA 92553
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Jaywalkers Group – Young People (Moreno Valley)
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
@@ -7878,6 +8109,36 @@ LOCATION:https://us06web.zoom.us/j/87366078505
 SEQUENCE:0
 STATUS:CONFIRMED
 SUMMARY:2025 MSCA 09 Monthly Service Study and Committee Sharing – 12/18
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+UID:r8nmg2n726gsteiogl40da0gn0@google.com
+CREATED:20261219T165011Z
+DESCRIPTION:MSCA09|YPAA|In person\nLanguage: English\nTítulo: Rifa de ACYPA
+ A 54 para recaudar fondos (Riverside)\nOrganizer: ACYPAA 54 https://www.acy
+ paa.org/\nWeb: https://www.acypaa.org/\nIMG: https://drive.google.com/file/
+ d/1evolCsHeXDyQO1FqnQsOX9W1YnSeyh-i/view?usp=sharing\nNote: Save the date: 
+ the time is still to be announced.\nNote: ACYPAA 54 is collecting baskets a
+ nd big-ticket items for the raffle from meetings across the Inland Empire a
+ nd Temecula Valley. To contribute one\, contact the ACYPAA 54 Treasury Comm
+ ittee (see the flyer).\nNota: Aparta la fecha: la hora está por anunciarse.
+ \nNota: ACYPAA 54 está reuniendo canastas y artículos de mayor valor para l
+ a rifa entre las reuniones del Inland Empire y Temecula Valley. Para donar 
+ uno\, comunícate con el Comité de Tesorería de ACYPAA 54 (mira el volante).
+ \n--\nACYPAA 54 FUNDRAISER RAFFLE\nSAVE THE DATE\nSaturday\, February 27\, 
+ 2027\n7111 Arlington Avenue\, Suite B\, Riverside\, CA 92503\nTime: coming 
+ soon!\nHave a basket or big-ticket item to contribute? We're collecting raf
+ fle items from meetings across the Inland Empire and Temecula Valley. Every
+  contribution helps!\nSource: ACYPAA 54's flyer (added December 19\, 2026\;
+  the contact's e-mail address is covered on the Area's copy).
+LAST-MODIFIED:20261219T165011Z
+LOCATION:MSCA09 Archives\, 7111 Arlington Ave\, Suite B\, Riverside\, CA 92
+ 503
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:ACYPAA 54 Fundraiser Raffle (Riverside)
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
