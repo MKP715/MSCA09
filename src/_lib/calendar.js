@@ -952,10 +952,10 @@ function normaliseEvent(ve, ev, ctx) {
     time.startUtc = st.toISO({ suppressMilliseconds: true }); time.endUtc = en.toISO({ suppressMilliseconds: true });
     time.durationMinutes = Math.round(en.diff(st, 'minutes').minutes);
     const ls = st.setZone(AREA_TZ), le = en.setZone(AREA_TZ);
-    time.startDate = ls.toISODate(); time.endDate = le.toISODate();
+    time.startDate = ls.toISODate(); time.endDate = lastDayOf(ls, le);
     time.localStart = ls.toFormat('HH:mm'); time.localEnd = le.toFormat('HH:mm');
     time.weekday = ls.toFormat('cccc');
-    time.days = le.startOf('day').diff(ls.startOf('day'), 'days').days + 1;
+    time.days = DateTime.fromISO(time.endDate).diff(DateTime.fromISO(time.startDate), 'days').days + 1;
     if (!hasEnd) problems.push(P('I_NO_END', 'info', 'no DTEND/DURATION — shown with a start time only'));
     if (time.durationMinutes < 0) problems.push(P('E_END_BEFORE_START', 'error', 'ends before it starts'));
     if (time.durationMinutes === 0 && hasEnd) problems.push(P('I_ZERO_DURATION', 'info', 'zero-length entry'));
@@ -1423,6 +1423,15 @@ export function expandOccurrences(events, from, to, { includeCancelled = true } 
   out.sort((a, b) => a.startUtc.localeCompare(b.startUtc) || a.summary.localeCompare(b.summary));
   return out;
 }
+/** The last day (yyyy-mm-dd) of a timed entry (ls, le: its Pacific start and end). An evening that runs past midnight
+ *  (a New Year's Eve party, 9 PM – 1 AM) is still that evening's event, so it shows as "Thu, Dec 31 · 9:00 PM–1:00 AM" and
+ *  not as two days: an end by 6:00 AM the next day, less than 24 hours after the start. The same rule as for the central
+ *  offices' events (src/_data/officeEvents.js) and for the month view (nextDayThreshold in src/assets/js/calendar.js). */
+export function lastDayOf(ls, le) {
+  const last = le.minus({ minutes: 1 });
+  if (last.toISODate() <= ls.toISODate()) return ls.toISODate();
+  return last.hour < 6 && le.diff(ls, 'hours').hours < 24 ? ls.toISODate() : last.toISODate();
+}
 function timeObj(st, en) {
   if (st.allDay) {
     const endEx = en && en.allDay ? en.date : addDays(st.date, 1);
@@ -1433,7 +1442,7 @@ function timeObj(st, en) {
   const ls = st.utc.setZone(AREA_TZ), le = (en && !en.allDay ? en.utc : st.utc).setZone(AREA_TZ);
   return { allDay: false, start: ls.toISO({ suppressMilliseconds: true }), end: le.toISO({ suppressMilliseconds: true }),
     startUtc: st.utc.toISO({ suppressMilliseconds: true }), endUtc: (en && !en.allDay ? en.utc : st.utc).toISO({ suppressMilliseconds: true }),
-    startDate: ls.toISODate(), endDate: le.toISODate(), localStart: ls.toFormat('HH:mm'), localEnd: le.toFormat('HH:mm') };
+    startDate: ls.toISODate(), endDate: lastDayOf(ls, le), localStart: ls.toFormat('HH:mm'), localEnd: le.toFormat('HH:mm') };
 }
 function overlaps(t, ws, we) {
   const s = DateTime.fromISO(t.startUtc), e = DateTime.fromISO(t.endUtc);

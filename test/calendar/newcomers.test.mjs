@@ -221,3 +221,19 @@ test("a date of a Recovery series retyped in Google Calendar stays out of the se
   assert.equal(dates.find((o) => o.date === "2026-12-08").type, "Committee");
   assert.ok(!cal.upcomingMeetings.some((o) => o.uid === "ov@test"));
 });
+
+test("a group's recovery meeting is not listed as a committee's own meeting because of a word in its title", async () => {
+  const weekly = { start: "20261203T193000", end: "20261203T210000", rrule: "FREQ=WEEKLY;UNTIL=20280101T075959Z;BYDAY=TH", location: "Serenity Club, 1307 W 6th St, Corona, CA 92882" };
+  const cal = await load("committee", ics(
+    { uid: "yp", title: "Young People (Corona)", desc: desc("Recovery"), ...weekly },
+    { uid: "held", title: "Young People Book Study", desc: desc("Recovery", ["Email: ypchair@msca09aa.org"]), ...weekly },
+    { uid: "party", title: "Young People's Dance", desc: desc("YPAA"), start: "20261212T210000", end: "20261213T010000", location: weekly.location },
+  ));
+  const group = cal.series.find((s) => s.title === "Young People (Corona)");
+  assert.deepEqual(group.committees, ["ypaa"]); // its page still says "Related: Young People in A.A."
+  assert.equal(group.newcomers, true);
+  const x = cal.byCommittee.ypaa;
+  assert.deepEqual(x.series.map((s) => s.title).sort(), ["Young People Book Study", "Young People's Dance"]);
+  assert.ok(!x.upcoming.some((o) => o.slug === group.slug));
+  assert.deepEqual(x.events.map((o) => [o.date, o.endDate, o.multiDay]), [["2026-12-12", "2026-12-12", false]]); // 9 PM – 1 AM
+});

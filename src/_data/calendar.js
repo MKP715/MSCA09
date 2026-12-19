@@ -762,6 +762,10 @@ function build(icsText) {
   for (const slug of Object.keys(committees.rules)) cEntry(slug);
   for (const s of series) {
     for (const ref of s.committeeRefs) {
+      // a recovery meeting (a type with newcomers=yes) is a group's, not a committee's: a word in its title ("Young
+      // People") or its topic must not list it under the committee's "When we meet" and "Next meeting". Its own page
+      // still names the related committee; one that a committee holds (its role e-mail: "own") is on that page
+      if (ref.role !== "own" && (typeMap[s.type] || {}).newcomers) continue;
       const x = cEntry(ref.slug);
       x.series.push(s);
       if (ref.role === "own") x.own.push(s);

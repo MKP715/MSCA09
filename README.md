@@ -210,7 +210,8 @@ the name of an entry that already has its page, add a row `calendar.title_en.<sl
 - **Recovery** is for A.A. recovery meetings where newcomers are welcome, such as a Big Book or Plain Language Big Book
   study — not for service meetings. A `Recovery` entry is also listed on the newcomers page unless it says
   `Newcomers: no`, and it is left out of
-  service-only lists such as the home page's *This week in service* (see [Meetings for newcomers](#meetings-for-newcomers)).
+  service-only lists such as the home page's *This week in service*, and of a committee's page unless the committee
+  itself holds it (its role e-mail in an `Email:` line) — a title word such as *Young People* is not enough (see [Meetings for newcomers](#meetings-for-newcomers)).
 - **Format** is `In person`, `Hybrid` or `Virtual`.
 
 **Fields:** one per line, above the `--`. Leave out any field that doesn't apply.
@@ -245,6 +246,11 @@ gives a street or a city with its state. For an online-only meeting, put the Zoo
 district's service mailbox) and **public office or hotline numbers** — never a member's own phone number,
 personal e-mail or last name. Ask the host for a corrected flyer before you add it. A flyer that shows
 personal details is put on hold and disappears from the site (see [Flyers and PDFs on hold](#flyers-and-pdfs-on-hold)).
+
+**An evening that ends after midnight** (a dance from 9 PM to 1 AM): type its real end, on the next day. If it ends by
+6:00 AM, the site shows it as one evening ("Thu, Dec 31 · 9:00 PM–1:00 AM"), not as a two-day event.
+**A date without a time yet:** make it an all-day entry, say in a `Note:` / `Nota:` that the time is to be announced, and
+set the time when the host publishes it.
 
 **Repeating meetings:** use Google Calendar's *Custom* repeat (e.g. "Monthly on the third
 Thursday"), and **always set an end date**, normally the end of the panel. To skip a date, delete that one occurrence;

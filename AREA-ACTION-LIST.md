@@ -1373,6 +1373,36 @@ From the host committee's list of changes:
   their report to secretary@msca09aa.org. Please also confirm that both forms take reports from any Google account,
   and say if either form has a Spanish version.
 
+## 36. Done on December 19, 2026 — five flyers: four events, six weekly young people's meetings; District 18 Treasurer
+
+- **Four events on the calendar**, each with its flyer and a Spanish title and note (no notifications sent):
+  - **Dec 31:** The Final Countdown, the 67th ICYPAA host committee's New Year's Eve party in Gardena (A.A. meeting at
+    9:00 PM, party 10:30 PM–1:00 AM). It replaces the copy read from the North Orange County Central Office's site.
+  - **Jan 16, 2027:** Family Feud Game Night in Long Beach, hosted by **Districts 2 and 4** (the flyer names District 2
+    only), 1:00–4:00 PM; it is on both district pages.
+  - **Jan 30, 2027:** ACYPAA 54's winter rave, Ice Ice ACY, in Corona (meeting 9:00 PM, rave 10:00 PM–1:00 AM).
+  - **Feb 27, 2027:** ACYPAA 54's fundraiser raffle at the Area Archives in Riverside. The flyer says the time is
+    "coming soon", so the entry has no time yet. The contact's e-mail address is covered on our copy of the flyer.
+- **Six weekly young people's meetings** from the Young People Meeting Schedule flyer, on the calendar and on the
+  [newcomers page](https://msca09aa.org/newcomers/#join), until the end of 2027: Thursday in Corona; Friday in Upland and
+  in Riverside (Rubidoux); Saturday in Moreno Valley; Sunday in Riverside and in Temecula. Each one links to the central
+  office's own listing.
+- **An event that ends after midnight** (by 6:00 AM) now shows as one evening, "9:00 PM–1:00 AM", and not as two days.
+- **District 18 page (`/districts/d18/`) and the Area panel page:** the Treasurer is now **Jolene P.**; the e-mail address
+  is the same.
+
+**Still to do**
+- [ ] **ACYPAA 54:** send the time of the February 27 raffle, and a flyer with a role e-mail address. On the rave flyer, the
+  QR code opens the RSVP page of the April conference, not one for the rave: is that what you want?
+- [ ] **67th ICYPAA host committee:** send the name of the hall at 14911 Crenshaw Blvd, Gardena.
+- [ ] **YPAA Committee:** check the Meeting Schedule flyer against the central offices' lists:
+  - Everyone's Welcome YPAA (Upland): the flyer ends at 10:00 PM, the Inland Empire Central Office says 9:30 PM.
+  - 4th Dimension (Riverside): the flyer ends at 8:30 PM, the office says 8:00 PM. The calendar follows the flyer in both.
+  - Young Alcoholics (Temecula): the Temecula Valley Central Office now lists it as "Wasted Youth".
+  - Two misprints: the Temecula ZIP is 92590 (not 92509), and the Moreno Valley street is Dracaea Ave (not Dracea).
+    The calendar has them right.
+  - Say if a meeting is not held on December 24, 25, 31 or January 1, so the calendar keeper can delete that date.
+
 ## How to send information to the webmaster
 
 - E-mail **webmaster@msca09aa.org** with the file attached. One topic per e-mail.

@@ -915,8 +915,8 @@
               showNonCurrentDates: true,
               eventDisplay: "block",
               displayEventEnd: false,
-              // an evening that ends before 6 AM the next day is drawn on its own day only (prepare(): endDate)
-              nextDayThreshold: "06:00:00",
+              // an evening that ends by 6:00 AM the next day is drawn on its own day only (prepare(): endDate)
+              nextDayThreshold: "06:00:01",
               eventInteractive: true,
               navLinks: true,
               navLinkDayClick: (date) => {
