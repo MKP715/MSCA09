@@ -482,8 +482,12 @@ a.cm-res:hover .cm-res-ico {
 .cm-rec-hint {
   @apply mt-3 flex items-start gap-2 rounded-xl bg-sun-50 px-3 py-2 text-sm leading-relaxed text-ink-800 ring-1 ring-sun-200;
 }
+/* Keep Google's player itself 7.5rem (120px) high: h-32 less pt-2. From about 134px up, a disabled button of Google's
+   own (its "previous file" arrow, shown while the pointer is over the player) lies over the middle of Play and takes the
+   click or tap, so nothing plays. Its volume row is cut at the bottom at this height. The background is the player's own. */
 .cm-rec-frame {
-  @apply mt-3 block h-[12.5rem] w-full rounded-xl border-0 bg-ink-900;
+  @apply mt-3 block h-32 w-full rounded-xl border-0 pt-2;
+  background: #282a2c;
 }
 @media print {
   .cm-rec-filters,
