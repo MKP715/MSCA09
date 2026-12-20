@@ -1,41 +1,6 @@
 {
  "events": [
   {
-   "address": "27574 Commerce Center Dr # 139",
-   "allDay": false,
-   "also": [],
-   "cats": [],
-   "city": "Temecula",
-   "cost": "",
-   "end": "2026-12-19T16:00:00-08:00",
-   "endDate": "",
-   "flags": [],
-   "flyers": [
-    {
-     "h": 0,
-     "mime": "application/pdf",
-     "pdf": "https://www.temeculacentraloffice.org/aa/wp-content/uploads/2026ChildrensHolidayParty.pdf",
-     "sha256": "2cede80c9ddac46e546c8b6be003ee08243373525ac4203bdfcbd55b205e39f4",
-     "sizes": [],
-     "url": "https://www.temeculacentraloffice.org/aa/wp-content/uploads/2026ChildrensHolidayParty.pdf",
-     "w": 0
-    }
-   ],
-   "format": "In person",
-   "id": "co-temecula-children-s-holiday-party-20261219",
-   "lang": "English",
-   "office": "temecula",
-   "src": "https://www.temeculacentraloffice.org/aa-events/",
-   "srcHash": "a8148b749f43ca6d51f63fcdbfe53bc626842dfc",
-   "start": "2026-12-19T14:00:00-08:00",
-   "summary": "",
-   "title": "Children’s Holiday Party",
-   "title_es": "",
-   "type": "Social",
-   "venue": "Serenity Circle Hall",
-   "zip": "92590"
-  },
-  {
    "address": "27470 Commerce Center Dr, Unit C",
    "allDay": false,
    "also": [
@@ -1680,7 +1645,7 @@
   },
   "temecula": {
    "adapter": "tvco",
-   "count": 4,
+   "count": 3,
    "errorKind": "http-403",
    "failingSince": "2026-12-19",
    "flyers": {
@@ -1693,7 +1658,6 @@
    "pageModified": "2026-12-11T15:10:50",
    "sources": {
     "co-temecula-acypaa-liv-state-of-mental-goose-flesh-20270415": "2027-04-18 5f4daa43da80c39c0a1d0180467ca05e633c6e9e",
-    "co-temecula-children-s-holiday-party-20261219": "2026-12-19 a8148b749f43ca6d51f63fcdbfe53bc626842dfc",
     "co-temecula-tvco-open-house-20270123": "2027-01-23 b3ff39a6c7201274e2746c4310be5fccca5176d1"
    },
    "status": "error",
@@ -1703,13 +1667,13 @@
   "victor-valley": {
    "adapter": "watch",
    "count": 0,
-   "errorKind": "",
-   "failingSince": "",
+   "errorKind": "http-403",
+   "failingSince": "2026-12-20",
    "flyers": {},
    "lastChange": "2026-12-15",
    "pageModified": "",
    "sources": {},
-   "status": "watch",
+   "status": "error",
    "unparsed": 0,
    "watchModified": "2026-12-14T08:07:10"
   }
