@@ -1,45 +1,6 @@
 {
  "events": [
   {
-   "address": "27470 Commerce Center Dr, Unit C",
-   "allDay": false,
-   "also": [
-    "haco"
-   ],
-   "cats": [],
-   "city": "Temecula",
-   "cost": "",
-   "end": "",
-   "endDate": "",
-   "flags": [
-    "no-end-time"
-   ],
-   "flyers": [
-    {
-     "h": 1344,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "b08e55a6481fb124f8b49894e5fe42e7d9ea51ff4f57f34687903a00d5f5a5a1",
-     "sizes": [],
-     "url": "https://www.aanoc.org/images/events/2026-12-20-acypaa-54-christmas-party-en.jpg",
-     "w": 960
-    }
-   ],
-   "format": "In person",
-   "id": "co-nocco-acypaa-54-6th-annual-christmas-party",
-   "lang": "English",
-   "office": "nocco",
-   "src": "https://www.aanoc.org/events/acypaa-54-6th-annual-christmas-party/",
-   "srcHash": "6f4fc6f0f64f27c1cc2869041b4730cb55f95f59",
-   "start": "2026-12-20T17:00:00-08:00",
-   "summary": "ACYPAA 54 6th Annual Christmas Party — karaoke, potluck, auction, and a white elephant gift exchange ($20 limit). Suggested contribution: $15 · Instagram: @acypaa54 | Website: acypaa.org",
-   "title": "ACYPAA 54 6th Annual Christmas Party",
-   "title_es": "",
-   "type": "YPAA",
-   "venue": "Temecula Valley Alano Club",
-   "zip": "92590"
-  },
-  {
    "address": "9604 South Figueroa St.",
    "allDay": false,
    "also": [],
@@ -1377,15 +1338,15 @@
   "coachella-hispana": {
    "adapter": "watch",
    "count": 1,
-   "errorKind": "robots",
-   "failingSince": "2026-12-19",
+   "errorKind": "",
+   "failingSince": "",
    "flyers": {},
-   "lastChange": "2026-12-18",
+   "lastChange": "2026-12-21",
    "pageModified": "",
    "sources": {},
-   "status": "error",
+   "status": "watch",
    "unparsed": 0,
-   "watchModified": "2026-12-18T03:05:05"
+   "watchModified": "2026-12-19T22:52:21"
   },
   "desert": {
    "adapter": "watch",
@@ -1402,12 +1363,11 @@
   },
   "haco": {
    "adapter": "tribe",
-   "count": 7,
+   "count": 6,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
     "https://hacoaa.org/wp-content/uploads/IE.jpg": "3861a27985ba8b229078660153945009f24a656ecf74c4311660e75650ab89d5 1545 1999 image/jpeg",
-    "https://hacoaa.org/wp-content/uploads/acypaa-holiday.png": "ceb429334d1a86d79bf2c7d2bfe5938c7e8176d37936322626b4324ba6e9913f 1429 2000 image/png",
     "https://hacoaa.org/wp-content/uploads/big-book-new.png": "7aaa6a543da37062fab06e9fe68ca1667c6bac174054413331eda6c5b4614c6b 818 607 image/png",
     "https://hacoaa.org/wp-content/uploads/holoiday-26.png": "362822cf87c064e5c6b2e041cc261b0847cec676d817a8760522b79609eb3647 624 749 image/png",
     "https://hacoaa.org/wp-content/uploads/mens.png": "a6bdd13fbab1b2f6cc9543acc6b870b6632b7d2cad614ebb14de22f8c97a727a 453 625 image/png",
@@ -1421,7 +1381,6 @@
     "co-haco-27705": "2027-03-28 3090ffbf83613a372a37dbc21eddf8dfe32283e1",
     "co-haco-27715": "2027-03-07 1d6b49aa77e6d0580f950862c0f1f40a57193704",
     "co-haco-27721": "2026-12-25 54264d147f77f2e5081810f7f32445b46a77ca57",
-    "co-haco-27724": "2026-12-20 695f36d80fdd2cd7a079dbe5e159f5cee7f46ca6",
     "co-haco-27735": "2027-02-01 6748ddd3a220bd98d9582c5b1caeb7c7bff857ca",
     "co-haco-27737": "2027-02-28 96f4e92753ce5ec24beaf9d125748610761fa01f"
    },
@@ -1458,19 +1417,19 @@
   "inland-empire": {
    "adapter": "tribe",
    "count": 2,
-   "errorKind": "robots",
-   "failingSince": "2026-12-19",
+   "errorKind": "",
+   "failingSince": "",
    "flyers": {},
    "lastChange": "",
    "pageModified": "",
    "sources": {},
-   "status": "error",
+   "status": "empty",
    "unparsed": 0,
    "watchModified": "2026-12-14T11:05:41"
   },
   "nocco": {
    "adapter": "aanoc",
-   "count": 13,
+   "count": 12,
    "details": {
     "co-nocco-acypaa-54": {
      "venue": "Delta Marriott Hotel"
@@ -1482,7 +1441,6 @@
    "errorKind": "",
    "failingSince": "",
    "flyers": {
-    "https://www.aanoc.org/images/events/2026-12-20-acypaa-54-christmas-party-en.jpg": "b08e55a6481fb124f8b49894e5fe42e7d9ea51ff4f57f34687903a00d5f5a5a1 960 1344 image/jpeg",
     "https://www.aanoc.org/images/events/5th_edition_flyer.png": "7e7e1659ff87a3456fcbd21c2ce81abe695c71aad4a67dca5907ea26e2ce4cff 1106 1464 image/png",
     "https://www.aanoc.org/images/events/ACYPAA54_Flyer.png": "e40f7a1da82bcc7f439e7eee2b46c7513a46fd2c5eb8239ba9e76486df80fc40 1429 2000 image/png",
     "https://www.aanoc.org/images/events/How-Hall-Christmas-Day-Marathon-Flyer_2026.png": "9e0cfe3ca2877819d396a5d28bd49011fbebe2a949211c8eb2b223db18ff247f 1336 1806 image/png",
@@ -1504,7 +1462,6 @@
     "co-nocco-42nd-annual-ocaa-convention": "2027-03-28 914eab61dd471f7f4d7c55a7e254dae5526aa832",
     "co-nocco-50th-annual-san-diego-spring-round-up": "2027-03-28 addfb39be784c736d489a0804f32f5686fd5714c",
     "co-nocco-acypaa-54": "2027-04-18 5c874f961beaf5186fba5ab8d37363e7109c007b",
-    "co-nocco-acypaa-54-6th-annual-christmas-party": "2026-12-20 6f4fc6f0f64f27c1cc2869041b4730cb55f95f59",
     "co-nocco-alcoholics-anonymous-fifth-edition-release": "2027-02-01 84a44879cb66390d873c5970bf860c3fedb61bcd",
     "co-nocco-easy-does-it-weekend": "2027-04-25 cd3e393763b88ad4322c723f66839393d637028e",
     "co-nocco-how-hall-christmas-day-marathon": "2026-12-25 adc7c185203d4faf21973aa44aa48aea59d8a8cb",
@@ -1605,8 +1562,8 @@
   "sur-bahia": {
    "adapter": "tribe",
    "count": 4,
-   "errorKind": "robots",
-   "failingSince": "2026-12-19",
+   "errorKind": "",
+   "failingSince": "",
    "flyers": {
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/10-Anos.avif": "183af55575fa228f843b27885277665b2881d31a72b9892098eff36023bb1240 626 626 image/avif",
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/35th.jpg": "f9e35caefa1ec946a31d88d7ae0e46c1196988a2b59893890b062b62d933a307 612 459 image/jpeg",
@@ -1619,14 +1576,14 @@
     "co-sur-bahia-3414": "2027-01-31 13712a09eb232394cb8a1ea3fec4f0a345598b63",
     "co-sur-bahia-3423": "2027-01-09 5c0a23822565881213bcce0fe5cbfa6c52aa1331"
    },
-   "status": "error",
+   "status": "ok",
    "unparsed": 0,
    "watchModified": ""
   },
   "sureste-riverside": {
    "adapter": "tribe",
    "count": 2,
-   "errorKind": "http-403",
+   "errorKind": "robots",
    "failingSince": "2026-12-19",
    "flyers": {
     "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_1.jpg": "b198d30ab97117233aabfc0e8055f0061121ee9e2fd02f5c2844bf3cae631b9a 2200 1700 image/jpeg",
@@ -1646,10 +1603,9 @@
   "temecula": {
    "adapter": "tvco",
    "count": 3,
-   "errorKind": "http-403",
-   "failingSince": "2026-12-19",
+   "errorKind": "",
+   "failingSince": "",
    "flyers": {
-    "https://www.temeculacentraloffice.org/aa/wp-content/uploads/2026ChildrensHolidayParty.pdf": "2cede80c9ddac46e546c8b6be003ee08243373525ac4203bdfcbd55b205e39f4 0 0 application/pdf",
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/ACYPAA_LIV.png": "b34ea7a9b2ea252598f9738e31d04d818bb6eee6674b7dd1acab8b7ee207a3f3 1429 2000 image/png",
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/ACYPAA_Roundup_54.jpeg": "675317c03cf1fb889c7f8ec661557cc53706e50a9ef69416926c2d1f5bd36509 1526 2048 image/jpeg",
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/OpenHouse2027.jpeg": "b619dc93f60f8ed182c2626927c5b6c6b65b16a0e866717d00d5a9e8b58a1e0a 1125 1446 image/jpeg"
@@ -1660,20 +1616,20 @@
     "co-temecula-acypaa-liv-state-of-mental-goose-flesh-20270415": "2027-04-18 5f4daa43da80c39c0a1d0180467ca05e633c6e9e",
     "co-temecula-tvco-open-house-20270123": "2027-01-23 b3ff39a6c7201274e2746c4310be5fccca5176d1"
    },
-   "status": "error",
+   "status": "ok",
    "unparsed": 3,
    "watchModified": ""
   },
   "victor-valley": {
    "adapter": "watch",
    "count": 0,
-   "errorKind": "http-403",
-   "failingSince": "2026-12-20",
+   "errorKind": "",
+   "failingSince": "",
    "flyers": {},
    "lastChange": "2026-12-15",
    "pageModified": "",
    "sources": {},
-   "status": "error",
+   "status": "watch",
    "unparsed": 0,
    "watchModified": "2026-12-14T08:07:10"
   }
