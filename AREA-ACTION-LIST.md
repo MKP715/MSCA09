@@ -1379,7 +1379,7 @@ From the host committee's list of changes:
   - **Dec 31:** The Final Countdown, the 67th ICYPAA host committee's New Year's Eve party in Gardena (A.A. meeting at
     9:00 PM, party 10:30 PM–1:00 AM). It replaces the copy read from the North Orange County Central Office's site.
   - **Jan 16, 2027:** Family Feud Game Night in Long Beach, hosted by **Districts 2 and 4** (the flyer names District 2
-    only), 1:00–4:00 PM; it is on both district pages.
+    only; the new flyer of December 21 names both, section 37), 1:00–4:00 PM; it is on both district pages.
   - **Jan 30, 2027:** ACYPAA 54's winter rave, Ice Ice ACY, in Corona (meeting 9:00 PM, rave 10:00 PM–1:00 AM).
   - **Feb 27, 2027:** ACYPAA 54's fundraiser raffle at the Area Archives in Riverside. The flyer says the time is
     "coming soon", so the entry has no time yet. The contact's e-mail address is covered on our copy of the flyer.
@@ -1402,6 +1402,17 @@ From the host committee's list of changes:
   - Two misprints: the Temecula ZIP is 92590 (not 92509), and the Moreno Valley street is Dracaea Ave (not Dracea).
     The calendar has them right.
   - Say if a meeting is not held on December 24, 25, 31 or January 1, so the calendar keeper can delete that date.
+
+## 37. Done on December 21, 2026 — new Family Feud Game Night flyer
+
+- **Jan 16, 2027, Family Feud Game Night in Long Beach:** the districts' new flyer replaces the December 19 one on the
+  calendar, the event page and the District 2 and District 4 pages. It names **Districts 2 and 4** and adds a potluck
+  lunch (main dish provided; bring a side dish or dessert), themed prize baskets donated by home groups, and voluntary
+  contributions from A.A. members toward the districts' PRAASA representatives. The date, time and place are the same.
+- **The three surveys for the game boards** (anonymous, due **January 9, 2027**): the QR codes on the flyer are also
+  links on the event page (Survey A, B and C), and the survey cards in the PDF copy of the flyer can be clicked.
+  The surveys are in English; the Spanish notes say so.
+- No notifications were sent. The old flyer is kept in the Area's private files.
 
 ## How to send information to the webmaster
 
