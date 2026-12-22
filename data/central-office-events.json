@@ -838,6 +838,56 @@
    "zip": "95815"
   },
   {
+   "address": "5881 Cherry Ave.",
+   "allDay": false,
+   "also": [],
+   "cats": [
+    "aniversario"
+   ],
+   "city": "Long Beach",
+   "cost": "",
+   "end": "2027-02-21T22:00:00-08:00",
+   "endDate": "",
+   "flags": [],
+   "flyers": [
+    {
+     "h": 1382,
+     "mime": "image/jpeg",
+     "pdf": "",
+     "sha256": "d96ed09a7947cbb1d1e70d49fe3caa61637fd377199598abe09bceb873557c5e",
+     "sizes": [
+      [
+       231,
+       "https://aasurdelabahia.org/wp-content/uploads/2026/12/Espanol-de-Compton-2026-231x300.jpg"
+      ],
+      [
+       768,
+       "https://aasurdelabahia.org/wp-content/uploads/2026/12/Espanol-de-Compton-2026-768x999.jpg"
+      ],
+      [
+       787,
+       "https://aasurdelabahia.org/wp-content/uploads/2026/12/Espanol-de-Compton-2026-787x1024.jpg"
+      ]
+     ],
+     "url": "https://aasurdelabahia.org/wp-content/uploads/2026/12/Espanol-de-Compton-2026.jpg",
+     "w": 1062
+    }
+   ],
+   "format": "In person",
+   "id": "co-sur-bahia-3437",
+   "lang": "Spanish",
+   "office": "sur-bahia",
+   "src": "https://aasurdelabahia.org/event/aniversario-51-grupo-espanol-de-compton/",
+   "srcHash": "aa3ae396444739838b2dbd9fbae9ba4594639019",
+   "start": "2027-02-21T18:00:00-08:00",
+   "summary": "",
+   "title": "Aniversario #51 grupo Español de Compton",
+   "title_es": "",
+   "type": "Social",
+   "venue": "Español de Compton",
+   "zip": "90805"
+  },
+  {
    "address": "",
    "allDay": true,
    "also": [
@@ -1561,20 +1611,22 @@
   },
   "sur-bahia": {
    "adapter": "tribe",
-   "count": 4,
+   "count": 5,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/10-Anos.avif": "183af55575fa228f843b27885277665b2881d31a72b9892098eff36023bb1240 626 626 image/avif",
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/35th.jpg": "f9e35caefa1ec946a31d88d7ae0e46c1196988a2b59893890b062b62d933a307 612 459 image/jpeg",
+    "https://aasurdelabahia.org/wp-content/uploads/2026/12/Espanol-de-Compton-2026.jpg": "d96ed09a7947cbb1d1e70d49fe3caa61637fd377199598abe09bceb873557c5e 1062 1382 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/Maratonica-12-y-12-scaled.png": "7803086cfa6bd8d624e3159af02360ca4af71ab1ac8256e21f896e484ff6b15d 1995 2560 image/png"
    },
-   "lastChange": "2026-12-15",
+   "lastChange": "2026-12-22",
    "pageModified": "",
    "sources": {
     "co-sur-bahia-3411": "2027-01-17 353674c1c73358996e87d2816b16708b01a3da24",
     "co-sur-bahia-3414": "2027-01-31 13712a09eb232394cb8a1ea3fec4f0a345598b63",
-    "co-sur-bahia-3423": "2027-01-09 5c0a23822565881213bcce0fe5cbfa6c52aa1331"
+    "co-sur-bahia-3423": "2027-01-09 5c0a23822565881213bcce0fe5cbfa6c52aa1331",
+    "co-sur-bahia-3437": "2027-02-21 aa3ae396444739838b2dbd9fbae9ba4594639019"
    },
    "status": "ok",
    "unparsed": 0,
@@ -1583,8 +1635,8 @@
   "sureste-riverside": {
    "adapter": "tribe",
    "count": 2,
-   "errorKind": "robots",
-   "failingSince": "2026-12-19",
+   "errorKind": "",
+   "failingSince": "",
    "flyers": {
     "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_1.jpg": "b198d30ab97117233aabfc0e8055f0061121ee9e2fd02f5c2844bf3cae631b9a 2200 1700 image/jpeg",
     "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_2.jpg": "b3e2bc9f63db7bbeed76031fc9c21d2a9b908e1701418304990114bdde789b40 2200 1700 image/jpeg",
@@ -1596,7 +1648,7 @@
     "co-sureste-riverside-1340": "2026-12-26 7b3693f9baae6fbb2a70c27af0b70b1cc418d022",
     "co-sureste-riverside-1369": "2026-12-31 c6a9c1adbcfab98b02f0937c71affdea3cc66f19"
    },
-   "status": "error",
+   "status": "ok",
    "unparsed": 0,
    "watchModified": ""
   },
