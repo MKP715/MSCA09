@@ -1,46 +1,6 @@
 {
  "events": [
   {
-   "address": "9604 South Figueroa St.",
-   "allDay": false,
-   "also": [],
-   "cats": [],
-   "city": "Los Angeles",
-   "cost": "",
-   "end": "2026-12-26T16:00:00-08:00",
-   "endDate": "2026-12-26",
-   "flags": [],
-   "flyers": [
-    {
-     "h": 749,
-     "mime": "image/png",
-     "pdf": "",
-     "sha256": "362822cf87c064e5c6b2e041cc261b0847cec676d817a8760522b79609eb3647",
-     "sizes": [
-      [
-       300,
-       "https://hacoaa.org/wp-content/uploads/holoiday-26-300x360.png"
-      ]
-     ],
-     "url": "https://hacoaa.org/wp-content/uploads/holoiday-26.png",
-     "w": 624
-    }
-   ],
-   "format": "In person",
-   "id": "co-haco-27695",
-   "lang": "English",
-   "office": "haco",
-   "src": "https://hacoaa.org/sober-event/holiday-marathon-2/",
-   "srcHash": "8c5b8b0bf712db93fb27e45b6e31696b4674a5a9",
-   "start": "2026-12-23T18:00:00-08:00",
-   "summary": "",
-   "title": "Holiday Marathon",
-   "title_es": "",
-   "type": "Social",
-   "venue": "Club",
-   "zip": "90003"
-  },
-  {
    "address": "23401 El Toro",
    "allDay": true,
    "also": [
@@ -1413,21 +1373,19 @@
   },
   "haco": {
    "adapter": "tribe",
-   "count": 6,
+   "count": 5,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
     "https://hacoaa.org/wp-content/uploads/IE.jpg": "3861a27985ba8b229078660153945009f24a656ecf74c4311660e75650ab89d5 1545 1999 image/jpeg",
     "https://hacoaa.org/wp-content/uploads/big-book-new.png": "7aaa6a543da37062fab06e9fe68ca1667c6bac174054413331eda6c5b4614c6b 818 607 image/png",
-    "https://hacoaa.org/wp-content/uploads/holoiday-26.png": "362822cf87c064e5c6b2e041cc261b0847cec676d817a8760522b79609eb3647 624 749 image/png",
     "https://hacoaa.org/wp-content/uploads/mens.png": "a6bdd13fbab1b2f6cc9543acc6b870b6632b7d2cad614ebb14de22f8c97a727a 453 625 image/png",
     "https://hacoaa.org/wp-content/uploads/ocaa.jpg": "bc2debe634adecf7cec6a7b3b7124bfe74243d0e9365bc325a1187d1b1095014 1600 2067 image/jpeg",
     "https://hacoaa.org/wp-content/uploads/prasaa.jpg": "ea49199c8bc590ea5ff9784878080f0c3658aa4b51e9fb4d1d1e81f57a9ff6f8 1600 2071 image/jpeg"
    },
-   "lastChange": "2026-12-15",
+   "lastChange": "2026-12-24",
    "pageModified": "",
    "sources": {
-    "co-haco-27695": "2026-12-26 8c5b8b0bf712db93fb27e45b6e31696b4674a5a9",
     "co-haco-27705": "2027-03-28 3090ffbf83613a372a37dbc21eddf8dfe32283e1",
     "co-haco-27715": "2027-03-07 1d6b49aa77e6d0580f950862c0f1f40a57193704",
     "co-haco-27721": "2026-12-25 54264d147f77f2e5081810f7f32445b46a77ca57",
@@ -1663,13 +1621,13 @@
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/OpenHouse2027.jpeg": "b619dc93f60f8ed182c2626927c5b6c6b65b16a0e866717d00d5a9e8b58a1e0a 1125 1446 image/jpeg"
    },
    "lastChange": "2026-12-11",
-   "pageModified": "2026-12-11T15:10:50",
+   "pageModified": "2026-12-23T05:52:20",
    "sources": {
     "co-temecula-acypaa-liv-state-of-mental-goose-flesh-20270415": "2027-04-18 5f4daa43da80c39c0a1d0180467ca05e633c6e9e",
     "co-temecula-tvco-open-house-20270123": "2027-01-23 b3ff39a6c7201274e2746c4310be5fccca5176d1"
    },
    "status": "ok",
-   "unparsed": 3,
+   "unparsed": 1,
    "watchModified": ""
   },
   "victor-valley": {
