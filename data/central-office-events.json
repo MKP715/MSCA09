@@ -1,106 +1,6 @@
 {
  "events": [
   {
-   "address": "23401 El Toro",
-   "allDay": true,
-   "also": [
-    "south-oc"
-   ],
-   "cats": [
-    "special-events"
-   ],
-   "city": "Lake Forest",
-   "cost": "",
-   "end": "",
-   "endDate": "2026-12-25",
-   "flags": [],
-   "flyers": [
-    {
-     "h": 1024,
-     "mime": "image/png",
-     "pdf": "",
-     "sha256": "8a99e37333651eafe6804d19e57876f801142ea8dde308055f5cf4d5f68e310c",
-     "sizes": [
-      [
-       232,
-       "https://www.oc-aa.org/wp-content/uploads/2026/12/Christmas-Potluck-Saddleback-2026-232x300.png"
-      ],
-      [
-       768,
-       "https://www.oc-aa.org/wp-content/uploads/2026/12/Christmas-Potluck-Saddleback-2026-768x994.png"
-      ]
-     ],
-     "url": "https://www.oc-aa.org/wp-content/uploads/2026/12/Christmas-Potluck-Saddleback-2026.png",
-     "w": 791
-    }
-   ],
-   "format": "In person",
-   "id": "co-oc-central-70483",
-   "lang": "English",
-   "office": "oc-central",
-   "src": "https://www.oc-aa.org/event/christmas-day-meetings-potluck/",
-   "srcHash": "f691f81c79c82c044c0e5eaa6978dd14773becf4",
-   "start": "2026-12-24",
-   "summary": "",
-   "title": "Christmas Eve/Day Meetings & Potluck",
-   "title_es": "",
-   "type": "Social",
-   "venue": "Saddleback Valley Fellowship Center",
-   "zip": "92630"
-  },
-  {
-   "address": "1729 E. Baseline St.",
-   "allDay": false,
-   "also": [],
-   "cats": [],
-   "city": "San Bernardino",
-   "cost": "",
-   "end": "2026-12-25T20:00:00-08:00",
-   "endDate": "2026-12-25",
-   "flags": [],
-   "flyers": [
-    {
-     "h": 1999,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "3861a27985ba8b229078660153945009f24a656ecf74c4311660e75650ab89d5",
-     "sizes": [
-      [
-       300,
-       "https://hacoaa.org/wp-content/uploads/IE-300x388.jpg"
-      ],
-      [
-       768,
-       "https://hacoaa.org/wp-content/uploads/IE-768x994.jpg"
-      ],
-      [
-       1024,
-       "https://hacoaa.org/wp-content/uploads/IE-1024x1325.jpg"
-      ],
-      [
-       1187,
-       "https://hacoaa.org/wp-content/uploads/IE-1187x1536.jpg"
-      ]
-     ],
-     "url": "https://hacoaa.org/wp-content/uploads/IE.jpg",
-     "w": 1545
-    }
-   ],
-   "format": "In person",
-   "id": "co-haco-27721",
-   "lang": "English",
-   "office": "haco",
-   "src": "https://hacoaa.org/sober-event/61st-annual-inland-empire-christmas-alkathon/",
-   "srcHash": "54264d147f77f2e5081810f7f32445b46a77ca57",
-   "start": "2026-12-24T12:00:00-08:00",
-   "summary": "",
-   "title": "61st Annual Inland Empire Christmas Alkathon",
-   "title_es": "",
-   "type": "Social",
-   "venue": "Knights of Columbus",
-   "zip": ""
-  },
-  {
    "address": "19092 Beach Blvd. Unit G",
    "allDay": false,
    "also": [
@@ -1200,7 +1100,7 @@
      "h": 1406,
      "mime": "image/jpeg",
      "pdf": "",
-     "sha256": "f5cde3d0306c882dfee98926bc20d789f7cedf82cdf8ae4da21a5f027a582ea9",
+     "sha256": "6cffcf4d9d49f5ee3cf3942c51767360ebcb3245a29cbd3c817fa3c6883486a4",
      "sizes": [],
      "url": "https://aaintcoachella.net/wp-content/uploads/2026/10/Screenshot_20261029_195827_My-Files.jpg",
      "w": 1054
@@ -1373,22 +1273,20 @@
   },
   "haco": {
    "adapter": "tribe",
-   "count": 5,
+   "count": 4,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
-    "https://hacoaa.org/wp-content/uploads/IE.jpg": "3861a27985ba8b229078660153945009f24a656ecf74c4311660e75650ab89d5 1545 1999 image/jpeg",
     "https://hacoaa.org/wp-content/uploads/big-book-new.png": "7aaa6a543da37062fab06e9fe68ca1667c6bac174054413331eda6c5b4614c6b 818 607 image/png",
     "https://hacoaa.org/wp-content/uploads/mens.png": "a6bdd13fbab1b2f6cc9543acc6b870b6632b7d2cad614ebb14de22f8c97a727a 453 625 image/png",
     "https://hacoaa.org/wp-content/uploads/ocaa.jpg": "bc2debe634adecf7cec6a7b3b7124bfe74243d0e9365bc325a1187d1b1095014 1600 2067 image/jpeg",
     "https://hacoaa.org/wp-content/uploads/prasaa.jpg": "ea49199c8bc590ea5ff9784878080f0c3658aa4b51e9fb4d1d1e81f57a9ff6f8 1600 2071 image/jpeg"
    },
-   "lastChange": "2026-12-24",
+   "lastChange": "2026-12-25",
    "pageModified": "",
    "sources": {
     "co-haco-27705": "2027-03-28 3090ffbf83613a372a37dbc21eddf8dfe32283e1",
     "co-haco-27715": "2027-03-07 1d6b49aa77e6d0580f950862c0f1f40a57193704",
-    "co-haco-27721": "2026-12-25 54264d147f77f2e5081810f7f32445b46a77ca57",
     "co-haco-27735": "2027-02-01 6748ddd3a220bd98d9582c5b1caeb7c7bff857ca",
     "co-haco-27737": "2027-02-28 96f4e92753ce5ec24beaf9d125748610761fa01f"
    },
@@ -1433,7 +1331,7 @@
    "sources": {},
    "status": "empty",
    "unparsed": 0,
-   "watchModified": "2026-12-14T11:05:41"
+   "watchModified": "2026-12-23T12:30:14"
   },
   "nocco": {
    "adapter": "aanoc",
@@ -1484,7 +1382,7 @@
   },
   "oc-central": {
    "adapter": "tribe",
-   "count": 9,
+   "count": 8,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
@@ -1492,13 +1390,12 @@
     "https://www.oc-aa.org/wp-content/uploads/2026/11/OCAA-Convention-2027.jpg": "bfbd0aefef481195f6b20869ea1aa81b3ad74418a2b42b5b93b71a14d0568121 1600 2067 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/2027-IWC.jpg": "0593a6d482bb5748477812ace44c2923efad540dcc05c4a516faf1b0eac1af1e 400 517 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/Christmas-Marathon-Flyer-pdf.jpg": "cd76fd11fb39292df1794a78935e070cec43035a46b35f95a98cdbdcbc8403a1 1088 1573 image/jpeg",
-    "https://www.oc-aa.org/wp-content/uploads/2026/12/Christmas-Potluck-Saddleback-2026.png": "8a99e37333651eafe6804d19e57876f801142ea8dde308055f5cf4d5f68e310c 791 1024 image/png",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/Fourth-Step-Workshop-Flyer-pdf.jpg": "8341da8961e9515e29a307af64895315832d990b38aca4918dfeddac98a80f2f 1088 1408 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/San-Clemente-Friendship-Center-NYE-2026.jpg": "2c0235a1121225435eafe023c02cac60e5d784d5131228b6b913b2bb20d347c0 1080 1398 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/doc01232920261218150404-pdf.jpg": "225409cdc0ad905b00e01f472e1a0cf3acac3dc3c41a231fd8e730459453a933 1088 1408 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/image0-1.jpeg": "5a98af5740636c559d2bfe83db7a2cd40f9c87a2c392717c4ea3fcd169d5b818 496 640 image/jpeg"
    },
-   "lastChange": "2026-12-19",
+   "lastChange": "2026-12-25",
    "pageModified": "",
    "sources": {
     "co-oc-central-70285": "2027-04-18 0aaacb4561f5e25961b2babc2708b6ab2d07fa47",
@@ -1508,7 +1405,6 @@
     "co-oc-central-70468": "2027-02-28 3085d49f8d28439e27535b471d73db85b8c4aa93",
     "co-oc-central-70472": "2026-12-31 fd849eacae101cfa64f33a8eb32db3324443e4a2",
     "co-oc-central-70476": "2027-02-14 39a652bc44b7e25927536863899599f0fdca41ef",
-    "co-oc-central-70483": "2026-12-25 f691f81c79c82c044c0e5eaa6978dd14773becf4",
     "co-oc-central-70518": "2027-04-25 b544522b6e98b0a67511f7e60c0746cc74edd6e3"
    },
    "status": "ok",
@@ -1556,7 +1452,7 @@
   },
   "south-oc": {
    "adapter": "shared",
-   "count": 3,
+   "count": 2,
    "errorKind": "",
    "failingSince": "",
    "flyers": {},
