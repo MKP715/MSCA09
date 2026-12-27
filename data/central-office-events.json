@@ -7,94 +7,6 @@
    "cats": [],
    "city": "",
    "cost": "",
-   "end": "2026-12-26T21:00:00-08:00",
-   "endDate": "",
-   "flags": [
-    "place-on-flyer"
-   ],
-   "flyers": [
-    {
-     "h": 1700,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "b3e2bc9f63db7bbeed76031fc9c21d2a9b908e1701418304990114bdde789b40",
-     "sizes": [
-      [
-       300,
-       "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_2-300x232.jpg"
-      ],
-      [
-       768,
-       "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_2-768x593.jpg"
-      ],
-      [
-       1024,
-       "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_2-1024x791.jpg"
-      ],
-      [
-       1536,
-       "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_2-1536x1187.jpg"
-      ],
-      [
-       2048,
-       "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_2-2048x1583.jpg"
-      ]
-     ],
-     "url": "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_2.jpg",
-     "w": 2200
-    },
-    {
-     "h": 1700,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "b198d30ab97117233aabfc0e8055f0061121ee9e2fd02f5c2844bf3cae631b9a",
-     "sizes": [
-      [
-       300,
-       "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_1-300x232.jpg"
-      ],
-      [
-       768,
-       "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_1-768x593.jpg"
-      ],
-      [
-       1024,
-       "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_1-1024x791.jpg"
-      ],
-      [
-       1536,
-       "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_1-1536x1187.jpg"
-      ],
-      [
-       2048,
-       "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_1-2048x1583.jpg"
-      ]
-     ],
-     "url": "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_1.jpg",
-     "w": 2200
-    }
-   ],
-   "format": "In person",
-   "id": "co-sureste-riverside-1340",
-   "lang": "Spanish",
-   "office": "sureste-riverside",
-   "src": "https://oiaasriverside.org/event/grupo-aasobriedad-y-salvacion-xxv-aniversario-12-26-26-de-i00-a-900pm/",
-   "srcHash": "7b3693f9baae6fbb2a70c27af0b70b1cc418d022",
-   "start": "2026-12-26T13:30:00-08:00",
-   "summary": "",
-   "title": "Grupo AA:Sobriedad y Salvacion XXV ANIVERSARIO",
-   "title_es": "",
-   "type": "Social",
-   "venue": "",
-   "zip": ""
-  },
-  {
-   "address": "",
-   "allDay": false,
-   "also": [],
-   "cats": [],
-   "city": "",
-   "cost": "",
    "end": "2026-12-31T18:30:00-08:00",
    "endDate": "",
    "flags": [
@@ -519,7 +431,7 @@
      "h": 1067,
      "mime": "image/jpeg",
      "pdf": "",
-     "sha256": "",
+     "sha256": "3f27f64a576c56339245fc4046052b71f778616a333842086a44b33fa77f7202",
      "sizes": [
       [
        186,
@@ -1527,6 +1439,7 @@
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/Alfa-1.jpg": "873ce2638ab793255c26dd9f9d4704d89c8c01912bccce678084e0d236461bad 647 1044 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/Alfa-2.jpg": "d20d92cc1116697191d3603024bbdb2dbc79561b4d6b84b079038103d1683186 662 1060 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/Alfa-3.jpg": "8f6a2edba98d406663e4dfdb844761ff76fd55edc68fd736bcd1ea656052716f 646 1057 image/jpeg",
+    "https://aasurdelabahia.org/wp-content/uploads/2026/12/Alfa-4.jpg": "3f27f64a576c56339245fc4046052b71f778616a333842086a44b33fa77f7202 662 1067 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/Espanol-de-Compton-2026.jpg": "d96ed09a7947cbb1d1e70d49fe3caa61637fd377199598abe09bceb873557c5e 1062 1382 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/Maratonica-12-y-12-scaled.png": "7803086cfa6bd8d624e3159af02360ca4af71ab1ac8256e21f896e484ff6b15d 1995 2560 image/png"
    },
@@ -1545,18 +1458,15 @@
   },
   "sureste-riverside": {
    "adapter": "tribe",
-   "count": 2,
+   "count": 1,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
-    "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_1.jpg": "b198d30ab97117233aabfc0e8055f0061121ee9e2fd02f5c2844bf3cae631b9a 2200 1700 image/jpeg",
-    "https://oiaasriverside.org/wp-content/uploads/2026/10/Sobriedad-y-Salvacion-Aniversario_Page_2.jpg": "b3e2bc9f63db7bbeed76031fc9c21d2a9b908e1701418304990114bdde789b40 2200 1700 image/jpeg",
     "https://oiaasriverside.org/wp-content/uploads/2026/11/Perfecta-scaled.jpg": "024f435cf60826d152b966ebe80f033f8c61ebac6065263e2bc534d32dea43be 2004 2560 image/jpeg"
    },
    "lastChange": "2026-12-05",
    "pageModified": "",
    "sources": {
-    "co-sureste-riverside-1340": "2026-12-26 7b3693f9baae6fbb2a70c27af0b70b1cc418d022",
     "co-sureste-riverside-1369": "2026-12-31 c6a9c1adbcfab98b02f0937c71affdea3cc66f19"
    },
    "status": "ok",
@@ -1566,8 +1476,8 @@
   "temecula": {
    "adapter": "tvco",
    "count": 3,
-   "errorKind": "http-403",
-   "failingSince": "2026-12-26",
+   "errorKind": "",
+   "failingSince": "",
    "flyers": {
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/ACYPAA_LIV.png": "b34ea7a9b2ea252598f9738e31d04d818bb6eee6674b7dd1acab8b7ee207a3f3 1429 2000 image/png",
     "https://www.temeculacentraloffice.org/aa/wp-content/uploads/ACYPAA_Roundup_54.jpeg": "675317c03cf1fb889c7f8ec661557cc53706e50a9ef69416926c2d1f5bd36509 1526 2048 image/jpeg",
@@ -1579,7 +1489,7 @@
     "co-temecula-acypaa-liv-state-of-mental-goose-flesh-20270415": "2027-04-18 5f4daa43da80c39c0a1d0180467ca05e633c6e9e",
     "co-temecula-tvco-open-house-20270123": "2027-01-23 b3ff39a6c7201274e2746c4310be5fccca5176d1"
    },
-   "status": "error",
+   "status": "ok",
    "unparsed": 1,
    "watchModified": ""
   },
