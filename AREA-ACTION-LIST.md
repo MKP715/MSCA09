@@ -1458,8 +1458,8 @@ From the host committee's list of changes:
   what *starts* today or later, so an office's weekend or marathon left the site on its second day. It now asks for what
   *ends* today or later.
 - **Flyers that show a full name are not linked** (Webmaster's rule). The daily check of the offices' flyers now looks for
-  full names too. All the offices' flyers on the site were read by eye: only the **Sacramento Spring Fling** flyer showed one
-  (a performer's), so its picture is hidden; the event stays. The **La Viña anniversary** stays listed without its flyer.
+  full names too. All the offices' flyers on the site were read by eye: only the **Sacramento Spring Fling** flyer showed one,
+  a hired performer's; it is shown, as the Webmaster decided on December 28. The **La Viña anniversary** stays listed without its flyer.
 - **Two members' sobriety birthdays** (January 17 and 31) were taken off the Central office events page. Anniversaries of
   groups stay.
 - **Orange County's copy of the Easy Does It Weekend flyer** is hidden like the first one: it prints the same two personal
