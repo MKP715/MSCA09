@@ -153,12 +153,29 @@ test("one shared word and the same hour in two different cities are two events (
   // the same pair in one city, or without a city on one side, is still one event (one word + the same hour)
   assert.equal(dedupeOffices([marathon, { ...alcathon, city: "Lake Forest, CA" }], {}).length, 1);
   assert.equal(dedupeOffices([marathon, { ...alcathon, city: "" }], {}).length, 1);
-  // two shared words, the same flyer or the office's own host still win over two city names
-  assert.equal(dedupeOffices([marathon, { ...alcathon, title: "Thanksgiving Marathon" }], {}).length, 1);
+  // two shared words win over two city names when one of them is the event's own, not only the occasion's
+  assert.equal(dedupeOffices([{ ...marathon, title: "Serenity Thanksgiving Marathon" }, { ...alcathon, title: "Serenity Thanksgiving Alcathon" }], {}).length, 1);
+  assert.equal(dedupeOffices([marathon, { ...alcathon, title: "Thanksgiving Marathon" }], {}).length, 2);
+  assert.equal(dedupeOffices([marathon, { ...alcathon, title: "Thanksgiving Marathon", city: "" }], {}).length, 1);
   // and on the Area calendar side: an Area entry elsewhere with one shared word at the same hour is not this event
   const areaAlcathon = item({ slug: "alcathon", title: "Thanksgiving Alcathon", start: "2026-11-26T07:00:00-08:00", end: "2026-11-27T01:00:00-08:00", city: "Temecula" });
   assert.equal(matchArea(marathon, [areaAlcathon], ctx).twin, false);
   assert.equal(matchArea(alcathon, [areaAlcathon], ctx).twin, true);
+});
+
+test("occasion words alone never join two cities: the three New Year's Eve parties of Dec 31, 2026", () => {
+  const blank = { also: [], title_es: "", allDay: false, endDate: "", end: "", flyers: [], src: "" };
+  const redondo = { ...blank, id: "co-asbco-manual-new-years-eve-party-2026", office: "asbco", title: "All South Bay Central Office New Year's Eve Party", start: "2026-12-31T18:00:00-08:00", end: "2026-12-31T22:00:00-08:00", city: "Redondo Beach" };
+  const clemente = { ...blank, id: "co-oc-central-70472", office: "oc-central", title: "New Year’s Eve Party", start: "2026-12-31T21:00:00-08:00", city: "San Clemente" };
+  const gardena = { ...blank, id: "co-nocco-the-final-countdown-nye-party", office: "nocco", title: "The Final Countdown NYE Party", start: "2026-12-31T21:00:00-08:00", city: "Gardena" };
+  assert.equal(dedupeOffices([redondo, clemente, gardena], {}).length, 3);
+  const area = item({ slug: "final-countdown", title: "The Final Countdown – 67th ICYPAA New Year's Eve Party", start: "2026-12-31T21:00:00-08:00", end: "2027-01-01T01:00:00-08:00", city: "Gardena" });
+  assert.equal(matchArea(redondo, [area], ctx).twin, false);
+  assert.equal(matchArea(clemente, [area], ctx).twin, false);
+  assert.equal(matchArea(gardena, [area], ctx).twin, true);
+  // one party listed by two offices in the same city, or by one that names no city, still is one event
+  assert.equal(dedupeOffices([clemente, { ...clemente, id: "co-nocco-2", office: "nocco" }], {}).length, 1);
+  assert.equal(dedupeOffices([clemente, { ...clemente, id: "co-nocco-2", office: "nocco", city: "" }], {}).length, 1);
 });
 
 test("generic words (new, information) are not shared words: a New Year's Eve party is not an Alateen notice of the same evening", () => {

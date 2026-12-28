@@ -20,15 +20,18 @@
 //   words distinctive title words both share (accents, capitals, short words, numbers, ordinals, Roman numerals and
 //         common words such as annual, central, office, district, group, anniversary, new, information dropped:
 //         "New Year's Eve Party" and "New Alateen Meeting information" share none)
+//   own   how many of those words are more than an occasion or a kind of gathering (OCCASION: New Year's Eve, Christmas,
+//         party, marathon …), which many towns hold on the same day
 //   city  the same city
 //   clash both name a city and they differ ("Lake Forest" and "Temecula"). Compared without accents, capitals and
 //         punctuation, without what follows a comma and without a closing state and ZIP ("Lake Forest CA 92630" is
 //         Lake Forest); a value that is only a state ("NV", which an address without a ZIP can leave as the city), a
 //         ZIP or an online place ("Via Zoom", "Online") names no city
 //   time  both timed and starting at most 60 minutes apart, or both all-day over the same days
-// Twin when: url, or words ≥ 2, or (words ≥ 1 and (host or city or flyer or (time and not clash))), or (host and time),
+// Twin when: url, or (words ≥ 2 and not (clash and own = 0)), or (words ≥ 1 and (host or city or flyer or (time and not clash))), or (host and time),
 // or (flyer and time). One shared word and the same hour in two different cities are two events (OC's Thanksgiving
-// marathon in Lake Forest and Temecula's Thanksgiving Alcathon, Nov 26, 2026).
+// marathon in Lake Forest and Temecula's Thanksgiving Alcathon, Nov 26, 2026), and so are two events in different cities
+// that share only occasion words (the New Year's Eve parties in Redondo Beach, San Clemente and Gardena, Dec 31, 2026).
 // Overrides (data/central-office-overrides.csv) are applied by the caller: same-as and show win over the matcher.
 import { DateTime } from "luxon";
 
@@ -57,6 +60,16 @@ export function titleWords(...titles) {
   }
   return out;
 }
+
+// Words that name an occasion or a kind of gathering, not one event: when they are all that two titles share, two
+// different cities mean two events.
+const OCCASION = titleWords(
+  `year years eve day night christmas holiday holidays thanksgiving halloween valentine valentines easter mother mothers father fathers
+   independence july party parties dance dinner lunch luncheon breakfast potluck picnic barbecue bbq bingo marathon alkathon alcathon
+   alcothon speaker speakers open house workshop conference convention campout
+   ano nochevieja navidad navidena noche dia fiesta baile cena comida convivio posada accion gracias maraton maratonica taller
+   conferencia convencion orador oradores`,
+);
 
 /** A web address as "host/path" (no scheme, no www., no closing "/"), lower-case; "" when it is not one. */
 export function normUrl(u) {
@@ -124,7 +137,9 @@ export function signals(a, b, { hostA = [], hostB = [], flyer = false } = {}) {
   if (!aEnd || !bEnd ? af !== bf : af > bl || bf > al) return null;
   const wa = titleWords(a.title, a.title_es);
   const wb = titleWords(b.title, b.title_es);
-  const words = [...wa].filter((w) => wb.has(w)).length;
+  const shared = [...wa].filter((w) => wb.has(w));
+  const words = shared.length;
+  const own = shared.filter((w) => !OCCASION.has(w)).length;
   const cityA = fold(a.city).toLowerCase().trim();
   const time = a.allDay && b.allDay ? af === bf && al === bl : !a.allDay && !b.allDay && as && bs ? Math.abs(as.diff(bs, "minutes").minutes) <= 60 : false;
   const city = !!cityA && cityA === fold(b.city).toLowerCase().trim();
@@ -132,10 +147,10 @@ export function signals(a, b, { hostA = [], hostB = [], flyer = false } = {}) {
   const placeB = cityName(b.city);
   const clash = !!placeA && !!placeB && placeA !== placeB;
   const host = hostA.length > 0 && hostA.some((h) => hostB.includes(h));
-  return { words, city, time, host, flyer, clash };
+  return { words, own, city, time, host, flyer, clash };
 }
 
-const isTwin = (s, url) => url || s.words >= 2 || (s.words >= 1 && (s.host || s.city || s.flyer || (s.time && !s.clash))) || (s.host && s.time) || (s.flyer && s.time);
+const isTwin = (s, url) => url || (s.words >= 2 && !(s.clash && !s.own)) || (s.words >= 1 && (s.host || s.city || s.flyer || (s.time && !s.clash))) || (s.host && s.time) || (s.flyer && s.time);
 const reasonOf = (s, url) =>
   [url && "url", s.words && `${s.words} word${s.words > 1 ? "s" : ""}`, s.host && "host", s.city && "city", s.time && "time", s.flyer && "flyer"].filter(Boolean).join(" + ");
 const score = (s, url) => (url ? 100 : 0) + s.words * 10 + (s.host ? 5 : 0) + (s.time ? 4 : 0) + (s.city ? 3 : 0) + (s.flyer ? 6 : 0);

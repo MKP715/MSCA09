@@ -1,3 +1,5 @@
 id,action,value,until,notes
 "# Corrections to the events read from the central offices' websites (data/central-office-events.json). id = the event's id there (co-<office>-…, also shown in the build log and the import report). One row per change.",,,,
 "# action: hide = leave the event out · show = show it although the Area calendar seems to have it already · type = value is a type key of data/event-types.csv · title = value is the corrected title · same-as = value is the slug of the Area calendar entry that is the same event (the Area entry is shown). until = optional last day the row applies (YYYY-MM-DD); notes = why.",,,,
+co-sur-bahia-3423,title,Maratónica del Grupo Doce y Doce,2027-01-09,"The office left the entry's title blank; this is what its flyer says (hand check, December 27, 2026)."
+co-sureste-riverside-1369,hide,,2026-12-31,"Not an event: a notice of a weekly Alateen meeting (Wednesdays, since September 2026) that the office dated Thursday, December 31, when it does not meet (hand check, December 27, 2026)."

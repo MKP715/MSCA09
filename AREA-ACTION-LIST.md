@@ -1430,6 +1430,28 @@ From the host committee's list of changes:
   only).
 - [ ] **Area Chair:** send the agenda in English and Spanish.
 
+## 39. Done on December 27, 2026 — central offices checked by hand
+
+- **Eight events added** to the [Central office events page](https://msca09aa.org/calendar/central-offices/) (never to the
+  Google Calendar), found on the offices' own websites where the daily import cannot read them:
+  - **Dec 31 – Jan 1:** marathon meetings at the Saddleback Valley Fellowship Center, Lake Forest.
+  - **Dec 31:** New Year's Eve marathon meeting of the Los Rebeldes group, Indio (in Spanish).
+  - **Feb 13:** 34th anniversary of the Nueva Conciencia group, Desert Hot Springs (in Spanish).
+  - **Mar 12–14:** Vagabond Group campout, Chino. **Mar 14:** Desert Women's Banquet, Indian Wells.
+  - **Apr 10:** Inland Empire Women's Spring Fling, Riverside. **Apr 17:** Women's Banquet, Victorville.
+  - **Jul 30 – Aug 1:** 31st Anniversary of La Viña, San Jose (in Spanish).
+- **Two New Year's Eve parties are back:** All South Bay Central Office's (Redondo Beach) and Orange County's (San Clemente)
+  had been hidden, because the site took them and the ICYPAA party in Gardena for one event. That is fixed.
+- **Corrected:** the January 9 marathon meeting of the Doce y Doce group had no title; a notice of a weekly Alateen meeting,
+  dated December 31 by mistake, is no longer shown as an event; the flyer of Easy Does It Weekend is hidden because it
+  prints two personal e-mail addresses (the event stays).
+
+**Still to do**
+- [ ] **Temecula Valley Central Office:** the January 9 bingo is dated 2026 on your website; it is 2027.
+- [ ] **Easy Does It Weekend and the La Viña anniversary:** a flyer with role e-mails and last initials only can be shown.
+- [ ] **Webmaster, in January:** look again at the Desert's 2027 list and the new newsletters of the Inland Empire and
+  Victor Valley.
+
 ## How to send information to the webmaster
 
 - E-mail **webmaster@msca09aa.org** with the file attached. One topic per e-mail.

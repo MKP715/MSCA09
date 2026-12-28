@@ -384,7 +384,8 @@ event page of their own: every card links to the office's own page about the eve
 **Keep using Google Calendar for everything else.** When an event is already in Google Calendar (today's office events,
 or one you add later with the Area's own flyer), the Area's entry is the one shown and the office's copy is left out, at
 every build (same day plus the office's address in the entry, two shared title words, or one word and the same office /
-city / time: `src/_lib/office-match.js`). The build log lists these matches (`[officeEvents] … already on the Area
+city / time: `src/_lib/office-match.js`). Words that only name an occasion (New Year's Eve, party, marathon …) never make
+two events in different cities one. The build log lists these matches (`[officeEvents] … already on the Area
 calendar`).
 
 **How each office is read** is in `data/office-event-sources.csv` (one row per office of `central-offices.csv`):
