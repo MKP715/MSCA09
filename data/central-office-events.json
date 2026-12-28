@@ -1311,7 +1311,7 @@
    "address": "250 N Highway 138",
    "allDay": true,
    "also": [
-    "oc-central"
+    "nocco"
    ],
    "cats": [],
    "city": "Crestline",
@@ -1321,24 +1321,24 @@
    "flags": [],
    "flyers": [
     {
-     "h": 1706,
-     "mime": "image/png",
-     "pdf": "",
-     "sha256": "36e15abd752d25e45beb5f8c63622ab901c453763b549240473c110ba3bc5f26",
+     "h": 1408,
+     "mime": "image/jpeg",
+     "pdf": "https://www.oc-aa.org/wp-content/uploads/2026/12/doc01232920261218150404.pdf",
+     "sha256": "225409cdc0ad905b00e01f472e1a0cf3acac3dc3c41a231fd8e730459453a933",
      "sizes": [],
-     "url": "https://www.aanoc.org/images/events/easy_does_it_wknd_2027.png",
-     "w": 1260
+     "url": "https://www.oc-aa.org/wp-content/uploads/2026/12/doc01232920261218150404-pdf.jpg",
+     "w": 1088
     }
    ],
    "format": "In person",
-   "id": "co-nocco-easy-does-it-weekend",
+   "id": "co-oc-central-70518",
    "lang": "English",
-   "office": "nocco",
-   "src": "https://www.aanoc.org/events/easy-does-it-weekend/",
-   "srcHash": "cd3e393763b88ad4322c723f66839393d637028e",
+   "office": "oc-central",
+   "src": "https://www.oc-aa.org/event/easy-does-it-weekend-at-camp-seely/",
+   "srcHash": "b544522b6e98b0a67511f7e60c0746cc74edd6e3",
    "start": "2027-04-23",
-   "summary": "",
-   "title": "Easy Does It Weekend",
+   "summary": "Calling AAs and Al-Anons over 18 to the mountains for a weekend of magic with five great meals, fabulous meetings, a dance, raffle, horseshoes, games, campfires and more! Discounts offered for registering prior to December 31, 2026.",
+   "title": "Easy Does It Weekend at Camp Seely",
    "title_es": "",
    "type": "Event",
    "venue": "Camp Seely",
@@ -1627,6 +1627,9 @@
    "details": {
     "co-nocco-acypaa-54": {
      "venue": "Delta Marriott Hotel"
+    },
+    "co-nocco-easy-does-it-weekend": {
+     "venue": "Camp Seely"
     }
    },
    "errorKind": "",
