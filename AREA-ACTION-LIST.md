@@ -358,6 +358,7 @@ Your item is **2.7** (Zoom meeting). Note: your Nov 21 Heritage Day overlaps the
 
 #### District 21 — MCD
 
+- [ ] **[Soon] Supply** the room and the flyers (English and Spanish) for the **January 10, 2027 Assembly** you host. The place is done (Dec 27: Long Beach City College, Liberal Arts Campus — section 38). *Where:* `/service/area-meetings/`, the calendar.
 - [ ] **[When possible] Verify** "1st, 2nd & 4th Wednesday, 8:00–9:30 PM", and what happens on 3rd and 5th Wednesdays. *Where:* `/districts/d21/`.
 - [ ] **[When possible] Confirm** the mailing address 16407½ New Hampshire Ave, Gardena — the Sur de la Bahía intergroup on the same street has moved away from Gardena. *Where:* `/districts/d21/`.
 
@@ -398,6 +399,7 @@ Most of this section was done on October 13, 2026 (see section 12). **Done** row
 |---|---|---|
 | Oct 11 ASC, Oct 10 Heritage Day | See 1.3 | — |
 | Dec 13, 2026 ASC 2 | Oct 13: Hybrid with the Area Zoom; 9:00 AM–3:00 PM with `Registration: 8:00 AM`; `Título: Comité de Servicio de Área (CSA 2)`; Nov 25: **Location** → Hunt Branch Library, 201 S. Basque Ave, Fullerton, CA 92833 (section 28); Nov 29: `IMG: Flyer (English)` + `IMG: Flyer (Spanish)` (section 29) | The room (as a Note/Nota), when Districts 10 & 15 send it |
+| Jan 10, 2027 Assembly | Dec 27: **Location** → Long Beach City College, Liberal Arts Campus, 4901 E Carson St, Long Beach, CA 90808 (section 38) | The room, agenda and flyers, when District 21 and the Area Chair send them |
 | "MSCA09 Area Meeting" 2027 series | Oct 13: replaced by one entry per 2027 meeting (section 10) | **Apr 11, 2027 Pre-Conference** is the opening day of the 77th Conference in New York (Apr 11–17), so the Delegate cannot attend — see section 12 |
 | Past 2026 Area meetings | Oct 13: Aug 9 → Hybrid + Zoom; Aug 9, Sep 13, May 17 → 9:00 start + `Registration: 8:00 AM`; Mar 8 → Long Beach City College; Apr 12 → "Area 09 Pre-Conference" / `Título: Pre-Conferencia del Área 09`; accented `Título:` lines | Jan 11 → venue name before the street address (District 2 host confirms) |
 | Jun 8 and Dec 14, 2025 | Oct 13: both are online ASCs (`MSCA09\|Area Committee\|Virtual`); Dec 14 title no longer holds the times | — |
@@ -676,7 +678,8 @@ For each author, for the next or approved version. All eight files are posted as
   in person; the Apr 11 Pre-Conference is an Area Service Committee (not an Assembly); the committee break-out note
   belongs on the six ASCs only. Give dates for the October La Viña/Grapevine event and the November Servathon
   (District 12) — they show as "Also planned for 2027" on the Area meetings page until then.
-- [ ] **Host districts of 2027:** send each meeting's place, flyer and agenda when ready.
+- [ ] **Host districts of 2027:** send each meeting's place, flyer and agenda when ready. (January 10 Assembly: place
+  received December 27, section 38.)
 - [ ] **Delegate:** read the new wording for the General Service Board and for AAWS / AA Grapevine on *How service
   works*, and the 22-trustee note. In spring 2028, if the next chair is Class A, the count goes back to 21.
 - [ ] **District 9:** is the GSR School online only (Area calendar: Zoom 928 8170 4093, 3:00–3:50 PM) or hybrid
@@ -1413,6 +1416,19 @@ From the host committee's list of changes:
   links on the event page (Survey A, B and C), and the survey cards in the PDF copy of the flyer can be clicked.
   The surveys are in English; the Spanish notes say so.
 - No notifications were sent. The old flyer is kept in the Area's private files.
+
+## 38. Done on December 27, 2026 — January 10 Assembly venue
+
+- **Area Service Assembly, Sunday, January 10, 2027:** the place is now **Long Beach City College, Liberal Arts Campus**,
+  4901 E Carson St, Long Beach, CA 90808 (hosted by District 21). The event page, the Area meetings page
+  (`/service/area-meetings/`), the calendar and its map link show it in place of "to be announced". Unchanged:
+  9:00 AM–3:00 PM, registration 8:00 AM, bilingual, hybrid with the Area Zoom (896 6166 6203, passcode Panel76).
+  Changed in the Google Calendar, no notifications sent.
+
+**Still to do**
+- [ ] **District 21 MCD:** send the building and room, where to park, and the flyers in English and Spanish (role contacts
+  only).
+- [ ] **Area Chair:** send the agenda in English and Spanish.
 
 ## How to send information to the webmaster
 
