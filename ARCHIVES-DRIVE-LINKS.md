@@ -1,6 +1,6 @@
 # Area 09 Archives — Google Drive links
 
-Every Google Drive folder and file that the Area 09 Archives Committee's website, [msca09aa-archives.org](https://msca09aa-archives.org/), links to: **105 main folders** and **65 files linked directly**, grouped by the page of the Archives website where each link appears. The daily listing reads 9,253 files in 101 of the folders (the 4 folders marked *Not shown* are not read or counted); the Area's document library lists 2,828 files from these links.
+Every Google Drive folder and file that the Area 09 Archives Committee's website, [msca09aa-archives.org](https://msca09aa-archives.org/), links to: **105 main folders** and **65 files linked directly**, grouped by the page of the Archives website where each link appears. The daily listing reads 9,260 files in 101 of the folders (the 4 folders marked *Not shown* are not read or counted); the Area's document library lists 2,828 files from these links.
 
 The Archives Committee owns and keeps these folders. The Area website lists the files of the collections marked *In the library* on its document shelves, shows the others as collection cards on `/documents/archive/`, and leaves out the ones marked *Not shown* (the notes say why). *In the library: N of M* counts the files the library lists: it leaves out extra copies, files the Area's library already has, and files held because they print members' contact details or list people by name.
 
@@ -237,8 +237,8 @@ File counts come from the daily listing (`data/archives/files.json`); a folder t
 
 | Folder | Google Drive link | Files | Sub-folders | On the Area website |
 |---|---|---:|---:|---|
-| Archives Committee agendas | [Open folder](https://drive.google.com/drive/folders/1h_BTF7vS57yiqPNok9bfNbo-_Neu0hVR) | 269 | 38 | Collection card (opens the folder) |
-| Archives Committee minutes | [Open folder](https://drive.google.com/drive/folders/1Hry5HkzV9b7o5ic93WR6xtmmHKhHMZMv) | 890 | 315 | Collection card (opens the folder) |
+| Archives Committee agendas | [Open folder](https://drive.google.com/drive/folders/1h_BTF7vS57yiqPNok9bfNbo-_Neu0hVR) | 272 | 41 | Collection card (opens the folder) |
+| Archives Committee minutes | [Open folder](https://drive.google.com/drive/folders/1Hry5HkzV9b7o5ic93WR6xtmmHKhHMZMv) | 894 | 318 | Collection card (opens the folder) |
 | Archives Committee guidelines (every revision since 1985) | [Open folder](https://drive.google.com/drive/folders/1HD2pPeYWm5x5RELTRSzmbp3_aPH5eF1S) | 120 | 19 | In the library: 70 of 120 files |
 | Archives presentations | [Open folder](https://drive.google.com/drive/folders/1cs1AbzPTxM6XIisZA0HKBliHr3IdVtz_) | 719 | 56 | Collection card (opens the folder) |
 | Presentation scripts | [Open folder](https://drive.google.com/drive/folders/1Qo6_Ndr8mCG6JaNF4AWJtQC-TnobpPeV) | 33 | 2 | Collection card (opens the folder) |
