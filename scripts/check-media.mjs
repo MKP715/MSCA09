@@ -49,9 +49,10 @@
 // "error: robots" when it does not, or when robots.txt cannot be read — scripts/lib/robots.mjs), compared with the
 // fingerprint in the mirror ("error: changed" when it differs) and read like a calendar flyer: personal e-mail
 // addresses (role mailboxes in contact-allowlist.csv and addresses on the office's own domain are fine), sobriety
-// dates and old page passwords — never phone numbers. A flyer whose `pdf` names the PDF original behind a preview
+// dates, old page passwords and full names (first name + surname: the owner's rule since 2026-12-27; src/_lib/names.js
+// knows the common first names only, so a look by eye still helps) — never phone numbers. A flyer whose `pdf` names the PDF original behind a preview
 // picture has that PDF read too. The row (url, sha256, checked_on, result, notes; result = clean | hold: e-mail /
-// sobriety / password | error: …) replaces the flyer's old rows. The site shows an imported flyer only while its row
+// sobriety / password / full name | error: …) replaces the flyer's old rows. The site shows an imported flyer only while its row
 // says clean or cleared and its sha256 still matches the mirror.
 // An office can replace a picture at the same address, so clean and cleared flyers are downloaded again once their
 // check is 14 days old (after the new ones, a few a day: twice the steady pace, at least 3). A clean one is read
@@ -106,6 +107,7 @@ import {
 } from "./lib/media-read.mjs";
 import { fetchRobots, robotsAllows } from "./lib/robots.mjs";
 import { hashKey } from "../src/_lib/office-import.js";
+import { nameHits } from "../src/_lib/names.js";
 
 const ROOT = process.cwd();
 const args = process.argv.slice(2);
@@ -418,9 +420,11 @@ async function officeFlyers() {
       if (!hasWords(pdf.text)) return { result: "error: no words could be read in the PDF original", how: `${main.how} + PDF original (${pdf.how})`, print };
       parts.push({ text: pdf.text, how: `PDF original (${pdf.how})` });
     }
-    // flyers: e-mail addresses, sobriety dates and old page passwords — never phone numbers (owner's rule 2026-10-22)
-    const found = analyse(parts.map((p) => p.text).join("\n"), { phones: false, domains: domainsOf(f), passwords: true });
-    const kinds = [found.email && "e-mail", found.sobriety && "sobriety", found.password && "password"].filter(Boolean);
+    // flyers: e-mail addresses, sobriety dates, old page passwords and full names (owner's rule 2026-12-27) — never
+    // phone numbers (owner's rule 2026-10-22). A name is looked for line by line: two columns are not one name.
+    const words = parts.map((p) => p.text).join("\n");
+    const found = { ...analyse(words, { phones: false, domains: domainsOf(f), passwords: true }), name: nameHits(words).length };
+    const kinds = [found.email && "e-mail", found.sobriety && "sobriety", found.password && "password", found.name && "full name"].filter(Boolean);
     return { result: kinds.length ? `hold: ${kinds.join(", ")}` : "clean", how: parts.map((p) => p.how).join(" + "), found, print };
   }
 

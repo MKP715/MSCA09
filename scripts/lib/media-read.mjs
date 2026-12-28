@@ -244,6 +244,7 @@ export const describe = (f) =>
     f.email && `${f.email === 1 ? "a personal e-mail address" : `${f.email} personal e-mail addresses`}`,
     f.sobriety && "a sobriety date",
     f.password && "an old page password",
+    f.name && (f.name === 1 ? "a full name" : `${f.name} full names`),
   ]
     .filter(Boolean)
     .join(", ");
@@ -258,8 +259,8 @@ export const OFFICE_ACCEPT = "image/*,application/pdf;q=0.9";
 export const OFFICE_MAX_BYTES = 8 * 1024 * 1024;
 export const REVIEW_HEADER = ["url", "sha256", "checked_on", "result", "notes"];
 export const REVIEW_COMMENTS = [
-  "# Central-office flyers: the pictures and PDFs linked from the offices' own websites (data/central-office-events.json). scripts/check-media.mjs --office-flyers reads each one's printed words for personal e-mail addresses, sobriety dates and old page passwords — not phone numbers (owner's rule, 2026-10-22). Role mailboxes in data/contact-allowlist.csv and addresses on the office's own domain are fine. Written automatically: one row per flyer address (url) and file fingerprint (sha256).",
-  "# The site shows an imported flyer only when result is clean or cleared AND sha256 equals the one in data/central-office-events.json. result = clean | hold: e-mail | hold: sobriety | hold: password (the flyer stays hidden) | cleared (an editor opened the flyer and found it fine — type it by hand, keep sha256 as it is) | pending (waiting to be read) | error: … (read again after 7 days; error: robots = the site's robots.txt does not allow it or could not be read). Clean and cleared flyers are downloaded again every 14 days: when the office replaced the file at the same address, the row becomes error: changed (hidden until the importer fingerprints the new file and that file is checked). A cleared flyer stays cleared while it is the same file — keep its notes as they are (a PDF original fingerprint there is compared too). Never write the personal details themselves. Delete a row to have that flyer read again.",
+  "# Central-office flyers: the pictures and PDFs linked from the offices' own websites (data/central-office-events.json). scripts/check-media.mjs --office-flyers reads each one's printed words for personal e-mail addresses, sobriety dates, old page passwords and full names (owner's rule, 2026-12-27) — not phone numbers (owner's rule, 2026-10-22). Role mailboxes in data/contact-allowlist.csv and addresses on the office's own domain are fine. Written automatically: one row per flyer address (url) and file fingerprint (sha256).",
+  "# The site shows an imported flyer only when result is clean or cleared AND sha256 equals the one in data/central-office-events.json. result = clean | hold: e-mail | hold: sobriety | hold: password | hold: full name (the flyer stays hidden) | cleared (an editor opened the flyer and found it fine — type it by hand, keep sha256 as it is) | pending (waiting to be read) | error: … (read again after 7 days; error: robots = the site's robots.txt does not allow it or could not be read). Clean and cleared flyers are downloaded again every 14 days: when the office replaced the file at the same address, the row becomes error: changed (hidden until the importer fingerprints the new file and that file is checked). A cleared flyer stays cleared while it is the same file — keep its notes as they are (a PDF original fingerprint there is compared too). Never write the personal details themselves. Delete a row to have that flyer read again.",
 ];
 
 export const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");

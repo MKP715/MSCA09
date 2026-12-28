@@ -96,14 +96,15 @@ export function importerSandbox(offices) {
   };
 }
 
-/** The feed address the importer asks for (an Events Calendar feed gets per_page, start_date and end_date). */
+/** The feed address the importer asks for (an Events Calendar feed gets per_page, ends_after — yesterday,
+ *  or 8 days back for an office whose events come as one entry per day — and starts_before). */
 export function feedUrl(office, now = NOW) {
   const row = sourceRow(office);
   if (row.adapter !== "tribe") return row.feed;
   const u = new URL(row.feed);
   u.searchParams.set("per_page", "50");
-  u.searchParams.set("start_date", toPT(now).toISODate());
-  u.searchParams.set("end_date", toPT(now).plus({ days: 550 }).toISODate());
+  u.searchParams.set("ends_after", toPT(now).minus({ days: parseOptions(row.options).merge_days ? 8 : 1 }).toISODate());
+  u.searchParams.set("starts_before", toPT(now).plus({ days: 550 }).toISODate());
   return u.toString();
 }
 /** The detail page address of each NOCCO card and its fixture file name (as --save-fixtures names it). */

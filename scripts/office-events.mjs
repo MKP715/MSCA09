@@ -52,7 +52,7 @@ import { loadAllow, contactHits, titleRisk, slugRisk, summaryRisk, maskText } fr
 import {
   adapters, watchStamp, filterRecords, mapType, cleanRecord, settleOffice, buildMirror, stableStringify, parseOptions,
   toPT, isPast, hostOf, aanocCards, aanocDetail, byStart, foldedDetails, flyerFromState, pageRisk, flyerRisk, hashKey, TYPES, RECORD_DROPPED,
-  manualRecord, isManual, manualHash, idNameRisk, MANUAL_FILE, MANUAL_COLUMNS,
+  manualRecord, isManual, manualHash, idNameRisk, MANUAL_FILE, MANUAL_COLUMNS, optYes,
 } from "../src/_lib/office-import.js";
 import { dedupeOffices, matchArea, areaItemsFromCalendar } from "../src/_lib/office-match.js";
 import { OFFICE_UA, OFFICE_ACCEPT } from "./lib/media-read.mjs";
@@ -410,8 +410,14 @@ const fixtureName = (url) => (new URL(url).pathname.replace(/\/+$/, "").split("/
 async function runTribe(row, opts) {
   const feed = new URL(row.feed);
   if (!feed.searchParams.has("per_page")) feed.searchParams.set("per_page", "50");
-  if (!feed.searchParams.has("start_date")) feed.searchParams.set("start_date", TODAY);
-  if (!feed.searchParams.has("end_date")) feed.searchParams.set("end_date", NOW.plus({ days: 550 }).toISODate());
+  // Everything that ends after yesterday and starts within 550 days. Asked by start_date, a feed leaves an event of
+  // several days out from its second day on, while it is still going. The Events Calendar reads a bare date here as the
+  // END of that day, so today's date would leave out whatever ends today. An office that posts a convention as one entry
+  // per day (merge_days) is asked for the last week too: the merged event keeps its first day and its id until it is
+  // over (filterRecords drops what has ended).
+  const back = optYes((opts.options || {}).merge_days) ? 8 : 1;
+  if (!feed.searchParams.has("ends_after")) feed.searchParams.set("ends_after", NOW.minus({ days: back }).toISODate());
+  if (!feed.searchParams.has("starts_before")) feed.searchParams.set("starts_before", NOW.plus({ days: 550 }).toISODate());
   const pages = [];
   let next = feed.toString();
   for (let i = 0; next && i < MAX_PAGES; i++) {

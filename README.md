@@ -394,7 +394,8 @@ calendar`).
 summary says when that page changed), `shared` (South OC: OC Intergroup's site) or `none`. `import` = `no` stops
 reading an office's events (for example if it asks us to); to stop every request to its website, also for a `watch`
 row, set `adapter` = `none` (then the flyers of its rows in the hand-added table below are not downloaded or shown
-either). Robots rules and crawl delays are honoured, with one read a day.
+either). Robots rules and crawl delays are honoured, with one read a day. An event of several days stays listed until its
+last day (the calendars are asked for what *ends* after yesterday, not for what starts from today).
 
 **Events the import cannot read: add them by hand** — `data/central-office-manual-events.csv`. Some offices post
 their events as pictures (Inland Empire, Coachella Hispana, Victor Valley), as a hand-typed list (the Desert), or with
@@ -415,7 +416,7 @@ is named in the summary by its line number.
 of the offices' text before anything is saved, and the copy is committed only when `node scripts/office-events.mjs
 --check` finds none left (the build still uses the day's copy; any event that would trip the site check is dropped).
 Flyers stay on the office's website: a flyer is shown only after the same check as the Area's flyers (e-mail addresses
-and sobriety dates; not phone numbers) passed for that very file — `data/office-flyer-review.csv`, written by
+and sobriety dates; not phone numbers), plus one for full names (first name + surname), passed for that very file — `data/office-flyer-review.csv`, written by
 `node scripts/check-media.mjs --office-flyers` in the same run. Until then the card shows the type's poster. A checked
 flyer is read again every 14 days, so a picture the office replaces at the same address is checked before it is shown
 (`error: changed` until then). An event whose title itself carries a personal detail is left out altogether (the daily
@@ -438,8 +439,11 @@ address `/calendar/central-offices/#co-…`):
 | `type` | a key of `event-types.csv` | gives it another type |
 | `title` | the corrected title | renames it |
 
+For example, two members' own sobriety birthdays were hidden this way (a group's anniversary is an event and stays).
 `until` (YYYY-MM-DD, optional) ends the row after that day. A flyer the check held (`hold: …`) that is really fine:
-set its `result` to `cleared` in `data/office-flyer-review.csv`.
+set its `result` to `cleared` in `data/office-flyer-review.csv`. The other way round, a flyer you find with a full name
+or a personal e-mail address on it: set its `result` to `hold: full name` or `hold: e-mail` (the check knows the common
+first names only, and can miss small print).
 
 **When something looks wrong.** Each run's summary (Actions → the run → *Summary*) has one line per office: read,
 kept, left out (meetings, past, already on the Area calendar), flyers waiting, and a note when an office could not be

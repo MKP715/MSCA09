@@ -496,6 +496,25 @@ describe("check-media.mjs --office-flyers", () => {
     assert.equal(r.output, "");
   });
 
+  test("a flyer with a full name is held and the name is written nowhere; first names, initials and groups are fine", () => {
+    const dir = path.join(TMP, "names");
+    fs.mkdirSync(dir, { recursive: true });
+    const full = serve("full.png", png("Banquet\nInformes: Maria Gonzalez, coordinadora\n555-0142"));
+    const fine = serve("fine.png", png("Chair: Austin F. 555-0143\nSpeaker: Maria G., Long Beach, CA\nGrupo Bill y Bob\nVolver a Vivir\nSt. Philip Neri Church\nWagon Master: Jesse\nReservations: 555-0144"));
+    const mirror = path.join(dir, "events.json");
+    writeMirror(mirror, [event("co-haco-full", "haco", [flyer(U("full.png"), full.sha)]), event("co-haco-fine", "haco", [flyer(U("fine.png"), fine.sha)])]);
+    const review = path.join(dir, "review.csv");
+    const routes = { [robotsUrl("flyers.example.org")]: ROBOTS_OK, [U("full.png")]: { file: full.file, type: "image/png" }, [U("fine.png")]: { file: fine.file, type: "image/png" } };
+    const r = runCheck(["--office-flyers", "--mirror", mirror, "--review", review, "--now", NOW], { routes, name: "names" });
+    assert.equal(r.status, 0, r.stderr);
+    const rows = new Map(readReview(review).rows.map((row) => [row.url, row]));
+    assert.equal(rows.get(U("full.png")).result, "hold: full name");
+    assert.match(rows.get(U("full.png")).notes, /^found a full name · /);
+    assert.equal(rows.get(U("fine.png")).result, "clean");
+    assert.match(r.stdout, /::warning::A central-office flyer is held \(full name\)/);
+    assert.doesNotMatch(fs.readFileSync(review, "utf8") + r.stdout + r.output, /Gonzalez/);
+  });
+
   test("a missing review file is created with its header and comment rows; --limit is honoured", () => {
     const dir = path.join(TMP, "new");
     fs.mkdirSync(dir, { recursive: true });

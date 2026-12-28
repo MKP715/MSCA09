@@ -1452,6 +1452,19 @@ From the host committee's list of changes:
 - [ ] **Webmaster, in January:** look again at the Desert's 2027 list and the new newsletters of the Inland Empire and
   Victor Valley.
 
+## 40. Done on December 27, 2026 — events of several days, flyers with full names, sobriety birthdays
+
+- **Events of several days stay until their last day.** The daily read of the central offices' calendars asked only for
+  what *starts* today or later, so an office's weekend or marathon left the site on its second day. It now asks for what
+  *ends* today or later.
+- **Flyers that show a full name are not linked** (Webmaster's rule). The daily check of the offices' flyers now looks for
+  full names too. All the offices' flyers on the site were read by eye: only the **Sacramento Spring Fling** flyer showed one
+  (a performer's), so its picture is hidden; the event stays. The **La Viña anniversary** stays listed without its flyer.
+- **Two members' sobriety birthdays** (January 17 and 31) were taken off the Central office events page. Anniversaries of
+  groups stay.
+- **Orange County's copy of the Easy Does It Weekend flyer** is hidden like the first one: it prints the same two personal
+  e-mail addresses.
+
 ## How to send information to the webmaster
 
 - E-mail **webmaster@msca09aa.org** with the file attached. One topic per e-mail.

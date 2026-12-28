@@ -58,7 +58,7 @@ export function parseOptions(cell) {
   return out;
 }
 const optList = (v) => String(v || "").split(/\s*,\s*/).map((s) => s.trim().toLowerCase()).filter(Boolean);
-const optYes = (v) => /^(y|yes|true|1|on)$/i.test(String(v || "").trim());
+export const optYes = (v) => /^(y|yes|true|1|on)$/i.test(String(v || "").trim());
 
 /** A moment (ISO text, Date, Luxon DateTime or nothing = now) in Pacific time. */
 export function toPT(now) {
