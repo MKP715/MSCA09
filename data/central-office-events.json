@@ -1,6 +1,45 @@
 {
  "events": [
   {
+   "address": "23401 El Toro Rd, Stes 101, 200, 202",
+   "allDay": false,
+   "also": [
+    "south-oc"
+   ],
+   "cats": [],
+   "city": "Lake Forest",
+   "cost": "",
+   "end": "2027-01-01T23:00:00-08:00",
+   "endDate": "2027-01-01",
+   "flags": [
+    "manual"
+   ],
+   "flyers": [
+    {
+     "h": 1024,
+     "mime": "image/png",
+     "pdf": "",
+     "sha256": "24e3766f88d979b80158e9ec5f2f04c76d53b871f69352594d4d4690e1e31c44",
+     "sizes": [],
+     "url": "https://www.oc-aa.org/wp-content/uploads/2026/12/Saddleback-Marathon-Meeting-Schedule-2026.png",
+     "w": 791
+    }
+   ],
+   "format": "In person",
+   "id": "co-oc-central-manual-saddleback-new-year-marathon-2026",
+   "lang": "English",
+   "office": "oc-central",
+   "src": "https://www.oc-aa.org/event/holiday-meeting-schedule-12-24-12-25-12-31-1-1/",
+   "srcHash": "972f5b455c06ab04d4faf649f504ad03b9facc4b",
+   "start": "2026-12-31T16:00:00-08:00",
+   "summary": "Marathon meetings (open discussion, 50 minutes each): New Year's Eve from 4 to 11 PM and New Year's Day from 6 AM to 11 PM, each ending with a candlelight meeting. \"Ring in the New Year\" is on New Year's Eve from 11 PM to 12:30 AM.",
+   "title": "New Year's Eve & New Year's Day Marathon Meetings",
+   "title_es": "",
+   "type": "Social",
+   "venue": "Saddleback Valley Fellowship Center",
+   "zip": "92630"
+  },
+  {
    "address": "",
    "allDay": false,
    "also": [],
@@ -57,6 +96,90 @@
    "type": "Event",
    "venue": "",
    "zip": ""
+  },
+  {
+   "address": "301 Avenue D",
+   "allDay": false,
+   "also": [],
+   "cats": [],
+   "city": "Redondo Beach",
+   "cost": "Donation $25 (25 and younger), $40 (26 and up)",
+   "end": "2026-12-31T22:00:00-08:00",
+   "endDate": "",
+   "flags": [
+    "manual"
+   ],
+   "flyers": [
+    {
+     "h": 725,
+     "mime": "image/jpeg",
+     "pdf": "",
+     "sha256": "b7874cd6e4077183766271a97859feb0d3f999be8a1339c6a0eec318d2908a4f",
+     "sizes": [],
+     "url": "https://asbco.org/wp-content/uploads/2026/11/New-Years-Eve-2026.jpg",
+     "w": 574
+    },
+    {
+     "h": 0,
+     "mime": "application/pdf",
+     "pdf": "",
+     "sha256": "56ede9c2a0f312f1049a729d7f8fcafd7aaebc6171749a9a7727ce19ec5f8c52",
+     "sizes": [],
+     "url": "https://asbco.org/wp-content/uploads/2026/11/2026-New-Years-Eve-Flyer.pdf",
+     "w": 0
+    }
+   ],
+   "format": "In person",
+   "id": "co-asbco-manual-new-years-eve-party-2026",
+   "lang": "English",
+   "office": "asbco",
+   "src": "https://asbco.org/",
+   "srcHash": "2e90512019cd2384f1413969f42b4cd515507453",
+   "start": "2026-12-31T18:00:00-08:00",
+   "summary": "The central office's New Year's Eve party: dinner and dessert, DJ, karaoke, photo booth, raffle and a 9 PM balloon drop. Tickets at the door, at the central office in Torrance and at the South Bay Alano Club (cash only there); proceeds support the central office.",
+   "title": "All South Bay Central Office New Year's Eve Party",
+   "title_es": "",
+   "type": "Social",
+   "venue": "St. Andrew's Presbyterian Church",
+   "zip": "90277"
+  },
+  {
+   "address": "82375 Market St, Suite 12",
+   "allDay": false,
+   "also": [],
+   "cats": [],
+   "city": "Indio",
+   "cost": "",
+   "end": "",
+   "endDate": "",
+   "flags": [
+    "manual",
+    "no-end-time"
+   ],
+   "flyers": [
+    {
+     "h": 2071,
+     "mime": "image/png",
+     "pdf": "",
+     "sha256": "6fe94db9a03d2d4177d322fe3d53d8bb501cffd70ef83d92decbff1861641626",
+     "sizes": [],
+     "url": "https://aaintcoachella.net/wp-content/uploads/2026/12/1000056421-scaled-1.png",
+     "w": 1600
+    }
+   ],
+   "format": "In person",
+   "id": "co-coachella-hispana-manual-los-rebeldes-junta-maratonica-2026",
+   "lang": "Spanish",
+   "office": "coachella-hispana",
+   "src": "https://aaintcoachella.net/eventos-de-aa/",
+   "srcHash": "4174f47b64a5fc6b6e581763ecadb25ca952ae1a",
+   "start": "2026-12-31T20:00:00-08:00",
+   "summary": "A New Year's Eve marathon meeting of the Los Rebeldes group: a night of sharing, fellowship and food, from 8 PM for as long as people can last.",
+   "title": "Los Rebeldes Group New Year's Eve Marathon Meeting",
+   "title_es": "Junta Maratónica del Grupo Los Rebeldes",
+   "type": "Event",
+   "venue": "Grupo Los Rebeldes",
+   "zip": "92201"
   },
   {
    "address": "14911 Crenshaw Blvd",
@@ -632,6 +755,44 @@
    "zip": ""
   },
   {
+   "address": "66475 3rd St",
+   "allDay": false,
+   "also": [],
+   "cats": [],
+   "city": "Desert Hot Springs",
+   "cost": "",
+   "end": "",
+   "endDate": "",
+   "flags": [
+    "manual",
+    "no-end-time"
+   ],
+   "flyers": [
+    {
+     "h": 2239,
+     "mime": "image/jpeg",
+     "pdf": "",
+     "sha256": "c5634ca21bc0ea8eb2f4fd25e48ee01694155e994e0d0b18d97cec6af542522d",
+     "sizes": [],
+     "url": "https://aaintcoachella.net/wp-content/uploads/2026/12/IMG_20261221_1405081-1-scaled.jpg",
+     "w": 1600
+    }
+   ],
+   "format": "In person",
+   "id": "co-coachella-hispana-manual-nueva-conciencia-34-aniversario",
+   "lang": "Spanish",
+   "office": "coachella-hispana",
+   "src": "https://aaintcoachella.net/aniversario-de-grupos/",
+   "srcHash": "bfe7d44942ddf4dcd58120039432d7dcd5a930fc",
+   "start": "2027-02-13T14:00:00-08:00",
+   "summary": "The Nueva Conciencia group invites everyone to its 34th anniversary celebration, starting at 2 PM. Two weeks of evening unity meetings lead up to it, from January 31.",
+   "title": "Nueva Conciencia Group 34th Anniversary",
+   "title_es": "34 Aniversario del Grupo Nueva Conciencia",
+   "type": "Event",
+   "venue": "Grupo Nueva Conciencia",
+   "zip": "92240"
+  },
+  {
    "address": "2001 Point West Way",
    "allDay": false,
    "also": [],
@@ -852,6 +1013,43 @@
    "zip": "98101"
   },
   {
+   "address": "",
+   "allDay": true,
+   "also": [],
+   "cats": [],
+   "city": "Chino",
+   "cost": "$124",
+   "end": "",
+   "endDate": "2027-03-14",
+   "flags": [
+    "manual"
+   ],
+   "flyers": [
+    {
+     "h": 887,
+     "mime": "image/png",
+     "pdf": "",
+     "sha256": "07723327d5a6a91d5b29aca130bfece6bf388362795f244ca5c3991850cc194f",
+     "sizes": [],
+     "url": "https://aainlandempire.org/wp-content/uploads/2026/12/Vintage-Spring-Camping-Newsletter.png",
+     "w": 1774
+    }
+   ],
+   "format": "In person",
+   "id": "co-inland-empire-manual-vagabond-group-campout-2027-03",
+   "lang": "English",
+   "office": "inland-empire",
+   "src": "https://aainlandempire.org/special-events",
+   "srcHash": "1fff87cf82a09c02f7edc6c17cc6451b0a0049f6",
+   "start": "2027-03-12",
+   "summary": "A weekend campout of the Vagabond Group at Prado Regional Park. Reservations are required and are made with the group ahead of time.",
+   "title": "Vagabond Group Campout: Spring into Fellowship",
+   "title_es": "",
+   "type": "Event",
+   "venue": "Prado Regional Park",
+   "zip": ""
+  },
+  {
    "address": "8888 Los Coyotes Dr",
    "allDay": false,
    "also": [],
@@ -887,6 +1085,33 @@
    "type": "Social",
    "venue": "Los Coyotes Country Club",
    "zip": ""
+  },
+  {
+   "address": "44-400 Indian Wells Ln",
+   "allDay": false,
+   "also": [],
+   "cats": [],
+   "city": "Indian Wells",
+   "cost": "$75 per person",
+   "end": "2027-03-14T20:00:00-07:00",
+   "endDate": "",
+   "flags": [
+    "manual"
+   ],
+   "flyers": [],
+   "format": "In person",
+   "id": "co-desert-manual-desert-womens-banquet-2027",
+   "lang": "English",
+   "office": "desert",
+   "src": "https://aainthedesert.org/events/",
+   "srcHash": "e7ee338c1b99243ec24bfa161205322c33e1c6d9",
+   "start": "2027-03-14T16:00:00-07:00",
+   "summary": "The desert's yearly A.A. women's banquet, with the theme \"A Life Beyond Our Wildest Dreams\": reception, three-course dinner, speaker and raffle. Online registration only, until March 5, 2027, through the banquet's link on the office's events page; no tickets at the door.",
+   "title": "41st Annual Desert Women's Banquet",
+   "title_es": "",
+   "type": "Social",
+   "venue": "Renaissance Esmeralda Resort and Spa, Esmeralda Ballroom",
+   "zip": "92210"
   },
   {
    "address": "500 Hotel Circle North",
@@ -962,6 +1187,43 @@
    "zip": "92626"
   },
   {
+   "address": "3740 Park Sierra Dr.",
+   "allDay": false,
+   "also": [],
+   "cats": [],
+   "city": "Riverside",
+   "cost": "Tickets $35 (buy by March 10)",
+   "end": "2027-04-10T14:00:00-07:00",
+   "endDate": "",
+   "flags": [
+    "manual"
+   ],
+   "flyers": [
+    {
+     "h": 1195,
+     "mime": "image/png",
+     "pdf": "",
+     "sha256": "2e8295a5b472250c965915a1828b47913ecd4d872255834d96c2b007ffeebe43",
+     "sizes": [],
+     "url": "https://aainlandempire.org/wp-content/uploads/2026/12/IESPRINGFLING2027.png",
+     "w": 1024
+    }
+   ],
+   "format": "In person",
+   "id": "co-inland-empire-manual-womens-spring-fling-2027",
+   "lang": "English",
+   "office": "inland-empire",
+   "src": "https://aainlandempire.org/special-events",
+   "srcHash": "77fade853b6e2f867f84201729f726992d62be40",
+   "start": "2027-04-10T10:00:00-07:00",
+   "summary": "A women's luncheon with the theme \"Be Transformed\": speaker, lunch, 50/50 drawing and gift tree raffles.",
+   "title": "9th Annual Inland Empire AA Women's Spring Fling",
+   "title_es": "",
+   "type": "Social",
+   "venue": "R Banquet",
+   "zip": "92505"
+  },
+  {
    "address": "2200 East Holt Boulevard",
    "allDay": true,
    "also": [
@@ -1019,6 +1281,33 @@
    "zip": ""
   },
   {
+   "address": "12603 Mariposa Road",
+   "allDay": false,
+   "also": [],
+   "cats": [],
+   "city": "Victorville",
+   "cost": "",
+   "end": "2027-04-17T15:00:00-07:00",
+   "endDate": "",
+   "flags": [
+    "manual"
+   ],
+   "flyers": [],
+   "format": "In person",
+   "id": "co-victor-valley-manual-womens-banquet-2027",
+   "lang": "English",
+   "office": "victor-valley",
+   "src": "https://victorvalleyaa.org/newsletter/",
+   "srcHash": "f5bd4884baef895a3de930b7926921bd65022b6f",
+   "start": "2027-04-17T11:00:00-07:00",
+   "summary": "Save the date for the 2027 women's banquet in Victorville, with the theme \"Together in Unity, Grace & Recovery\".",
+   "title": "2027 Victor Valley Women's Banquet",
+   "title_es": "",
+   "type": "Social",
+   "venue": "Hilton Garden Inn",
+   "zip": ""
+  },
+  {
    "address": "250 N Highway 138",
    "allDay": true,
    "also": [
@@ -1069,13 +1358,13 @@
    ],
    "flyers": [
     {
-     "h": 1406,
+     "h": 1381,
      "mime": "image/jpeg",
      "pdf": "",
-     "sha256": "6cffcf4d9d49f5ee3cf3942c51767360ebcb3245a29cbd3c817fa3c6883486a4",
+     "sha256": "34932924a0909c37080fcef29542727b80ad3df5d5786681ab9f86a2024d675c",
      "sizes": [],
-     "url": "https://aaintcoachella.net/wp-content/uploads/2026/10/Screenshot_20261029_195827_My-Files.jpg",
-     "w": 1054
+     "url": "https://aaintcoachella.net/wp-content/uploads/2026/11/1000056093.jpg",
+     "w": 1080
     }
    ],
    "format": "In person",
@@ -1083,7 +1372,7 @@
    "lang": "Spanish",
    "office": "coachella-hispana",
    "src": "https://aaintcoachella.net/boletin-de-convencion-estatal-50/",
-   "srcHash": "e00c604909072ad992427260954576273099965b",
+   "srcHash": "189afce5b63f4ffb48244325b3f170ff596a08f7",
    "start": "2027-05-28",
    "summary": "Statewide Hispanic A.A. convention, theme \"Juntos llegando a la era dorada\", hosted by the North Bay Hispanic area.",
    "title": "50th California State Hispanic Convention of A.A.",
@@ -1091,6 +1380,33 @@
    "type": "Convention",
    "venue": "Embassy Suites by Hilton",
    "zip": "94903"
+  },
+  {
+   "address": "2050 Gateway Pl",
+   "allDay": true,
+   "also": [],
+   "cats": [],
+   "city": "San Jose",
+   "cost": "",
+   "end": "",
+   "endDate": "2027-08-01",
+   "flags": [
+    "manual"
+   ],
+   "flyers": [],
+   "format": "In person",
+   "id": "co-coachella-hispana-manual-la-vina-31-aniversario-2027",
+   "lang": "Spanish",
+   "office": "coachella-hispana",
+   "src": "https://aaintcoachella.net/eventos-de-aa/",
+   "srcHash": "da93648e63bf24eb403c0985b3fa49bb3cc914e6",
+   "start": "2027-07-30",
+   "summary": "Three-day celebration of the 31st anniversary of La Viña, A.A.'s Spanish-language magazine, hosted by California Northern Coastal Area 06.",
+   "title": "31st Anniversary of La Viña",
+   "title_es": "31.º Aniversario de La Viña",
+   "type": "Convention",
+   "venue": "DoubleTree by Hilton San José",
+   "zip": "95110"
   },
   {
    "address": "4700 Emperor Blvd",
@@ -1202,11 +1518,11 @@
    "zip": "92408"
   }
  ],
- "manual": "54d3b822f5112c36c592ad39b139b7a5595bc35b",
+ "manual": "2348aeea5549c6dcb370b187b4dc2a9005820678",
  "offices": {
   "asbco": {
    "adapter": "tribe",
-   "count": 0,
+   "count": 1,
    "errorKind": "",
    "failingSince": "",
    "flyers": {},
@@ -1219,7 +1535,7 @@
   },
   "coachella-hispana": {
    "adapter": "watch",
-   "count": 1,
+   "count": 4,
    "errorKind": "",
    "failingSince": "",
    "flyers": {},
@@ -1232,7 +1548,7 @@
   },
   "desert": {
    "adapter": "watch",
-   "count": 0,
+   "count": 1,
    "errorKind": "",
    "failingSince": "",
    "flyers": {},
@@ -1294,7 +1610,7 @@
   },
   "inland-empire": {
    "adapter": "tribe",
-   "count": 2,
+   "count": 4,
    "errorKind": "",
    "failingSince": "",
    "flyers": {},
@@ -1349,7 +1665,7 @@
   },
   "oc-central": {
    "adapter": "tribe",
-   "count": 7,
+   "count": 8,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
@@ -1417,7 +1733,7 @@
   },
   "south-oc": {
    "adapter": "shared",
-   "count": 2,
+   "count": 3,
    "errorKind": "",
    "failingSince": "",
    "flyers": {},
@@ -1495,7 +1811,7 @@
   },
   "victor-valley": {
    "adapter": "watch",
-   "count": 0,
+   "count": 1,
    "errorKind": "",
    "failingSince": "",
    "flyers": {},
