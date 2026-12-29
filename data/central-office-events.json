@@ -144,6 +144,46 @@
    "zip": "90277"
   },
   {
+   "address": "19092 Beach Blvd. Unit G",
+   "allDay": false,
+   "also": [],
+   "cats": [],
+   "city": "Huntington Beach",
+   "cost": "",
+   "end": "2026-12-31T23:30:00-08:00",
+   "endDate": "",
+   "flags": [],
+   "flyers": [
+    {
+     "h": 678,
+     "mime": "image/jpeg",
+     "pdf": "",
+     "sha256": "950177ee02289de18c26cdc2fc4ca0c6a418f8d3dc57512c9c8225988c2838ac",
+     "sizes": [
+      [
+       247,
+       "https://www.oc-aa.org/wp-content/uploads/2026/12/HOW-Hall-New-Years-2027-247x300.jpg"
+      ]
+     ],
+     "url": "https://www.oc-aa.org/wp-content/uploads/2026/12/HOW-Hall-New-Years-2027.jpg",
+     "w": 559
+    }
+   ],
+   "format": "In person",
+   "id": "co-oc-central-70552",
+   "lang": "English",
+   "office": "oc-central",
+   "src": "https://www.oc-aa.org/event/how-hall-ring-in-the-new-year/",
+   "srcHash": "a0111af923396e8154cc55ecf9298609e6fceaac",
+   "start": "2026-12-31T18:00:00-08:00",
+   "summary": "Join the Creative Sharing Meeting (AKA The Music Meeting) for live music, open mic, and potluck starting at 6 pm.",
+   "title": "HOW Hall Ring in the New Year",
+   "title_es": "",
+   "type": "Event",
+   "venue": "HOW Hall",
+   "zip": "92648"
+  },
+  {
    "address": "82375 Market St, Suite 12",
    "allDay": false,
    "also": [],
@@ -1539,12 +1579,12 @@
    "errorKind": "",
    "failingSince": "",
    "flyers": {},
-   "lastChange": "2026-12-21",
+   "lastChange": "2026-12-29",
    "pageModified": "",
    "sources": {},
    "status": "watch",
    "unparsed": 0,
-   "watchModified": "2026-12-19T22:52:21"
+   "watchModified": "2026-12-29T01:11:04"
   },
   "desert": {
    "adapter": "watch",
@@ -1619,7 +1659,7 @@
    "sources": {},
    "status": "empty",
    "unparsed": 0,
-   "watchModified": "2026-12-23T12:30:14"
+   "watchModified": "2026-12-28T15:51:30"
   },
   "nocco": {
    "adapter": "aanoc",
@@ -1668,7 +1708,7 @@
   },
   "oc-central": {
    "adapter": "tribe",
-   "count": 8,
+   "count": 9,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
@@ -1676,11 +1716,12 @@
     "https://www.oc-aa.org/wp-content/uploads/2026/11/OCAA-Convention-2027.jpg": "bfbd0aefef481195f6b20869ea1aa81b3ad74418a2b42b5b93b71a14d0568121 1600 2067 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/2027-IWC.jpg": "0593a6d482bb5748477812ace44c2923efad540dcc05c4a516faf1b0eac1af1e 400 517 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/Fourth-Step-Workshop-Flyer-pdf.jpg": "8341da8961e9515e29a307af64895315832d990b38aca4918dfeddac98a80f2f 1088 1408 image/jpeg",
+    "https://www.oc-aa.org/wp-content/uploads/2026/12/HOW-Hall-New-Years-2027.jpg": "950177ee02289de18c26cdc2fc4ca0c6a418f8d3dc57512c9c8225988c2838ac 559 678 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/San-Clemente-Friendship-Center-NYE-2026.jpg": "2c0235a1121225435eafe023c02cac60e5d784d5131228b6b913b2bb20d347c0 1080 1398 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/doc01232920261218150404-pdf.jpg": "225409cdc0ad905b00e01f472e1a0cf3acac3dc3c41a231fd8e730459453a933 1088 1408 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/image0-1.jpeg": "5a98af5740636c559d2bfe83db7a2cd40f9c87a2c392717c4ea3fcd169d5b818 496 640 image/jpeg"
    },
-   "lastChange": "2026-12-25",
+   "lastChange": "2026-12-29",
    "pageModified": "",
    "sources": {
     "co-oc-central-70285": "2027-04-18 0aaacb4561f5e25961b2babc2708b6ab2d07fa47",
@@ -1689,7 +1730,8 @@
     "co-oc-central-70468": "2027-02-28 3085d49f8d28439e27535b471d73db85b8c4aa93",
     "co-oc-central-70472": "2026-12-31 fd849eacae101cfa64f33a8eb32db3324443e4a2",
     "co-oc-central-70476": "2027-02-14 39a652bc44b7e25927536863899599f0fdca41ef",
-    "co-oc-central-70518": "2027-04-25 b544522b6e98b0a67511f7e60c0746cc74edd6e3"
+    "co-oc-central-70518": "2027-04-25 b544522b6e98b0a67511f7e60c0746cc74edd6e3",
+    "co-oc-central-70552": "2026-12-31 a0111af923396e8154cc55ecf9298609e6fceaac"
    },
    "status": "ok",
    "unparsed": 0,
