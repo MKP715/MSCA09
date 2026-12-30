@@ -49,7 +49,7 @@
 {%- set info = kind | svcKindInfo -%}
 {%- set hosts = occ | svcHosts(s) -%}
 {%- set agenda = s | svcLinks("agenda|orden del d") -%}
-{%- set flyers = (s.flyers if s else []) or [] -%}
+{%- set flyers = ((s | calLoc("flyers", L)) or s.flyers if s else []) or [] -%}
 <article class="svc-next relative isolate overflow-hidden rounded-[2rem] text-white shadow-lift" style="{{ info.color | accent }}"
          data-hide-after="{{ occ.end }}" data-when="{{ occ.start }}" data-until="{{ occ.end }}" data-lastmod-skip>
   <div class="svc-next__bg absolute inset-0 -z-10" aria-hidden="true"></div>

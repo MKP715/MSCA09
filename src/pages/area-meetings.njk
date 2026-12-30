@@ -130,7 +130,7 @@ scripts: ["/assets/js/service.js"]
           {%- set mins = documents | svcMinutesFor(occ.date, kind) -%}
           {%- set agenda = s | svcLinks("agenda|orden") -%}
           {%- set agendaDocs = documents | svcAgendaFor(occ.date, kind) -%}
-          {%- set fl = (s.flyers if s else []) or [] -%}
+          {%- set fl = ((s | calLoc("flyers", L)) or s.flyers if s else []) or [] -%}
           {%- set hasMinutes = kind in ["asa", "election", "shareback", "asc", "budget", "preconf"] -%}
           {%- set late = hasMinutes and past and ((occ.end | svcDaysFrom) < (0 - minutesLateDays)) -%}
           {%- set grp = "asa" if kind in ["asa", "election", "shareback"] else ("asc" if kind in ["asc", "budget"] else ("special" if kind in ["preconf", "foro", "servathon", "orientation"] else "other")) -%}
@@ -221,7 +221,7 @@ scripts: ["/assets/js/service.js"]
           <div class="flex gap-2"><dt>{% icon "map-pin", "size-4 text-ink-400" %}<span class="sr-only">{{ "service.next.where" | t(L) }}</span></dt><dd class="text-ink-700">{% if s and s.location and not s.location.tba %}{% if s.location.name %}{{ s.location.name }}{% if s.location.city %}, {{ s.location.city }}{% endif %}{% else %}{{ s.location.raw }}{% endif %}{% elif occ.venue or occ.city %}{{ occ.venue or occ.city }}{% elif "virtual" in (occ.format | lower) %}Zoom{% else %}{{ "service.next.place_tba" | t(L) }}{% endif %}</dd></div>
         </dl>
         <div class="flex flex-wrap gap-1.5">
-          {%- for f in (s.flyers if s else []) | limit(1) %}<a href="{{ f.view }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">{% icon "image", "size-3.5" %}{{ "service.next.flyer" | t(L) }}</a>{% endfor %}
+          {%- for f in ((s | calLoc("flyers", L)) or s.flyers if s else []) | limit(1) %}<a href="{{ f.view }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">{% icon "image", "size-3.5" %}{{ "service.next.flyer" | t(L) }}</a>{% endfor %}
           {%- for d in agendaDocs | limit(2) %}<a href="{{ d.url }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">{% icon "list-ordered", "size-3.5" %}{{ "service.next.agenda" | t(L) }} · {{ ("language.spanish" if d.language == "Spanish" else ("language.bilingual" if "ilingual" in d.language else "language.english")) | t(L) }}</a>{% endfor %}
           {%- for d in mins | limit(2) %}<a href="{{ d.url }}" target="_blank" rel="noopener" class="btn btn-sm bg-sage-100 text-sage-800">{% icon "notebook-pen", "size-3.5" %}{{ "service.am.col_minutes" | t(L) }} · {{ ("language.spanish" if d.language == "Spanish" else "language.english") | t(L) }}{% if d | isDraftDoc %} · {{ "service.am.minutes_draft" | t(L) }}{% endif %}</a>{% endfor %}
           {%- if not mins.length and late %}<a href="mailto:{{ secretary }}?subject={{ 'service.am.minutes_ask_subject' | t(L, { date: (occ.start | dt('date', L)) }) | urlencode }}" class="svc-missing">{% icon "mail-question", "size-3.5 shrink-0" %}<span>{{ "service.am.col_minutes" | t(L) }}: {{ "service.am.minutes_missing" | t(L) }}</span></a>
