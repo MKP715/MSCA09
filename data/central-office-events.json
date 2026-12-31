@@ -463,7 +463,7 @@
      "h": 459,
      "mime": "image/jpeg",
      "pdf": "",
-     "sha256": "7a5f0efdcb341684696e67c7254664a3baf2bd343018976fa000e7dcac4d3260",
+     "sha256": "f9e35caefa1ec946a31d88d7ae0e46c1196988a2b59893890b062b62d933a307",
      "sizes": [
       [
        300,
@@ -978,7 +978,7 @@
      "h": 640,
      "mime": "image/jpeg",
      "pdf": "",
-     "sha256": "5a98af5740636c559d2bfe83db7a2cd40f9c87a2c392717c4ea3fcd169d5b818",
+     "sha256": "689cbd943d64dc1b163c1f307a445950f92621287953b37f3b415f2b35b1b16d",
      "sizes": [
       [
        233,
@@ -1759,7 +1759,7 @@
     "https://www.oc-aa.org/wp-content/uploads/2026/12/HOW-Hall-New-Years-2027.jpg": "950177ee02289de18c26cdc2fc4ca0c6a418f8d3dc57512c9c8225988c2838ac 559 678 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/San-Clemente-Friendship-Center-NYE-2026.jpg": "2c0235a1121225435eafe023c02cac60e5d784d5131228b6b913b2bb20d347c0 1080 1398 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/doc01232920261218150404-pdf.jpg": "225409cdc0ad905b00e01f472e1a0cf3acac3dc3c41a231fd8e730459453a933 1088 1408 image/jpeg",
-    "https://www.oc-aa.org/wp-content/uploads/2026/12/image0-1.jpeg": "5a98af5740636c559d2bfe83db7a2cd40f9c87a2c392717c4ea3fcd169d5b818 496 640 image/jpeg"
+    "https://www.oc-aa.org/wp-content/uploads/2026/12/image0-1.jpeg": "689cbd943d64dc1b163c1f307a445950f92621287953b37f3b415f2b35b1b16d 496 640 image/jpeg"
    },
    "lastChange": "2026-12-29",
    "pageModified": "",
@@ -1836,7 +1836,7 @@
    "failingSince": "",
    "flyers": {
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/10-Anos.avif": "183af55575fa228f843b27885277665b2881d31a72b9892098eff36023bb1240 626 626 image/avif",
-    "https://aasurdelabahia.org/wp-content/uploads/2026/12/35th.jpg": "7a5f0efdcb341684696e67c7254664a3baf2bd343018976fa000e7dcac4d3260 612 459 image/jpeg",
+    "https://aasurdelabahia.org/wp-content/uploads/2026/12/35th.jpg": "f9e35caefa1ec946a31d88d7ae0e46c1196988a2b59893890b062b62d933a307 612 459 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/Alfa-1.jpg": "873ce2638ab793255c26dd9f9d4704d89c8c01912bccce678084e0d236461bad 647 1044 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/Alfa-2.jpg": "d20d92cc1116697191d3603024bbdb2dbc79561b4d6b84b079038103d1683186 662 1060 image/jpeg",
     "https://aasurdelabahia.org/wp-content/uploads/2026/12/Alfa-3.jpg": "8f6a2edba98d406663e4dfdb844761ff76fd55edc68fd736bcd1ea656052716f 646 1057 image/jpeg",
