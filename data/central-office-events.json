@@ -40,188 +40,6 @@
    "zip": "92630"
   },
   {
-   "address": "",
-   "allDay": false,
-   "also": [],
-   "cats": [],
-   "city": "",
-   "cost": "",
-   "end": "2026-12-31T18:30:00-08:00",
-   "endDate": "",
-   "flags": [
-    "place-on-flyer"
-   ],
-   "flyers": [
-    {
-     "h": 2560,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "024f435cf60826d152b966ebe80f033f8c61ebac6065263e2bc534d32dea43be",
-     "sizes": [
-      [
-       235,
-       "https://oiaasriverside.org/wp-content/uploads/2026/11/Perfecta-235x300.jpg"
-      ],
-      [
-       768,
-       "https://oiaasriverside.org/wp-content/uploads/2026/11/Perfecta-768x981.jpg"
-      ],
-      [
-       802,
-       "https://oiaasriverside.org/wp-content/uploads/2026/11/Perfecta-802x1024.jpg"
-      ],
-      [
-       1202,
-       "https://oiaasriverside.org/wp-content/uploads/2026/11/Perfecta-1202x1536.jpg"
-      ],
-      [
-       1603,
-       "https://oiaasriverside.org/wp-content/uploads/2026/11/Perfecta-1603x2048.jpg"
-      ]
-     ],
-     "url": "https://oiaasriverside.org/wp-content/uploads/2026/11/Perfecta-scaled.jpg",
-     "w": 2004
-    }
-   ],
-   "format": "In person",
-   "id": "co-sureste-riverside-1369",
-   "lang": "Spanish",
-   "office": "sureste-riverside",
-   "src": "https://oiaasriverside.org/event/new-alateen-meeting-information-09-02-2026/",
-   "srcHash": "c6a9c1adbcfab98b02f0937c71affdea3cc66f19",
-   "start": "2026-12-31T17:30:00-08:00",
-   "summary": "",
-   "title": "New Alateen Meeting information",
-   "title_es": "",
-   "type": "Event",
-   "venue": "",
-   "zip": ""
-  },
-  {
-   "address": "301 Avenue D",
-   "allDay": false,
-   "also": [],
-   "cats": [],
-   "city": "Redondo Beach",
-   "cost": "Donation $25 (25 and younger), $40 (26 and up)",
-   "end": "2026-12-31T22:00:00-08:00",
-   "endDate": "",
-   "flags": [
-    "manual"
-   ],
-   "flyers": [
-    {
-     "h": 725,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "b7874cd6e4077183766271a97859feb0d3f999be8a1339c6a0eec318d2908a4f",
-     "sizes": [],
-     "url": "https://asbco.org/wp-content/uploads/2026/11/New-Years-Eve-2026.jpg",
-     "w": 574
-    },
-    {
-     "h": 0,
-     "mime": "application/pdf",
-     "pdf": "",
-     "sha256": "56ede9c2a0f312f1049a729d7f8fcafd7aaebc6171749a9a7727ce19ec5f8c52",
-     "sizes": [],
-     "url": "https://asbco.org/wp-content/uploads/2026/11/2026-New-Years-Eve-Flyer.pdf",
-     "w": 0
-    }
-   ],
-   "format": "In person",
-   "id": "co-asbco-manual-new-years-eve-party-2026",
-   "lang": "English",
-   "office": "asbco",
-   "src": "https://asbco.org/",
-   "srcHash": "2e90512019cd2384f1413969f42b4cd515507453",
-   "start": "2026-12-31T18:00:00-08:00",
-   "summary": "The central office's New Year's Eve party: dinner and dessert, DJ, karaoke, photo booth, raffle and a 9 PM balloon drop. Tickets at the door, at the central office in Torrance and at the South Bay Alano Club (cash only there); proceeds support the central office.",
-   "title": "All South Bay Central Office New Year's Eve Party",
-   "title_es": "",
-   "type": "Social",
-   "venue": "St. Andrew's Presbyterian Church",
-   "zip": "90277"
-  },
-  {
-   "address": "19092 Beach Blvd. Unit G",
-   "allDay": false,
-   "also": [],
-   "cats": [],
-   "city": "Huntington Beach",
-   "cost": "",
-   "end": "2026-12-31T23:30:00-08:00",
-   "endDate": "",
-   "flags": [],
-   "flyers": [
-    {
-     "h": 678,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "950177ee02289de18c26cdc2fc4ca0c6a418f8d3dc57512c9c8225988c2838ac",
-     "sizes": [
-      [
-       247,
-       "https://www.oc-aa.org/wp-content/uploads/2026/12/HOW-Hall-New-Years-2027-247x300.jpg"
-      ]
-     ],
-     "url": "https://www.oc-aa.org/wp-content/uploads/2026/12/HOW-Hall-New-Years-2027.jpg",
-     "w": 559
-    }
-   ],
-   "format": "In person",
-   "id": "co-oc-central-70552",
-   "lang": "English",
-   "office": "oc-central",
-   "src": "https://www.oc-aa.org/event/how-hall-ring-in-the-new-year/",
-   "srcHash": "a0111af923396e8154cc55ecf9298609e6fceaac",
-   "start": "2026-12-31T18:00:00-08:00",
-   "summary": "Join the Creative Sharing Meeting (AKA The Music Meeting) for live music, open mic, and potluck starting at 6 pm.",
-   "title": "HOW Hall Ring in the New Year",
-   "title_es": "",
-   "type": "Event",
-   "venue": "HOW Hall",
-   "zip": "92648"
-  },
-  {
-   "address": "82375 Market St, Suite 12",
-   "allDay": false,
-   "also": [],
-   "cats": [],
-   "city": "Indio",
-   "cost": "",
-   "end": "",
-   "endDate": "",
-   "flags": [
-    "manual",
-    "no-end-time"
-   ],
-   "flyers": [
-    {
-     "h": 2071,
-     "mime": "image/png",
-     "pdf": "",
-     "sha256": "6fe94db9a03d2d4177d322fe3d53d8bb501cffd70ef83d92decbff1861641626",
-     "sizes": [],
-     "url": "https://aaintcoachella.net/wp-content/uploads/2026/12/1000056421-scaled-1.png",
-     "w": 1600
-    }
-   ],
-   "format": "In person",
-   "id": "co-coachella-hispana-manual-los-rebeldes-junta-maratonica-2026",
-   "lang": "Spanish",
-   "office": "coachella-hispana",
-   "src": "https://aaintcoachella.net/eventos-de-aa/",
-   "srcHash": "4174f47b64a5fc6b6e581763ecadb25ca952ae1a",
-   "start": "2026-12-31T20:00:00-08:00",
-   "summary": "A New Year's Eve marathon meeting of the Los Rebeldes group: a night of sharing, fellowship and food, from 8 PM for as long as people can last.",
-   "title": "Los Rebeldes Group New Year's Eve Marathon Meeting",
-   "title_es": "Junta Maratónica del Grupo Los Rebeldes",
-   "type": "Event",
-   "venue": "Grupo Los Rebeldes",
-   "zip": "92201"
-  },
-  {
    "address": "14911 Crenshaw Blvd",
    "allDay": false,
    "also": [],
@@ -257,60 +75,6 @@
    "type": "Social",
    "venue": "",
    "zip": "90249"
-  },
-  {
-   "address": "929 Calle Negocio Suite H",
-   "allDay": false,
-   "also": [
-    "south-oc"
-   ],
-   "cats": [
-    "special-events"
-   ],
-   "city": "San Clemente",
-   "cost": "",
-   "end": "",
-   "endDate": "",
-   "flags": [
-    "no-end-time"
-   ],
-   "flyers": [
-    {
-     "h": 1398,
-     "mime": "image/jpeg",
-     "pdf": "",
-     "sha256": "2c0235a1121225435eafe023c02cac60e5d784d5131228b6b913b2bb20d347c0",
-     "sizes": [
-      [
-       232,
-       "https://www.oc-aa.org/wp-content/uploads/2026/12/San-Clemente-Friendship-Center-NYE-2026-232x300.jpg"
-      ],
-      [
-       768,
-       "https://www.oc-aa.org/wp-content/uploads/2026/12/San-Clemente-Friendship-Center-NYE-2026-768x994.jpg"
-      ],
-      [
-       791,
-       "https://www.oc-aa.org/wp-content/uploads/2026/12/San-Clemente-Friendship-Center-NYE-2026-791x1024.jpg"
-      ]
-     ],
-     "url": "https://www.oc-aa.org/wp-content/uploads/2026/12/San-Clemente-Friendship-Center-NYE-2026.jpg",
-     "w": 1080
-    }
-   ],
-   "format": "In person",
-   "id": "co-oc-central-70472",
-   "lang": "English",
-   "office": "oc-central",
-   "src": "https://www.oc-aa.org/event/new-years-eve-party/",
-   "srcHash": "fd849eacae101cfa64f33a8eb32db3324443e4a2",
-   "start": "2026-12-31T21:00:00-08:00",
-   "summary": "Ring in the New Year with bingo, fellowship, food and prizes!",
-   "title": "New Year’s Eve Party",
-   "title_es": "",
-   "type": "Social",
-   "venue": "San Clemente Friendship Center",
-   "zip": "92673"
   },
   {
    "address": "20456 Laguna Canyon Rd",
@@ -445,6 +209,46 @@
    "type": "Social",
    "venue": "Unity Hall",
    "zip": ""
+  },
+  {
+   "address": "5306 E. Arbor Rd.",
+   "allDay": false,
+   "also": [],
+   "cats": [],
+   "city": "Lakewood",
+   "cost": "",
+   "end": "2027-01-16T16:00:00-08:00",
+   "endDate": "",
+   "flags": [],
+   "flyers": [
+    {
+     "h": 806,
+     "mime": "image/png",
+     "pdf": "",
+     "sha256": "5bbc5c3165f8a091d18b11f7e18c84e87f36748f0fadb5f2c6aebee7b6b6618b",
+     "sizes": [
+      [
+       300,
+       "https://hacoaa.org/wp-content/uploads/screenshot-300x398.png"
+      ]
+     ],
+     "url": "https://hacoaa.org/wp-content/uploads/screenshot.png",
+     "w": 608
+    }
+   ],
+   "format": "In person",
+   "id": "co-haco-27758",
+   "lang": "English",
+   "office": "haco",
+   "src": "https://hacoaa.org/sober-event/family-feud-game-nigh/",
+   "srcHash": "849cd882630f42591e6b56fbe23b72a918d8ad98",
+   "start": "2027-01-16T13:00:00-08:00",
+   "summary": "",
+   "title": "Family Feud Game Night",
+   "title_es": "",
+   "type": "Event",
+   "venue": "St. Thomas Hall",
+   "zip": "90808"
   },
   {
    "address": "21503 S. Prospect Ave.",
@@ -978,7 +782,7 @@
      "h": 640,
      "mime": "image/jpeg",
      "pdf": "",
-     "sha256": "689cbd943d64dc1b163c1f307a445950f92621287953b37f3b415f2b35b1b16d",
+     "sha256": "5a98af5740636c559d2bfe83db7a2cd40f9c87a2c392717c4ea3fcd169d5b818",
      "sizes": [
       [
        233,
@@ -1600,7 +1404,7 @@
  "offices": {
   "asbco": {
    "adapter": "tribe",
-   "count": 1,
+   "count": 0,
    "errorKind": "",
    "failingSince": "",
    "flyers": {},
@@ -1613,7 +1417,7 @@
   },
   "coachella-hispana": {
    "adapter": "watch",
-   "count": 4,
+   "count": 3,
    "errorKind": "",
    "failingSince": "",
    "flyers": {},
@@ -1639,22 +1443,24 @@
   },
   "haco": {
    "adapter": "tribe",
-   "count": 4,
+   "count": 5,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
     "https://hacoaa.org/wp-content/uploads/big-book-new.png": "7aaa6a543da37062fab06e9fe68ca1667c6bac174054413331eda6c5b4614c6b 818 607 image/png",
     "https://hacoaa.org/wp-content/uploads/mens.png": "a6bdd13fbab1b2f6cc9543acc6b870b6632b7d2cad614ebb14de22f8c97a727a 453 625 image/png",
     "https://hacoaa.org/wp-content/uploads/ocaa.jpg": "bc2debe634adecf7cec6a7b3b7124bfe74243d0e9365bc325a1187d1b1095014 1600 2067 image/jpeg",
-    "https://hacoaa.org/wp-content/uploads/prasaa.jpg": "ea49199c8bc590ea5ff9784878080f0c3658aa4b51e9fb4d1d1e81f57a9ff6f8 1600 2071 image/jpeg"
+    "https://hacoaa.org/wp-content/uploads/prasaa.jpg": "ea49199c8bc590ea5ff9784878080f0c3658aa4b51e9fb4d1d1e81f57a9ff6f8 1600 2071 image/jpeg",
+    "https://hacoaa.org/wp-content/uploads/screenshot.png": "5bbc5c3165f8a091d18b11f7e18c84e87f36748f0fadb5f2c6aebee7b6b6618b 608 806 image/png"
    },
-   "lastChange": "2026-12-25",
+   "lastChange": "2027-01-01",
    "pageModified": "",
    "sources": {
     "co-haco-27705": "2027-03-28 3090ffbf83613a372a37dbc21eddf8dfe32283e1",
     "co-haco-27715": "2027-03-07 1d6b49aa77e6d0580f950862c0f1f40a57193704",
     "co-haco-27735": "2027-02-01 6748ddd3a220bd98d9582c5b1caeb7c7bff857ca",
-    "co-haco-27737": "2027-02-28 96f4e92753ce5ec24beaf9d125748610761fa01f"
+    "co-haco-27737": "2027-02-28 96f4e92753ce5ec24beaf9d125748610761fa01f",
+    "co-haco-27758": "2027-01-16 849cd882630f42591e6b56fbe23b72a918d8ad98"
    },
    "status": "ok",
    "unparsed": 0,
@@ -1697,7 +1503,7 @@
    "sources": {},
    "status": "empty",
    "unparsed": 0,
-   "watchModified": "2026-12-28T15:51:30"
+   "watchModified": "2026-12-30T10:47:53"
   },
   "nocco": {
    "adapter": "aanoc",
@@ -1748,7 +1554,7 @@
   },
   "oc-central": {
    "adapter": "tribe",
-   "count": 9,
+   "count": 7,
    "errorKind": "",
    "failingSince": "",
    "flyers": {
@@ -1756,10 +1562,8 @@
     "https://www.oc-aa.org/wp-content/uploads/2026/11/OCAA-Convention-2027.jpg": "bfbd0aefef481195f6b20869ea1aa81b3ad74418a2b42b5b93b71a14d0568121 1600 2067 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/2027-IWC.jpg": "0593a6d482bb5748477812ace44c2923efad540dcc05c4a516faf1b0eac1af1e 400 517 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/Fourth-Step-Workshop-Flyer-pdf.jpg": "8341da8961e9515e29a307af64895315832d990b38aca4918dfeddac98a80f2f 1088 1408 image/jpeg",
-    "https://www.oc-aa.org/wp-content/uploads/2026/12/HOW-Hall-New-Years-2027.jpg": "950177ee02289de18c26cdc2fc4ca0c6a418f8d3dc57512c9c8225988c2838ac 559 678 image/jpeg",
-    "https://www.oc-aa.org/wp-content/uploads/2026/12/San-Clemente-Friendship-Center-NYE-2026.jpg": "2c0235a1121225435eafe023c02cac60e5d784d5131228b6b913b2bb20d347c0 1080 1398 image/jpeg",
     "https://www.oc-aa.org/wp-content/uploads/2026/12/doc01232920261218150404-pdf.jpg": "225409cdc0ad905b00e01f472e1a0cf3acac3dc3c41a231fd8e730459453a933 1088 1408 image/jpeg",
-    "https://www.oc-aa.org/wp-content/uploads/2026/12/image0-1.jpeg": "689cbd943d64dc1b163c1f307a445950f92621287953b37f3b415f2b35b1b16d 496 640 image/jpeg"
+    "https://www.oc-aa.org/wp-content/uploads/2026/12/image0-1.jpeg": "5a98af5740636c559d2bfe83db7a2cd40f9c87a2c392717c4ea3fcd169d5b818 496 640 image/jpeg"
    },
    "lastChange": "2026-12-29",
    "pageModified": "",
@@ -1768,10 +1572,8 @@
     "co-oc-central-70413": "2027-03-28 a6997d69a53c1956daafef67fc4172d9c8a39bd2",
     "co-oc-central-70459": "2027-01-02 9914e4818498b3d5d3cdf7fe88b8c4e1c029f958",
     "co-oc-central-70468": "2027-02-28 3085d49f8d28439e27535b471d73db85b8c4aa93",
-    "co-oc-central-70472": "2026-12-31 fd849eacae101cfa64f33a8eb32db3324443e4a2",
     "co-oc-central-70476": "2027-02-14 39a652bc44b7e25927536863899599f0fdca41ef",
-    "co-oc-central-70518": "2027-04-25 b544522b6e98b0a67511f7e60c0746cc74edd6e3",
-    "co-oc-central-70552": "2026-12-31 a0111af923396e8154cc55ecf9298609e6fceaac"
+    "co-oc-central-70518": "2027-04-25 b544522b6e98b0a67511f7e60c0746cc74edd6e3"
    },
    "status": "ok",
    "unparsed": 0,
@@ -1818,7 +1620,7 @@
   },
   "south-oc": {
    "adapter": "shared",
-   "count": 3,
+   "count": 2,
    "errorKind": "",
    "failingSince": "",
    "flyers": {},
@@ -1859,7 +1661,7 @@
   },
   "sureste-riverside": {
    "adapter": "tribe",
-   "count": 1,
+   "count": 0,
    "errorKind": "http-404",
    "failingSince": "2026-12-30",
    "flyers": {
@@ -1867,9 +1669,7 @@
    },
    "lastChange": "2026-12-05",
    "pageModified": "",
-   "sources": {
-    "co-sureste-riverside-1369": "2026-12-31 c6a9c1adbcfab98b02f0937c71affdea3cc66f19"
-   },
+   "sources": {},
    "status": "error",
    "unparsed": 0,
    "watchModified": ""
